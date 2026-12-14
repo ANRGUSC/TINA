@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-odds", "proof-queue-epochs", "proof-frozen", "anchor-epochs"]
-enables: []
+enables: ["causeway-epochs"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/Epochs.lean", "theorems": ["Routing.Epochs.long_run", "Routing.Epochs.sender_independent", "Routing.Epochs.redraw_advantage", "Routing.Epochs.optimal_odds"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/EpochExamples.lean", "theorems": ["Routing.EpochExamples.compressed", "Routing.EpochExamples.controls", "Routing.EpochExamples.held_minima", "Routing.EpochExamples.carry", "Routing.EpochExamples.hidden", "Routing.EpochExamples.last_review", "Routing.EpochExamples.deviation", "Routing.EpochExamples.deviations", "Routing.EpochExamples.improvement_iff", "Routing.EpochExamples.endpoint"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -42,4 +42,5 @@ The [single-crossing proof](segments.md) adds the separate argument that changes
 - Uses [When remembering the last exit test is optimal](queue-epochs.md)
 - Uses [How many offers make a frozen report useful?](frozen.md)
 - Uses [What survives a third relay epoch?](../../anchors/epochs.md)
+- Enables [When does local routing beat the best held route?](../../causeways/epochs.md)
 - [Research index](../../INDEX.md)

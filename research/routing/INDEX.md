@@ -4,6 +4,7 @@
 
 ## Verified
 
+- **Start here** · [When does local routing beat the best held route?](causeways/epochs.md)
 - **Start here** · [What can an optimal controller recover from old reports?](causeways/controller.md)
 - **Start here** · [How much traffic fits during an outage?](causeways/graphs.md)
 - **Start here** · [When does backpressure win on both metrics?](causeways/routing.md)

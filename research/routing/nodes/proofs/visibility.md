@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "proof-frozen"]
-enables: []
+enables: ["causeway-epochs"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/visibility.py", "command": "python scripts/experiments/visibility.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -271,4 +271,5 @@ above, separately from these finite replay checks.
 
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
 - Uses [How many offers make a frozen report useful?](frozen.md)
+- Enables [When does local routing beat the best held route?](../../causeways/epochs.md)
 - [Research index](../../INDEX.md)

@@ -8,9 +8,9 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-pooled-floor", "proof-segments", "sea-epoch"]
-enables: []
+enables: ["causeway-epochs"]
 refuted_by: []
-artifacts: {"lean": [], "python": [{"path": "scripts/experiments/efficiency_epochs.py", "command": "python scripts/experiments/efficiency_epochs.py", "last_exit_code": 0}]}
+artifacts: {"lean": [{"path": "lean/Sea/TailDrops.lean", "theorems": ["Routing.TailDrops.only_full", "Routing.TailDrops.local_bound", "Routing.TailDrops.path_upper", "Routing.TailDrops.held_bound", "Routing.TailDrops.split", "Routing.TailDrops.dead_weight", "Routing.TailDrops.other_weight", "Routing.TailDrops.strict"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/BellmanDrift.lean", "theorems": ["Routing.BellmanDrift.score_bound", "Routing.BellmanDrift.Kernel.step", "Routing.BellmanDrift.Kernel.successive", "Routing.BellmanDrift.Kernel.propagate", "Routing.BellmanDrift.Kernel.initial"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/efficiency_epochs.py", "command": "python scripts/experiments/efficiency_epochs.py", "last_exit_code": 0}]}
 extension_hooks: []
 ---
 
@@ -62,7 +62,7 @@ We can charge both successful hops at admission, including for a packet
 eventually delivered in recovery. During any epoch this accounting
 equals actual attempts plus the change in the number of residents.
 The correction telescopes. Charging future service leaves the residents
-and their retries in place. Both classes admit a packet in the first
+and their retries in place. Recency and every held policy admit a packet in the first
 epoch, so the pooled denominators are positive.
 
 The [loss comparison](segments.md) gives the strict delivery inequality.
@@ -107,6 +107,8 @@ Recency fills the buffers on slots one, three and five and then rejects
 every remaining offer on that mask, for mean $(3E-5)/32$. Neither
 policy rejects on a nonempty frozen mask. Setup losses alone also have
 no uniform advantage since a held policy can always stay on A.
+
+[TailDrops.lean](../../lean/Sea/TailDrops.lean) derives the necessary preceding outage from the actual local update and checks the rejection charge for a held blocked action. It verifies the two mask weights and compares the bounds even using the weaker $3E-1$ local numerator. The stationary average and the five-slot initial improvement are given above.
 
 ## A pooled-cost certificate for unbounded horizons
 
@@ -169,11 +171,18 @@ average. It cross-checks all 768 epoch transitions against a packet-ID
 ledger. For the last two rows it checks the initial average at the
 displayed base horizon $h=6$ or $32$, and also verifies
 $v_h-v_{h-1}\ge\delta$ **at every state**, with $\delta$ the slope in
-the corresponding score column. The operator preserves order and
-satisfies $L(v+\delta)=Lv+\delta$ for constant $\delta$ because the
-transition probabilities sum to one. Applying it repeatedly yields
-$v_{h+n}\ge v_h+n\delta$. This proves both infinite families using
-only the finite checks.
+the corresponding score column.
+
+[BellmanDrift.lean](../../lean/Sea/BellmanDrift.lean) proves the propagation step for signed integer scores and any nonempty finite choice of rows at each state. Every row must have the same total weight $W$. Here a row fixes a command and a grid endpoint, $W=1024$ and $V_h=W^h v_h$. At the base horizon $H$ the script checks $V_H(s)\ge W V_{H-1}(s)+d$ for every state, with $d=W^H\delta$. Multiplying a continuation bound by a row's nonnegative weights gives the same increment $Wd$ for every candidate. Taking the minimum preserves the bound even when the minimizing row changes.
+
+For every $n\ge0$, `Kernel.propagate` and `Kernel.initial` give
+
+$$
+V_{H+n}(s)\ge W^n\bigl(V_H(s)+nd\bigr),\qquad
+A_{H+n}\ge W^n\bigl(A_H+32nd\bigr),
+$$
+
+where $A_h=\sum_z w(z)V_h(\varnothing,\mathrm A,z)$. Dividing the second inequality by $32W^{H+n}$ gives the stated gain $n\delta$ above the initial mean at $H$. The Lean proof is conditional on the row masses and the statewise drift inequality. The Python script supplies the packet replay, numerical rows, base margins and drift checks at $H=6$ and $H=32$.
 
 ## Why the length of the run matters
 
@@ -197,4 +206,5 @@ comparisons against every held rule. The bound 32 is sufficient.
 - Uses [Five halves is sharp only with at most one delivery](floor.md)
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
 - Uses [What one held relay command costs](../sea/epoch.md)
+- Enables [When does local routing beat the best held route?](../../causeways/epochs.md)
 - [Research index](../../INDEX.md)

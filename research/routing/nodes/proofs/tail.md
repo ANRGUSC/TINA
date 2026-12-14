@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "proof-horizon"]
-enables: []
+enables: ["causeway-epochs"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tail_epochs.py", "command": "python scripts/experiments/tail_epochs.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -59,4 +59,5 @@ The probability bounds apply separately to each fixed causal program run over ti
 
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
 - Uses [Exact crossings with delayed reports and carried packets](horizon.md)
+- Enables [When does local routing beat the best held route?](../../causeways/epochs.md)
 - [Research index](../../INDEX.md)

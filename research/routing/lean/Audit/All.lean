@@ -22,6 +22,11 @@ import Routing
 #print axioms Pressure.Avalanche.through_two
 #print axioms Pressure.Avalanche.local_prediction
 #print axioms Pressure.Avalanche.distance_counterexample
+#print axioms Routing.BellmanDrift.score_bound
+#print axioms Routing.BellmanDrift.Kernel.step
+#print axioms Routing.BellmanDrift.Kernel.successive
+#print axioms Routing.BellmanDrift.Kernel.propagate
+#print axioms Routing.BellmanDrift.Kernel.initial
 #print axioms Pressure.Bipartite.mem_neighbors
 #print axioms Pressure.Bipartite.neighbors_distinct
 #print axioms Pressure.Bipartite.base_profile
@@ -1068,6 +1073,14 @@ import Routing
 #print axioms Forecast.constant_switches
 #print axioms Forecast.budget_drops_iff
 #print axioms Forecast.budget_pooled_iff
+#print axioms Routing.TailDrops.only_full
+#print axioms Routing.TailDrops.local_bound
+#print axioms Routing.TailDrops.path_upper
+#print axioms Routing.TailDrops.held_bound
+#print axioms Routing.TailDrops.split
+#print axioms Routing.TailDrops.dead_weight
+#print axioms Routing.TailDrops.other_weight
+#print axioms Routing.TailDrops.strict
 #print axioms Tandem.shape_step
 #print axioms Tandem.shape
 #print axioms Tandem.Shape.bound

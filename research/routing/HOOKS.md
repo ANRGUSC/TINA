@@ -63,3 +63,20 @@ The [controller guide](causeways/controller.md) follows the queue example. These
 | H36 | [Reconfigure](lean/Sea/Reconfigure.lean) · `held_exact`, [Review](lean/Sea/Review.lean) · `Stage`, `Plan`, `switch_cuts` and [ReviewLink](lean/Sea/ReviewLink.lean) · `physical_charge` | Variable review intervals, exogenous sign transitions and additive charge. Test irregular ages and a terminal value for the installed route. |
 | H37 | [Disruption](lean/Sea/Disruption.lean) · `execute`, `blocked_step`, `fixed_iff` | A literal unavailable slot with fresh observation after setup. Replace the observation by silence or allow several slots of lost service and compare against a priced calendar. |
 | H38 | [PolynomialDecision](lean/Sea/PolynomialDecision.lean) · `Tree`, `Tree.bounds`, `Tree.bracket`, `left_half`, `right_half` | Finite two-decision trees with polynomial signed costs. Extend to more reviews, check the transition-to-coefficient translation and apply a delivery floor. |
+
+## Longer runs and delayed control
+
+The [short guide](causeways/epochs.md) follows one three-relay program. The following results allow different inputs.
+
+| ID | Formal entry | What can change and how to use it |
+|---|---|---|
+| H39 | [Epoch](lean/Sea/Epoch.lean) · `run_expand`, `replay_counts`, `weighted_lower` | Any number of unit relays, incoming residents and finite action tapes. Test different review calendars while retaining exact attempt accounting through recovery. |
+| H40 | [Renewal](lean/Sea/Renewal.lean) · `Process`, `Faithful.total_stat`, `Certificate.mixture` | Arbitrary joint state, innovations with any finite weights and private seeds. Compare two queue policies with an additional failed-link timer, or share a latent environmental state between paths. |
+| H41 | [RenewalFlags](lean/Sea/RenewalFlags.lean) · `flags_bound`, `slice.first`, `slice.later`, `slice.compare_strict` | Keep redraw positions separate, then group by count. Test an initial command with weaker visibility, where individual placements can have negative margins but their average can still be positive. |
+| H42 | [Odds](lean/Sea/Odds.lean) · `two_minima`, `finite_envelope`, `flag_denominators` | Signed coefficient differences, unequal odds denominators and two policy families. Test an override budget that changes the optimizing local rule with persistence. |
+| H43 | [Three](lean/Sea/Three.lean) · `Sender.Checked` and [Recency](lean/Sea/Recency.lean) · `stable` | A sender can carry memory beyond the installed relay and current queues. Compare a confidence counter or a bounded test history by rechecking the three local inequalities. |
+| H44 | [Lanes](lean/Sea/Lanes.lean) · `walk_spends` and [LanesRenewal](lean/Sea/LanesRenewal.lean) · `strict_test` | Arbitrary joint failure law and hold duration. Find the shortest hold certified by the miss masses when failures share an outage source. |
+| H45 | [LanesLimit](lean/Sea/LanesLimit.lean) · `class_estimate`, `restricted_window`, `misses_invariant` | Restricted held-policy families and arbitrary slotwise classes containing the queue rule. Compute leading loss for a graph whose control paths deliver different mask projections. |
+| H46 | [QueueBounds](lean/Sea/QueueBounds.lean) · `invariant`, `exceptional_cubics`, `witness_iff` | Signed integer continuation values and arbitrary prefix lengths. Test whether a different redraw law still admits two bounded differences and one exceptional decision. |
+| H47 | [Frozen](lean/Sea/Frozen.lean) · `queue_lower` and [RatioFloor](lean/Sea/RatioFloor.lean) · `failure_bound`, `pooled_floor` | Arbitrary causal queue histories and fixed lists of independent segment lengths. Add a delivery constraint or weight a nongeometric dwell law over these lists. |
+| H48 | [TailDrops](lean/Sea/TailDrops.lean) · `path_upper`, `held_bound` and [BellmanDrift](lean/Sea/BellmanDrift.lean) · `Kernel.propagate` | Distinguish rejections from lost setup offers. Any finite equal-mass rows can carry signed costs. Change the relative energy of a failed exit, then test whether an eventual drift certificate still separates the policies. |

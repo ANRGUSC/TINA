@@ -7,7 +7,7 @@ status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
-depends_on: ["proof-segments", "proof-frozen"]
+depends_on: ["proof-segments", "proof-frozen", "sea-telemetry"]
 enables: ["causeway-epochs"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/visibility.py", "command": "python scripts/experiments/visibility.py", "last_exit_code": 0}]}
@@ -56,6 +56,18 @@ a control graph, and a one-time compressed initial report. A message
 mixing several sample dates may straddle the backward simulation cut.
 Adaptive delivery times or a current-mask observation need separate
 arguments.
+
+## A directed control graph
+
+Suppose the three raw bits originate at different reporters on an arbitrary directed network. Start monitoring at clock time zero and use the first installed route at time $T$. Let $\phi_i$ be the first scheduled measurement at reporter $i$, $d_i$ its shortest directed delay to the controller, $h$ the computation time, and $b$ the delay from controller to source. Use the same time units throughout. Assume positive ages at use, no other sensors, a fixed calendar and reliable forwarding with no competing use of the links. A missing leg has infinite delay.
+
+From [the directed information bound](../sea/telemetry.md) the first decision has received label $i$ exactly when $\phi_i+d_i+h+b\le T$. To attain the equality case send every scheduled measurement along a shortest path and retain it. No other control walk can bring an earlier bit. Under this forwarding convention the following is an exact threshold for a reversal as persistence varies,
+
+$$
+ T\ \ge\ h+b+\max\{\phi_A+d_A,\ \min(\phi_B+d_B,\phi_C+d_C)\}.
+$$
+
+This result permits unequal paths, missing sensors and a control graph different from the data graph. It assumes a feasible command path. The data paths still pass through the three unit relays. If all three reporters begin together and sample immediately, only the slower of the A report and the fastest alternative determines this threshold. The actual crossing probability can depend on all later reports.
 
 ## The full-persistence test
 
@@ -271,5 +283,6 @@ above, separately from these finite replay checks.
 
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
 - Uses [How many offers make a frozen report useful?](frozen.md)
+- Uses [Which measurements can influence this command?](../sea/telemetry.md)
 - Enables [When does local routing beat the best held route?](../../causeways/epochs.md)
 - [Research index](../../INDEX.md)

@@ -2,6 +2,126 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
 
+## Next cycle · Does the scaled redraw threshold converge?
+
+Scores add unification, blocker removal and falsifiability, then subtract
+redundancy. Each component ranges from 1 to 5. Budgets count revisions
+to the abstraction. The first three questions separate the asymptotic
+location, the delivery objective and the observation graph.
+
+| Rank | Question | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | For fixed report ages, does $E(1-p_E)$ converge, and can isolated redraws determine the limiting constant? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | With a delivery floor, how does the minimum pooled attempts per delivery compare across the two causal classes? | 5+5+5−1 = 14 | S1 | 3 |
+| 3 | Which encoders mixing sample dates, adaptive report schedules or current probes preserve a single crossing? | 5+5+5−1 = 14 | S1 | 3 |
+| 4 | Can a proof checker derive the recency and refresh inequalities directly from causal packet transitions at every horizon? | 5+5+5−1 = 14 | S1 | 3 |
+| 5 | Under $1-p=c/E$, does a common random fraction of dead time explain both large losses and an order-one ranking gap? | 5+4+5−1 = 13 | S1 | 2 |
+| 6 | When a report, switch command and data attempt share a slot, which feasible reporting calendars actually move the crossing? | 5+4+5−1 = 13 | SD | 2 |
+| 7 | Can one independently changed dwell, review interval or setup cost produce two strict sign reversals? | 5+4+5−2 = 12 | SD | 2 |
+
+### Decisive tests
+
+1. **Isolated redraws.** At ages $(1,2,3)$ the current estimates give
+   $1/48\le\liminf E(1-p_E)\le\limsup E(1-p_E)\le5/23$.
+   Subtract three losses per all-dead epoch before taking limits. For
+   $r=c/E$ break traffic into blocks of $b=\lfloor E^{1/3}\rfloor$
+   epochs. The expected number of blocks with two redraws is
+   $O(b/E)$, so even charging three drops per affected
+   epoch gives total $O(b^2/E)$. A redraw within a fixed number of
+   epochs of a block boundary has probability $O(1/b)$ across all
+   blocks. Prove a uniform bound on its excess cost before dropping
+   these cases. For a single isolated redraw optimize the finite
+   delayed-report transient with a continuation value on installed
+   route, mask and full queues. A controller can reposition during
+   an all-dead run, so independent identical per-redraw costs require
+   proof. Compare the resulting scaled value recursion against exact
+   finite Bellman values on rational $c$. Uniform convergence of the
+   normalized difference on the root bracket and the strict increase
+   in redraw odds would identify one limiting constant.
+
+2. **The delivery frontier.** For $H=3E$ offers let $Y$ count deliveries
+   including recovery and $T$ count all data attempts. Record the
+   deadline and the recovery allowance separately. At fixed $p$ compute
+   the attainable lower convex hull of $(\mathbb E Y,\mathbb E T)$ by
+   minimizing $\mathbb E(T-\eta Y)$ in the causal trees. Keep an
+   attaining policy for each exposed vertex. Intersect each edge with
+   $\mathbb E Y\ge y$ and evaluate the ratio on endpoints, retaining the
+   mixing weight of one initial private coin at a binding floor. A
+   per-trace floor can exclude both component policies. First test
+   $E=2,3$, $y/H\in\{1/2,3/4,9/10\}$, marking infeasible cases before
+   comparing costs. The [unconstrained floor](nodes/proofs/floor.md) is now known for all $p$. The attaining policy delivers only one packet. A positive delivery fraction can remove that witness. Seek the first floor at which one controller's separate loss and cost rankings cannot be met by one policy.
+
+3. **Report content.** The fixed calendar with one date per message
+   now has an [exact visibility classification](nodes/proofs/visibility.md).
+   A ternary symbol suffices, and a binary symbol cannot establish the
+   crossing by itself. The next obstruction is one encoded bit mixing
+   two dates on opposite sides of a backward simulation cut. Determine
+   whether the weaker monitoring experiment can still be simulated
+   causally. Test XOR of two delayed bits first. A current exit bit
+   requires a new drift bound because it breaks blindness to redraws.
+   Enumerate the binary maps of three current bits modulo label
+   symmetry and include the information in delivery or silence when
+   access is adaptive.
+
+4. **End-to-end evidence.** Require the checker to reconstruct
+   pre-service occupancy after an action, promote every tested lane
+   including those served during setup, and partition histories using
+   the next queue vector. Derive the six independent-redraw numerators (full, installed full in lexicographic order)
+   $22,17,49,18,49,50$, the copy invariant and the recency continuation
+   recurrence. Then check the passage from conditional flag margins to
+   strict increase of the minimum over policies. Reject mutations that
+   treat a full bad destination as empty after switching, suppress
+   services during setup or choose a route using an unseen mask.
+   Separate formula verification from the finite enumeration layer
+   until both are linked.
+
+5. **Concentration and tails.** Use the same masks for both controllers.
+   Let $B=3\sum_t{\bf1}_{z_t=0}$ and let $N$ count internal redraws.
+   For any policy $(B-L)_+\le3(1+N)$ by storage. The explicit delayed
+   witness and the queue drift inequality give
+   $\mathbb E(L^*-B)=O(1+c)$ at fixed ages and $r=c/E$.
+   Thus $\mathbb E|L^*-B|=O(1+c)$ even for a horizon-dependent
+   optimizer. The fraction $B/(3E)$ should converge to occupation
+   time of the dead state under rate-$c$ Poisson redraws of a stationary
+   mask on $[0,1]$. The event of no redraw already contributes masses
+   approaching $e^{-c}/32$ at one and $31e^{-c}/32$ at zero. Compute
+   the remaining atoms and continuous part, then test whether centered
+   losses $L^*-B$ and their joint difference admit a limit independent
+   of optimal tie choices. A mean crossing alone does not estimate the
+   chance that one policy wins on a shared realization.
+
+6. **Shared airtime.** Begin with a cut carrying one fixed binary use
+   before two independent binary decisions. Count silence, timing and
+   ACKs in the transcript alphabet if observable. Enumerate all
+   compatible schedules and compare exact action feasibility with
+   physical loss after charging the occupied slots to data. Replace a
+   report stream by its minimal sufficient message for the frozen first
+   decision and test whether the saved slot compensates for losing a
+   later update. Any schedule whose transmissions depend on mask values
+   must account for the information in their dates.
+
+7. **Multiple changes of ordering.** A different strictly positive
+   deterministic age vector alone cannot refute uniqueness in this
+   model. Vary the review calendar independently of mask dwell, then
+   vary one setup duration or one capacity, keeping the other features
+   fixed. First search the one-epoch drift inequalities for a negative
+   conditional redraw margin. If one exists, search the full optimal
+   differences for three increasing rational arguments with signs
+   $+,-,+$ or $-,+,-$. A failed sufficient inequality is only a lead.
+   Certify all three signs by a realizing policy and lower bounds for
+   every legal action under the same observation classes.
+
+## What the fourth cycle resolved
+
+* The [single-crossing proof](nodes/proofs/segments.md) covers every horizon with at least two epochs and every fixed vector of positive report ages. The [message test](nodes/proofs/visibility.md) determines when a reversal is possible with missing or compressed reports.
+* [Queue optimality](nodes/proofs/queue-epochs.md) and [the finite summary for old reports](nodes/proofs/epoch-memory.md) explain what each policy must remember. The [three-metric theorem](nodes/proofs/efficiency.md) and [exact comparison](nodes/proofs/compare.md) distinguish a single useful program from unconstrained ratio minimization.
+* [Long holds on any number of relays](nodes/sea/lanes.md) yield a uniform per-offer estimate. [Realized losses](nodes/proofs/tail.md) have a bound for irregular redraw dates. The exact mobile-network constants, competing use of airtime and larger data graphs remain open.
+
+## Archived priorities
+
+<details>
+<summary>Earlier questions, experiments and scores</summary>
+
 ## Cycle four · Sharpening the first question
 
 Scores add unification, blocker removal and falsifiability, then subtract
@@ -333,5 +453,7 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+</details>
 
 </details>

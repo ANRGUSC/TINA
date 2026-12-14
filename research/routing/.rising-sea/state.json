@@ -1,21 +1,21 @@
 {
-  "cycle": 3,
+  "cycle": 4,
   "state": "S9",
   "as_of": "2026-12-15",
   "repository": "ANRGUSC/TINA",
-  "base": "d2d67b05b44bb8e529250ccfa8aeca519cae1469",
+  "base": "697205211bb71765257c446820b18765a21eca84",
   "branch": "research/finite-queue-routing",
-  "reviewed_commit": "063fc4be595490a99e3717f8dedda5e391553588",
-  "reviewed_tree": "5efded1d33426debd049e416d02f06b5b644416b",
-  "causeway": "causeways/controller.md",
-  "prior_causeway": "causeways/graphs.md",
+  "reviewed_commit": "ee65caaf580877b9a136b8f255e700334e8b0de0",
+  "reviewed_tree": "8f0f68e271528b958532215dd419f39e7a4b635d",
+  "causeway": "causeways/epochs.md",
+  "prior_causeway": "causeways/controller.md",
   "verification": ".rising-sea/verification.json",
   "replay": "python3 scripts/verify.py --clean",
   "open_proof_gaps": [],
   "active_branches": [],
   "paused_at_cycle_boundary": true,
   "resume_at": "S0",
-  "resume_with": "longer-persistence",
+  "resume_with": "scaled-crossing",
   "rubric": [
     "unification",
     "blocker_removal",
@@ -26,7 +26,7 @@
   "frontier": [
     {
       "rank": 1,
-      "id": "longer-persistence",
+      "id": "scaled-crossing",
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "components": [
@@ -37,14 +37,15 @@
       ],
       "score": 14,
       "depends_on": [
-        "proof-persistence",
-        "direct-relay-hold"
+        "proof-segments",
+        "proof-horizon",
+        "proof-epoch-memory"
       ],
       "status": "open"
     },
     {
       "rank": 2,
-      "id": "transition-certificate",
+      "id": "delivery-frontier",
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "components": [
@@ -55,14 +56,15 @@
       ],
       "score": 14,
       "depends_on": [
-        "proof-polynomial",
-        "proof-persistence"
+        "proof-efficiency",
+        "proof-pooled-floor",
+        "proof-epoch-compare"
       ],
       "status": "open"
     },
     {
       "rank": 3,
-      "id": "shared-control-airtime",
+      "id": "mixed-date-encoding",
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "components": [
@@ -73,14 +75,33 @@
       ],
       "score": 14,
       "depends_on": [
-        "proof-control",
-        "proof-ledger"
+        "proof-visibility",
+        "sea-telemetry"
       ],
       "status": "open"
     },
     {
       "rank": 4,
-      "id": "paid-calendar",
+      "id": "causal-checker",
+      "next_state": "S1",
+      "branch_budget_remaining": 3,
+      "components": [
+        5,
+        5,
+        5,
+        1
+      ],
+      "score": 14,
+      "depends_on": [
+        "proof-queue-epochs",
+        "proof-epoch-entry",
+        "proof-efficiency"
+      ],
+      "status": "open"
+    },
+    {
+      "rank": 5,
+      "id": "rare-redraw-law",
       "next_state": "S1",
       "branch_budget_remaining": 2,
       "components": [
@@ -91,14 +112,14 @@
       ],
       "score": 13,
       "depends_on": [
-        "proof-disruption",
-        "proof-locked"
+        "proof-tail-epochs",
+        "proof-segments"
       ],
       "status": "open"
     },
     {
-      "rank": 5,
-      "id": "local-override-message",
+      "rank": 6,
+      "id": "shared-control-airtime",
       "next_state": "SD",
       "branch_budget_remaining": 2,
       "components": [
@@ -109,27 +130,27 @@
       ],
       "score": 13,
       "depends_on": [
-        "proof-delegation",
-        "proof-probe",
-        "sea-decisions"
+        "proof-visibility",
+        "proof-control"
       ],
       "status": "open"
     },
     {
-      "rank": 6,
-      "id": "pooled-delivery-floor",
+      "rank": 7,
+      "id": "multiple-reversals",
       "next_state": "SD",
       "branch_budget_remaining": 2,
       "components": [
-        4,
         5,
+        4,
         5,
         2
       ],
       "score": 12,
       "depends_on": [
-        "proof-commitment",
-        "direct-relay-hold"
+        "sea-lanes",
+        "proof-segments",
+        "proof-epoch-compare"
       ],
       "status": "open"
     }
@@ -137,6 +158,11 @@
   "graph": {
     "anchor-controller": {
       "path": "anchors/controller.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "anchor-epochs": {
+      "path": "anchors/epochs.md",
       "status": "verified",
       "branch_budget_remaining": 3
     },
@@ -155,8 +181,18 @@
       "status": "verified",
       "branch_budget_remaining": null
     },
+    "audit-epochs": {
+      "path": "nodes/oracles/epochs-audit.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
     "causeway-controller": {
       "path": "causeways/controller.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
+    "causeway-epochs": {
+      "path": "causeways/epochs.md",
       "status": "verified",
       "branch_budget_remaining": null
     },
@@ -247,6 +283,11 @@
     },
     "oracle-distance": {
       "path": "nodes/oracles/geometry.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "oracle-epochs": {
+      "path": "nodes/oracles/epoch-oracle.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },
@@ -350,6 +391,26 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "proof-efficiency": {
+      "path": "nodes/proofs/efficiency.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-epoch-compare": {
+      "path": "nodes/proofs/compare.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-epoch-entry": {
+      "path": "nodes/proofs/epoch-entry.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-epoch-memory": {
+      "path": "nodes/proofs/epoch-memory.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "proof-feedback": {
       "path": "nodes/proofs/feedback.md",
       "status": "verified",
@@ -365,6 +426,11 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "proof-frozen": {
+      "path": "nodes/proofs/frozen.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "proof-geometry": {
       "path": "nodes/proofs/geometry.md",
       "status": "verified",
@@ -372,6 +438,11 @@
     },
     "proof-graph-cases": {
       "path": "nodes/proofs/graph-cases.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-horizon": {
+      "path": "nodes/proofs/horizon.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },
@@ -425,6 +496,11 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "proof-pooled-floor": {
+      "path": "nodes/proofs/floor.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "proof-posterior": {
       "path": "nodes/proofs/posterior.md",
       "status": "verified",
@@ -442,6 +518,11 @@
     },
     "proof-programs": {
       "path": "nodes/proofs/programs.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-queue-epochs": {
+      "path": "nodes/proofs/queue-epochs.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },
@@ -470,6 +551,11 @@
       "status": "verified",
       "branch_budget_remaining": 3
     },
+    "proof-segments": {
+      "path": "nodes/proofs/segments.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "proof-simulation": {
       "path": "nodes/proofs/simulation.md",
       "status": "verified",
@@ -480,8 +566,18 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "proof-tail-epochs": {
+      "path": "nodes/proofs/tail.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "proof-timing": {
       "path": "nodes/proofs/timing.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-visibility": {
+      "path": "nodes/proofs/visibility.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },
@@ -502,6 +598,16 @@
     },
     "refuted-early": {
       "path": "nodes/oracles/early.md",
+      "status": "refuted",
+      "branch_budget_remaining": 2
+    },
+    "refuted-fixed-priority": {
+      "path": "nodes/oracles/fixed-priority.md",
+      "status": "refuted",
+      "branch_budget_remaining": 2
+    },
+    "refuted-short-memory": {
+      "path": "nodes/oracles/short-memory.md",
       "status": "refuted",
       "branch_budget_remaining": 2
     },
@@ -530,6 +636,11 @@
       "status": "verified",
       "branch_budget_remaining": 3
     },
+    "sea-epoch": {
+      "path": "nodes/sea/epoch.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "sea-forecast": {
       "path": "nodes/sea/forecast.md",
       "status": "verified",
@@ -537,6 +648,16 @@
     },
     "sea-information": {
       "path": "nodes/sea/information.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "sea-lanes": {
+      "path": "nodes/sea/lanes.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "sea-odds": {
+      "path": "nodes/sea/odds.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },
@@ -550,10 +671,25 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "sea-renewal": {
+      "path": "nodes/sea/renewal.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "sea-renewal-flags": {
+      "path": "nodes/sea/renewal-flags.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "sea-telemetry": {
       "path": "nodes/sea/telemetry.md",
       "status": "verified",
       "branch_budget_remaining": 3
+    },
+    "sea-three": {
+      "path": "nodes/sea/three.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
     }
   }
 }

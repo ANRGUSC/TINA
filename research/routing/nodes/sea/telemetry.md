@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-distance", "anchor-controller"]
-enables: ["sea-decisions", "sea-forecast", "proof-control"]
+enables: ["sea-decisions", "sea-forecast", "proof-control", "proof-visibility"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Telemetry.lean", "theorems": ["Routing.Telemetry.via_min", "Routing.Telemetry.graph_latest", "Routing.Telemetry.age_exact", "Routing.Telemetry.age_cycle", "Routing.Telemetry.age_mono", "Routing.Telemetry.freshest_iff", "Routing.Telemetry.mixed_graph", "Routing.Telemetry.mixed_ages", "Routing.Telemetry.fifo_horizons"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Cone.lean", "theorems": ["Routing.Telemetry.common_prefix", "Routing.Telemetry.cone_iff", "Routing.Telemetry.first_time", "Routing.Telemetry.no_arrival", "Routing.Telemetry.readings_prefix"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -51,4 +51,5 @@ A traversal $u$ slots after commitment has horizon $a+u$ for that same sample. W
 - Enables [What is a complete transcript worth?](decisions.md)
 - Enables [Prediction at the age of actual use](forecast.md)
 - Enables [When a control graph forces a strict queue penalty](../proofs/control.md)
+- Enables [Which reports are enough to reverse the ranking?](../proofs/visibility.md)
 - [Research index](../../INDEX.md)

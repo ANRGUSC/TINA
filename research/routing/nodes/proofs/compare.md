@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-horizon", "proof-efficiency"]
-enables: ["audit-epochs", "causeway-epochs"]
+enables: ["audit-epochs", "causeway-epochs", "direct-held-support"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/compare_epochs.py", "command": "python scripts/experiments/compare_epochs.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -66,4 +66,5 @@ The first six rows use integer comparisons. The last row uses the statewise [ind
 - Uses [More deliveries with fewer attempts per delivery](efficiency.md)
 - Enables [Independent checks of the all-horizon comparisons](../oracles/epochs-audit.md)
 - Enables [When does local routing beat the best held route?](../../causeways/epochs.md)
+- Enables [How much an extra held delivery costs](../direct/held-support.md)
 - [Research index](../../INDEX.md)

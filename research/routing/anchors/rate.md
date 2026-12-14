@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["direct-relay-hold", "proof-pooled-floor", "sea-epoch"]
-enables: []
+enables: ["direct-held-support"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/rate_anchors.py", "command": "python anchors/scripts/rate_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -127,4 +127,5 @@ $y$ suffices. These finite tests make no assumption about later horizons.
 - Uses [A change in the ranking on three relay paths](../nodes/direct/relay-hold.md)
 - Uses [Five halves is sharp only with at most one delivery](../nodes/proofs/floor.md)
 - Uses [What one held relay command costs](../nodes/sea/epoch.md)
+- Enables [How much an extra held delivery costs](../nodes/direct/held-support.md)
 - [Research index](../INDEX.md)

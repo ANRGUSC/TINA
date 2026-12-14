@@ -18,6 +18,7 @@
 - [One delayed observation can settle a routing decision](nodes/direct/controller.md)
 - [A route change has to beat the next admission](nodes/direct/first-hit.md)
 - [Compute the optimum without enumerating source subsets](nodes/direct/flow.md)
+- [How much an extra held delivery costs](nodes/direct/held-support.md)
 - [Plan a burst on your own graph](nodes/direct/plan.md)
 - [A change in the ranking on three relay paths](nodes/direct/relay-hold.md)
 - [Calculate optimal switching with several reporting clocks](nodes/direct/review.md)

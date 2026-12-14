@@ -1107,6 +1107,10 @@ import Routing
 #print axioms Remote.floor_cons
 #print axioms Remote.risk_cons
 #print axioms Remote.idle_pair
+#print axioms Routing.SharpRate.merge
+#print axioms Routing.SharpRate.keep
+#print axioms Routing.SharpRate.cubic
+#print axioms Routing.SharpRate.residual
 #print axioms Routing.SlowLimit.dated
 #print axioms Routing.SlowLimit.ordinary
 #print axioms Routing.SlowLimit.startup
@@ -1309,6 +1313,10 @@ import Routing
 #print axioms Routing.Estimator.pressure_counts
 #print axioms Routing.Estimator.live_feedback
 #print axioms Routing.Estimator.remove_margin
+#print axioms Routing.Idle.idle_mean
+#print axioms Routing.Idle.lines
+#print axioms Routing.Idle.vertices
+#print axioms Routing.Idle.ordered
 #print axioms Routing.PairPrice.gap_bounds
 #print axioms Routing.PairPrice.coverage
 #print axioms Routing.PairPrice.signs

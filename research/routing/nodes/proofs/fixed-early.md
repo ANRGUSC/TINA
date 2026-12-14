@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-epoch", "proof-queue-epochs", "proof-efficiency"]
-enables: []
+enables: ["proof-sharp-fixed"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/FixedRate.lean", "theorems": ["Routing.FixedRate.quadratic"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/fixed_early.py", "command": "python scripts/experiments/fixed_early.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -125,4 +125,5 @@ rounded bounds above use these interval-specific checks.
 - Uses [What one held relay command costs](../sea/epoch.md)
 - Uses [When remembering the last exit test is optimal](queue-epochs.md)
 - Uses [More deliveries with fewer attempts per delivery](efficiency.md)
+- Enables [One unresolved lane gives the sharp queue price above half rate](sharp-fixed.md)
 - [Research index](../../INDEX.md)

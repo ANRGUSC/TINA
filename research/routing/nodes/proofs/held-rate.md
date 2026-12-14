@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rate", "proof-segments", "sea-epoch"]
-enables: ["proof-price-cross", "proof-queue-rate"]
+enables: ["proof-price-cross", "proof-queue-rate", "hybrid-idle"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/HeldRate.lean", "theorems": ["Routing.HeldRate.slope", "Routing.HeldRate.copy", "Routing.HeldRate.fresh", "Routing.HeldRate.relabel", "Routing.HeldRate.rows", "Routing.HeldRate.shrink", "Routing.HeldRate.deficit", "Routing.HeldRate.accumulated", "Routing.HeldRate.chord", "Routing.HeldRate.support"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/held_rate.py", "command": "python scripts/experiments/held_rate.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -429,4 +429,5 @@ through degrees 24 and 25.
 - Uses [What one held relay command costs](../sea/epoch.md)
 - Enables [A single price crossing below a critical delivery fraction](price-cross.md)
 - Enables [The optimal queue sender has three operating regimes](queue-rate.md)
+- Enables [A free idle in place creates two more optimal search policies](../hybrid/idle.md)
 - [Research index](../../INDEX.md)

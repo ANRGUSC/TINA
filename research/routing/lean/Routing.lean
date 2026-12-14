@@ -77,6 +77,7 @@ import Sea.Review
 import Sea.ReviewLink
 import Sea.Saturation
 import Sea.Schedule
+import Sea.SharpRate
 import Sea.SlowLimit
 import Sea.StrictForecast
 import Sea.Subset
@@ -90,6 +91,7 @@ import Sea.Timing
 import Sea.Waiting
 import Hybrid.Accounting
 import Hybrid.Estimator
+import Hybrid.Idle
 import Hybrid.PairPrice
 import Hybrid.RareBracket
 import Hybrid.RareStandby

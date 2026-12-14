@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-three", "sea-epoch"]
-enables: ["friction-rate", "hybrid-pair-price", "proof-queue-rate"]
+enables: ["friction-rate", "hybrid-pair-price", "proof-queue-rate", "hybrid-idle"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RateProbe.lean", "theorems": ["Routing.RateProbe.conditional_weights", "Routing.RateProbe.martingale", "Routing.RateProbe.fresh", "Routing.RateProbe.slot_tests", "Routing.RateProbe.fresh_slot", "Routing.RateProbe.increments", "Routing.RateProbe.gaps", "Routing.RateProbe.residuals"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -135,4 +135,5 @@ controlling elapsed time and proving the required signs.
 - Enables [Can one lost admission pay for a skipped test?](../friction/rate.md)
 - Enables [Charging a skipped test at the next return](../hybrid/pair-price.md)
 - Enables [The optimal queue sender has three operating regimes](../proofs/queue-rate.md)
+- Enables [A free idle in place creates two more optimal search policies](../hybrid/idle.md)
 - [Research index](../../INDEX.md)

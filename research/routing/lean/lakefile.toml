@@ -1,0 +1,23 @@
+name = "Routing"
+version = "0.1.0"
+defaultTargets = ["Routing"]
+
+[[lean_lib]]
+name = "Routing"
+roots = ["Routing"]
+
+[[lean_lib]]
+name = "Sea"
+globs = ["Sea.+"]
+
+[[lean_lib]]
+name = "Causeway"
+globs = ["Causeway.+"]
+
+[[lean_lib]]
+name = "Hybrid"
+globs = ["Hybrid.+"]
+
+[[lean_lib]]
+name = "Audit"
+globs = ["Audit.+"]

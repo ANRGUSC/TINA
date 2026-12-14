@@ -1,0 +1,39 @@
+---
+id: "anchor-five"
+title: "Five paired traces"
+state: "S0"
+track: "anchor"
+status: "verified"
+branch_budget_remaining: 2
+created: "2026-12-14"
+updated: "2026-12-14"
+depends_on: []
+enables: []
+refuted_by: []
+artifacts: {"lean": [], "python": [{"path": "anchors/scripts/anchors.py", "command": "python anchors/scripts/anchors.py", "last_exit_code": 0}]}
+extension_hooks: []
+---
+
+# Five paired traces
+
+Each slot offers one packet **before** service. The buffer starts empty. Full buffers
+reject the incoming packet. After five slots all residents drain on a reliable link,
+without new traffic. Count every data attempt, including failures and drain.
+Each entry below gives **drops, deliveries, attempts** in that order.
+
+| Case | Capacity | Working link by slot | Alternative actions | Always A | Alternative |
+|---|---:|---|---|---|---|
+| Persistent bypass | 2 | BBBBB | ABBBB | 3, 2, 7 | 0, 5, 6 |
+| Buffer fits the burst | 5 | BBBBB | ABBBB | 0, 5, 10 | 0, 5, 6 |
+| Same response delay | 2 | BBBBB | AAAAA | 3, 2, 7 | 3, 2, 7 |
+| No bypass | 2 | — — — — — | A then wait | 3, 2, 7 | 3, 2, 3 |
+| Recovery just after the switch | 2 | BAAAA | ABBBB | 0, 5, 6 | 3, 2, 7 |
+
+The alternative in the last row commits to B for four slots. It tests a
+specific reaction policy. It does not represent continuous re-estimation.
+The [independent packet queue](scripts/anchors.py) verifies each count and
+prints the exact attempt ratios. The terminal drain is part of the model.
+
+## Connected nodes
+
+- [Research index](../INDEX.md)

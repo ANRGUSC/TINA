@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-15"
 depends_on: ["sea-capacity", "proof-order"]
-enables: ["hybrid-recovery", "causeway-routing", "anchor-controller"]
+enables: ["hybrid-recovery", "causeway-routing", "anchor-controller", "sea-decisions"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Information.lean", "theorems": ["Routing.Information.distribution", "Routing.Information.normalizer", "Routing.Information.no_history_advantage", "Routing.Information.metrics_tie", "Observation.simulation", "Observation.retain_live"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -56,4 +56,5 @@ cost charged for gathering the additional information matters.
 - Enables [What wakes a held queue after interference clears?](../hybrid/recovery.md)
 - Enables [When does backpressure win on both metrics?](../../causeways/routing.md)
 - Enables [Five mixed-age routing examples](../../anchors/controller.md)
+- Enables [What is a complete transcript worth?](decisions.md)
 - [Research index](../../INDEX.md)

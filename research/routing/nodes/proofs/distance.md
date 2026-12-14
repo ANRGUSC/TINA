@@ -6,9 +6,9 @@ track: "sea"
 status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-14"
-updated: "2026-12-14"
+updated: "2026-12-15"
 depends_on: ["proof-walks", "proof-cycles"]
-enables: ["oracle-distance", "proof-line", "proof-capacity-jump", "proof-geometry", "causeway-graphs"]
+enables: ["oracle-distance", "proof-line", "proof-capacity-jump", "proof-geometry", "causeway-graphs", "sea-telemetry"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Distance.lean", "theorems": ["Pressure.Peak.uniform", "Pressure.Base.uniform", "Pressure.service_uniform", "Pressure.service_uniform_increment", "Pressure.withinCapacity_iff"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Monotone.lean", "theorems": ["Pressure.service_mass", "Pressure.Expansion.service_mono", "Pressure.service_pos_iff_walk"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -55,4 +55,5 @@ below its capacity. A full bottleneck can defeat mere connectivity.
 - Enables [One receiver slot can unlock arbitrarily many deliveries](bottleneck.md)
 - Enables [From distances to exact multi-source deliveries](geometry.md)
 - Enables [How much traffic fits during an outage?](../../causeways/graphs.md)
+- Enables [Which measurements can influence this command?](../sea/telemetry.md)
 - [Research index](../../INDEX.md)

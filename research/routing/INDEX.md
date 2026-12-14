@@ -9,6 +9,7 @@
 - [Five paired traces](anchors/ANCHORS.md)
 - [Five mixed-age routing examples](anchors/controller.md)
 - [Five finite queue graphs](anchors/graphs.md)
+- [One delayed observation can settle a routing decision](nodes/direct/controller.md)
 - [A route change has to beat the next admission](nodes/direct/first-hit.md)
 - [Compute the optimum without enumerating source subsets](nodes/direct/flow.md)
 - [Plan a burst on your own graph](nodes/direct/plan.md)
@@ -16,6 +17,7 @@
 - [A paired diamond simulation with feedback on both sides](nodes/hybrid/network.md)
 - [Which assumptions make the single-path gap disappear?](nodes/hybrid/path-checks.md)
 - [What wakes a held queue after interference clears?](nodes/hybrid/recovery.md)
+- [Common walks, discarded samples and correlated exits](nodes/oracles/age.md)
 - [Independent build and reader review](nodes/oracles/cold-read.md)
 - [Five million executions test the half guarantee and its limits](nodes/oracles/fixed.md)
 - [Independent distance and capacity checks](nodes/oracles/geometry.md)
@@ -45,6 +47,7 @@
 - [Waiting alone cannot lower losses in a single queue](nodes/proofs/one-queue.md)
 - [A second threshold for transmission efficiency](nodes/proofs/pooled.md)
 - [One finite batch is optimal at every priority threshold](nodes/proofs/priority.md)
+- [How many delayed exit bits prevent an overflow?](nodes/proofs/probe.md)
 - [Two runs determine every stable starting state](nodes/proofs/programs.md)
 - [Usable storage is a coverage function of the sources](nodes/proofs/rank.md)
 - [Measure the cost of refusing before queues settle](nodes/proofs/residual.md)
@@ -53,9 +56,12 @@
 - [Deferring transfers can cost an unbounded factor](nodes/proofs/timing.md)
 - [Two directed walks certify the storage at a vertex](nodes/proofs/walks.md)
 - [How a missed slot becomes a loss](nodes/sea/capacity.md)
+- [What is a complete transcript worth?](nodes/sea/decisions.md)
+- [Prediction at the age of actual use](nodes/sea/forecast.md)
 - [Two limits on information advantages](nodes/sea/information.md)
 - [Legal transfers and equilibrium bounds](nodes/sea/pressure.md)
 - [What can a sender know about the next relay?](nodes/sea/relays.md)
+- [Which measurements can influence this command?](nodes/sea/telemetry.md)
 
 ## Refuted
 
@@ -63,6 +69,7 @@
 - [Arbitrary partial bursts and changing graphs always settle uniquely](nodes/oracles/early.md)
 - [A positive differential always makes more space useful](nodes/oracles/small-source.md)
 - [Faster changes alone force a local win](nodes/oracles/volatility.md)
+- [Replacing every report by a younger one always helps](nodes/oracles/younger.md)
 
 ## Partial
 

@@ -223,3 +223,4 @@ The priorities below use the same four-component rubric.
 | Posterior path prices, delayed edge use and geometry of competing paths | 5+4+5−1 = 13 | SD + S1 | 2 |
 | How much can a few returning acknowledgments reveal under joint shocks? | 5+4+5−1 = 13 | SD | 2 |
 | Attack scalar age rules, hidden-state leakage and universal dominance claims | 5+4+5−1 = 13 | S3 | 2 |
+| Can one hidden most recent transition force strict overflow even below the mean-error threshold? Compare every policy on the full tree at capacities near the horizon. | 5+5+5−1 = 14 | S1 | 3 |

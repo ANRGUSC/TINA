@@ -6,9 +6,9 @@ track: "sea"
 status: "verified"
 branch_budget_remaining: 3
 created: "2026-12-14"
-updated: "2026-12-14"
+updated: "2026-12-15"
 depends_on: ["proof-feedback", "proof-pooled", "oracle-graphs"]
-enables: []
+enables: ["proof-probe"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Markets.lean", "theorems": ["Relay.Markets.lane_counts", "Relay.Markets.marginal_drops", "Relay.Markets.loss_floor", "Relay.Markets.floor_attained", "Relay.Markets.fresh_ratio", "Relay.Markets.both_iff", "Relay.Markets.pooled_iff", "Relay.Markets.one_bit_totals", "Relay.Markets.Three.thresholds", "Relay.Markets.Three.concrete_totals", "Relay.Markets.Three.one_bit_gap"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/graph_oracle.py", "command": "python scripts/experiments/graph_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -80,4 +80,5 @@ tests the objective, including equal marginals and distinct joint laws.
 - Uses [Sharp delay thresholds with arbitrary later feedback](feedback.md)
 - Uses [A second threshold for transmission efficiency](pooled.md)
 - Uses [Independent enumeration of directed graphs and outage sets](../oracles/graph-checks.md)
+- Enables [How many delayed exit bits prevent an overflow?](probe.md)
 - [Research index](../../INDEX.md)

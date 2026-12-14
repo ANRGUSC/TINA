@@ -27,6 +27,8 @@ import Sea.Graded
 import Sea.Greedy
 import Sea.Information
 import Sea.Interruptions
+import Sea.Lanes
+import Sea.LanesRenewal
 import Sea.Ledger
 import Sea.Line
 import Sea.LineCost

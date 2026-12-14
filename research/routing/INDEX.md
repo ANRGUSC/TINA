@@ -82,6 +82,7 @@
 - [What one held relay command costs](nodes/sea/epoch.md)
 - [Prediction at the age of actual use](nodes/sea/forecast.md)
 - [Two limits on information advantages](nodes/sea/information.md)
+- [When long holds favor queue observations on parallel relays](nodes/sea/lanes.md)
 - [Legal transfers and equilibrium bounds](nodes/sea/pressure.md)
 - [What can a sender know about the next relay?](nodes/sea/relays.md)
 - [One copy inequality and one redraw inequality control every horizon](nodes/sea/renewal.md)

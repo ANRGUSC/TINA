@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["anchor-five"]
-enables: ["oracle-recovery", "direct-bypass"]
+enables: ["oracle-recovery", "direct-bypass", "proof-flips"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Capacity.lean", "theorems": ["Routing.run_append", "Routing.run_drops_last", "Routing.drops_last", "Routing.conservation", "Routing.accounting", "Routing.delivery_pos"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["Compose multiple blocks without resetting the resident queue."]
@@ -47,4 +47,5 @@ require independent link states, a stochastic model, or a particular routing rul
 - Uses [Five paired traces](../../anchors/ANCHORS.md)
 - Enables [Independent recovery of all five anchors](../oracles/recovery.md)
 - Enables [A route change has to beat the next admission](../direct/first-hit.md)
+- Enables [A causal switch can chase yesterday’s good link](../proofs/flips.md)
 - [Research index](../../INDEX.md)

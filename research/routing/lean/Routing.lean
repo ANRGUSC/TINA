@@ -59,6 +59,7 @@ import Sea.RareLaw
 import Sea.RareLocal
 import Sea.RareReports
 import Sea.RareResidual
+import Sea.RateGeneral
 import Sea.RatioFloor
 import Sea.Recency
 import Sea.Reconfigure

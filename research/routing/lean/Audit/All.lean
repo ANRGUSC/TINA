@@ -848,6 +848,11 @@ import Routing
 #print axioms Routing.RareResidual.total_constant
 #print axioms Routing.RareResidual.uniform
 #print axioms Routing.RareResidual.rare
+#print axioms Routing.RateGeneral.dist_nonneg
+#print axioms Routing.RateGeneral.dist_covers
+#print axioms Routing.RateGeneral.dist_bound
+#print axioms Routing.RateGeneral.finite_geometric
+#print axioms Routing.RateGeneral.repair
 #print axioms Routing.RatioFloor.half
 #print axioms Routing.RatioFloor.segment
 #print axioms Routing.RatioFloor.failure_bound

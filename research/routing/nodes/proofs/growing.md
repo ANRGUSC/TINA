@@ -207,12 +207,6 @@ $(2,9,13)$ the three positions of A in increasing age order give
 $\ell=13,125/8,17$ respectively. The limiting argument uses the
 uniform inequalities above.
 
-[The exhaustive checks](../../scripts/experiments/growing.py) replay the
-single-flag miss bounds and the causal rule for all permutations of the
-three labels at selected age vectors. They also test the multiple-flag
-allowance on two-flag tapes. The estimates for arbitrary horizons and
-flag counts are proved above.
-
 ## Connected nodes
 
 - Uses [One crossing at every horizon of at least two epochs](segments.md)

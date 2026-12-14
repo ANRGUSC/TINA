@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["oracle-epochs", "sea-epoch"]
-enables: ["proof-horizon", "causeway-epochs", "proof-rare-general", "oracle-rare", "hybrid-rare"]
+enables: ["proof-horizon", "causeway-epochs", "proof-rare-general", "oracle-rare", "hybrid-rare", "sea-rare-reports"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/epoch_memory.py", "command": "python scripts/experiments/epoch_memory.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -93,4 +93,5 @@ The proof uses the finite integer checks in the script and the span bound above.
 - Enables [A limiting crossover for every fixed vector of positive report ages](rare-general.md)
 - Enables [Finite brackets through 1,600 epochs and a hidden-date test](../oracles/rare.md)
 - Enables [A finite error bound from all 1,470 action comparisons](../hybrid/rare.md)
+- Enables [Propagating error through reports with vanishing probability](../sea/rare-reports.md)
 - [Research index](../../INDEX.md)

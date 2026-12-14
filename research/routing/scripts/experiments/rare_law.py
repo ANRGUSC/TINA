@@ -3,7 +3,8 @@
 from collections import defaultdict
 from fractions import Fraction as F
 from functools import lru_cache
-from math import comb
+from itertools import permutations, product
+from math import comb, factorial
 import json
 
 W = (1, 5, 5, 5, 5, 5, 5, 1)
@@ -136,6 +137,92 @@ def isolated():
     return rows
 
 
+def canonical(m, i, q):
+    if m:
+        return i if i & m else next(k for k in LANES if k & m)
+    if q == 7:
+        return 4
+    return i if not i & q else next(k for k in LANES if not k & q)
+
+
+@lru_cache(None)
+def settled_held(state, x):
+    loss = 0
+    for _ in range(4):
+        m, i, q = state
+        d, (j, u, _) = packet(i, q, x, canonical(m, i, q))
+        state = (x, j, u)
+        loss += d
+    _, i, q = state
+    d, (j, u, _) = packet(i, q, x, canonical(x, i, q))
+    assert (x, j, u) == state and d == 3 * (not x)
+    return state, loss - 12 * (not x)
+
+
+@lru_cache(None)
+def settled_local(state, x):
+    loss = 0
+    for _ in range(4):
+        i, q, order = state
+        d, state = packet(i, q, x, order=order)
+        loss += d
+    i, q, order = state
+    assert packet(i, q, x, order=order) == (3 * (not x), state)
+    return state, loss - 12 * (not x)
+
+
+def canonical_limits():
+    """Check every four-epoch stabilization and compute Poisson coefficients."""
+    for m, i, q, x in product(range(8), LANES, range(8), range(8)):
+        settled_held((m, i, q), x)
+    for i, q, order, x in product(LANES, range(8), permutations(LANES), range(8)):
+        settled_local((i, q, order), x)
+    states = defaultdict(int)
+    for x, w in enumerate(W):
+        h, d = settled_held((x, 1, 0), x)
+        g, k = settled_local((1, 0, LANES), x)
+        states[h, g, d - k] += w
+    out = []
+    for n in range(10):
+        rows = defaultdict(int)
+        for (_, _, gap), w in states.items():
+            rows[gap] += w
+        total = 32**(n + 1)
+        assert sum(rows.values()) == total
+        mean = F(sum(g * w for g, w in rows.items()), total)
+        out.append({"redraws": n, "mean_gap": str(mean),
+                    "held_wins": str(F(sum(w for g, w in rows.items() if g < 0), total)),
+                    "queue_wins": str(F(sum(w for g, w in rows.items() if g > 0), total)),
+                    "ties": str(F(rows[0], total))})
+        if n < 9:
+            new = defaultdict(int)
+            for (h, g, gap), weight in states.items():
+                for x, w in enumerate(W):
+                    u, d = settled_held(h, x)
+                    v, k = settled_local(g, x)
+                    new[u, v, gap + d - k] += weight * w
+            states = new
+    assert out[0]["mean_gap"] == "-5/32" and out[1]["mean_gap"] == "175/256"
+    return out
+
+
+def crossing_intervals(rows):
+    """Evaluate win probabilities uniformly on the unit-age crossing bracket."""
+    lo = F(18531832467362087265, 10**20)
+    hi = lo + F(1, 10**20)
+    length = len(rows)
+    a = [lo**j / factorial(j) for j in range(length)]
+    b = [hi**j / factorial(j) for j in range(length)]
+    tail = hi**length / factorial(length) / (1 - hi / (length + 1))
+    intervals = {}
+    for key in ("held_wins", "queue_wins", "ties"):
+        p = [F(row[key]) for row in rows]
+        lower = sum(x * y for x, y in zip(a, p)) / (sum(b) + tail)
+        upper = (sum(x * y for x, y in zip(b, p)) + tail) / sum(a)
+        intervals[key] = enclose(lower, upper)
+    return intervals
+
+
 def swap(x):
     return (x & 1) | ((x & 2) << 1) | ((x & 4) >> 1)
 
@@ -190,6 +277,13 @@ def compare(e):
             assert all(k & m for k in actions)
             if i & m:
                 assert actions == (i,)
+        elif q == 7:
+            assert actions == LANES
+        elif i & q:
+            assert actions == tuple(k for k in LANES if not k & q)
+        else:
+            assert actions == (i,)
+        assert canonical(m, i, q) in actions
         return v, actions
 
     @lru_cache(None)
@@ -247,10 +341,13 @@ def compare(e):
 
 
 def check():
+    coeffs = canonical_limits()
     return {"status": "pass", "exact_lattice_checks": lattice_checks(),
             "law_enclosures": {str(c): poisson(c) for c in (F(0), F(1, 10), F(1), F(4))},
             "bc_mask_aligned_gap_mirrored_gap": isolated(),
             "dead_mask_aligned_gap_mirrored_gap": escape(),
+            "canonical_unit_age_limits_given_redraws": coeffs,
+            "unit_age_crossing_enclosures": crossing_intervals(coeffs),
             "optimal_unit_age_checks_c_one_tenth": [compare(e) for e in (2, 4, 8)]}
 
 

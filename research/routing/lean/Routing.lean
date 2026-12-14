@@ -57,6 +57,7 @@ import Sea.Rank
 import Sea.RareClock
 import Sea.RareLaw
 import Sea.RareLocal
+import Sea.RareReports
 import Sea.RareResidual
 import Sea.RatioFloor
 import Sea.Recency

@@ -109,6 +109,9 @@ common terminal state after ignoring installation on a full dead
 mask, the table, and all finite inequalities above. For rational
 weights, clear a common denominator before using `weighted_bound`.
 
+The [isolated-event enumeration](../../scripts/experiments/rare_held.py)
+also checks each word and tests alternatives after a changed report.
+
 ## Connected nodes
 
 - Uses [How much a held controller loses when a mask is redrawn](../sea/three.md)

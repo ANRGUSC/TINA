@@ -7,7 +7,7 @@ status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
-depends_on: ["proof-segments", "proof-queue-epochs", "proof-tail-epochs", "proof-rare-general"]
+depends_on: ["proof-segments", "proof-queue-epochs", "proof-tail-epochs", "proof-rare-general", "proof-equal"]
 enables: []
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RareLaw.lean", "theorems": ["Routing.RareLaw.segment", "Routing.RareLaw.storage", "Routing.RareLaw.absolute_total", "Routing.RareLaw.continuation", "Routing.RareLaw.repair", "Routing.RareLaw.repair_risk", "Routing.RareLaw.setup_bc", "Routing.RareLaw.after_bc", "Routing.RareLaw.lag_one", "Routing.RareLaw.win_weights", "Routing.RareLaw.mark_weight", "Routing.RareLaw.atom_row", "Routing.RareLaw.atom_total", "Routing.RareLaw.exclude", "Routing.RareLaw.retain", "Routing.RareLaw.fill_bound", "Routing.RareLaw.prefer_empty", "Routing.RareLaw.jammed", "Routing.RareLaw.after_jam", "Routing.RareLaw.full_fee", "Routing.RareLaw.full_lag", "Routing.RareLaw.escape_weights"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/rare_law.py", "command": "python scripts/experiments/rare_law.py", "last_exit_code": 0}]}
@@ -18,6 +18,9 @@ extension_hooks: ["H51"]
 
 Use the [three-relay experiment](segments.md) with any fixed positive
 integer report ages of maximum $a$. Put $r=1-p=c/E$ with $0\le c\le E$.
+Take limits at fixed $c$ unless otherwise stated.
+The finite bounds allow this entire range. Unless specified, limits and
+uniform first-moment statements fix $c$ and let $E$ grow.
 Run an expected-loss optimizer from each class on the **same masks**.
 Write $L_R,L_Q$ for their realized losses, $B$ for three times the number
 of all-dead epochs and $X_E=B/(3E)$. Set $b=1/32$ and $s=1-b$.
@@ -180,11 +183,11 @@ A useful command comparison works with arbitrary carried packets.
 When two held senders use identical future commands and masks, the
 extra losses of the first are at most the number of extra occupied
 lanes plus one if the installed routes differ and the second sender's
-installed queue is empty. Testing a lane with extra occupancy can cost
+installed queue is empty. Choosing a lane with extra occupancy can cost
 one and then removes the difference. Other occupancies cannot create
 differences. The first common command aligns the installations.
-An extra setup charge requires that the second sender stayed on an
-empty lane.
+For the setup to cost an additional loss the second sender must
+have stayed on an empty lane.
 
 Change one command from $j$ to $k$ and simulate the original sender
 thereafter. This is causal since held senders see no queue feedback.
@@ -215,8 +218,9 @@ A, B, C. For $E\ge2$ and $p^a>4/5$ the following events suffice.
   two. Recency loses one over the whole run. The probability is
   $(5/32)^2(E-1)r p^{E+a-2}$.
 
-Both probabilities have positive limits when $c>0$. In particular the
-order-one absolute gap need not tend to zero at an equality of means.
+Both probabilities have positive limits when $c>0$. These bounds also hold along sequences of scales converging to a
+positive constant, including the mean crossing whenever its scaled
+limit is positive.
 
 ## Ties change the chance of a strict win
 
@@ -293,6 +297,110 @@ for the gap. Alternating the choices along a common convergent
 subsequence even gives a sequence of optimal programs with no gap
 limit. This does not settle convergence for a fixed tie convention.
 
+## What is unique with unit ages?
+
+At ages $(1,1,1)$ and $4/5<p<1$, **every optimal held program has
+the same law of $(L_R,B)$** for each finite horizon. The tie effect
+concerns the dependence on the other controller.
+
+In the comparison of a full $j$ with an empty $k$ on a known dead
+mask, take the continuation following $j$ to be optimal. There is
+positive probability of a fresh singleton $j$ and then copies until
+the end. In the common coordinates both choices now cost one and
+the extra resident on $k$ never causes a loss. Indeed every later
+optimal command must stay on $j$. The upper bound charging one for
+that resident is strict here, including when no later command remains.
+Hence a full choice is strictly worse whenever an empty one is
+available. At startup on a dead report, staying on A also saves
+strictly with positive probability.
+
+This describes the entire set of possible optimal actions. The
+multiple choices on a nonempty report permute previously live,
+empty lanes when the incumbent has failed. On a dead report after a
+dead epoch, the empty choices permute empty lanes with the full
+incumbent fixed. When all queues are full, the incoming installation
+does not affect either the current charge or the state after choosing
+the new target. In each case swapping tied targets preserves the
+conditional law up to relabeling, including the dead indicator.
+Backward induction on the remaining epochs gives equality of the
+joint laws from every such state. The previous mask, installed route
+and queues determine the conditional problem, since the entire mask
+history through the previous epoch is then available and the next
+mask uses only its predecessor. Taking mixtures covers arbitrary
+optimal tie choices depending on history or private randomness.
+
+### A finite description of the limiting pair
+
+Fix a canonical program that retains a known live incumbent, otherwise
+uses the first known live lane in A, B, C order, and on a dead report
+fills the first empty lane or chooses C if full. For a nonempty
+constant mask it installs a working route by the second epoch. On a
+dead one three epochs fill all queues and a fourth installs C. Recency
+also settles by the fourth epoch. On a nonempty mask its installed
+route works by the end of the second epoch by the [copy check](segments.md),
+and one more epoch fixes the priority order. On a dead mask it fills
+all queues and the order stays fixed.
+
+Draw the Poisson process and its labels as above. For each segment
+simulate **four epochs** on its label, carrying forward all state.
+For the first held command take the first label as the monitoring
+report. Sum the losses less twelve per dead segment. Write $(Z_R,Z_Q)$
+for the two results. Further copies add zero centered cost. In
+particular the centered pair depends only on the ordered labels.
+Conditional on those labels, $X$ has the order-statistic law already
+given, with the same endpoint conventions.
+
+For $E\ge4$ the total variation distance between the law of
+$(L_R-B,L_Q-B)$ for this pair of rules and that of $(Z_R,Z_Q)$ is at
+most $(8c+4c^2)/E$. In the coupling used for the CDF, matching all
+redraws in order fails with probability at most $(c+c^2)/E$. Allow
+another $r$ for a redraw into epoch zero. A segment shorter than four
+epochs requires a flag in the first or last three internal positions
+or two internal flags within three positions, of combined probability
+at most $6r+3Er^2$. Off this union the centered pairs agree exactly.
+Consequently $(X_E,L_R-B,L_Q-B)$ converges jointly to $(X,Z_R,Z_Q)$,
+and the marginal convergence of $(X_E,L_R-B)$ holds for **every**
+expected-loss optimizer. The centered held marginal also inherits the
+total variation bound.
+
+The mirrored dead-prefix construction has an actual joint limit too.
+Use the canonical program for its first sender. In the Poisson model
+cut at $1-\lambda/c$. Mirror the continuation there if all masks from
+the initial draw through the cut are dead. When the cut is zero,
+test just the initial mask and mirror after the initial dead run has
+filled the queues, before the first redraw. Switching between the two
+full-queue installations on a dead stretch has zero centered cost.
+For a positive cut there is almost surely no point at the cut, so
+rounding the cut to the discrete boundary eventually leaves the same
+labels on either side and enough copies for stabilization. At a zero
+cut the unmirrored prefix has three epochs and the first Poisson
+point, if present, is strictly later. Thus the same coupling gives
+convergence in probability of the centered pair to this construction.
+The positive win separation proves the two limits differ.
+
+### Strict wins at the mean crossing
+
+For the canonical held rule and A, B, C recency, the [unit-age
+crossing](equal.md) gives the following limiting probability intervals.
+
+| Outcome | Lower bound | Upper bound |
+|---|---:|---:|
+| Held loses fewer | 0.144911507504 | 0.144911507505 |
+| Queue loses fewer | 0.083090418545 | 0.083090418546 |
+| Equal losses | 0.771998073949 | 0.771998073950 |
+
+These bounds also apply to the limits taken at the finite-horizon
+mean crossings. Their scaled parameters converge, and the Poisson
+mixture varies continuously with the parameter by uniform tail
+control on compact intervals. For each redraw count through nine,
+the calculation propagates integer mask weights on the two settled
+states and the signed gap. Conditional on one redraw, for example,
+the three probabilities are $95/1024,15/32,449/1024$. Multiply each
+conditional probability by $c^n/n!$, sum, and divide by the sum of
+the same weights without probabilities. Bound all positive terms
+using the endpoints of the crossing bracket. The omitted tail of
+either sum is at most $c^{10}/[10!(1-c/11)]$ at the upper endpoint.
+
 ## A second comparison and reproducible checks
 
 Another pair differs only when the monitoring mask is $\{B,C\}$.
@@ -307,8 +415,11 @@ This gives the same strict win weights zero and ten in units of $1/32$.
 
 Run [rare_law.py](../../scripts/experiments/rare_law.py) for 35 exact
 checks of the lattice distribution against a two-state recursion,
-outward rational bounds on the Poisson mixture and a separate exact
-unit-age Bellman calculation. The mixture sums through 36 redraws and
+outward rational bounds on the Poisson mixture, the crossing table
+and a separate exact unit-age Bellman calculation. The code checks
+all 1,536 held and 1,152 recency initial-state and mask combinations
+for stabilization in four epochs. The dead-time mixture sums through
+36 redraws and
 bounds each omitted tail by its first term times a geometric factor.
 The density uses the tail weighted by $n$. At $E=8,c=1/10$ the
 increases in unconditional win probability are between $0.000570190056$
@@ -331,4 +442,5 @@ are proved in this note.
 - Uses [When remembering the last exit test is optimal](queue-epochs.md)
 - Uses [How often can the held policy catch up?](tail.md)
 - Uses [A limiting crossover for every fixed vector of positive report ages](rare-general.md)
+- Uses [Four occupancy counts when all report ages agree](equal.md)
 - [Research index](../../INDEX.md)

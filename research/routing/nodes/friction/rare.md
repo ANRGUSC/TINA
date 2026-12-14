@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-rare-general", "sea-rare-residual"]
-enables: ["hybrid-rare"]
+enables: ["hybrid-rare", "sea-rare-reports"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RareClock.lean", "theorems": ["Routing.RareClock.deficit", "Routing.RareClock.jensen", "Routing.RareClock.harmonic", "Routing.RareClock.axes", "Routing.RareClock.grid", "Routing.RareClock.matched"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/general.py", "command": "python scripts/experiments/general.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -57,9 +57,14 @@ check all actions and one witness per state on the 490-state graph.
 A residual of order $r^2$ gives total error $O(r+Er^2)$, which
 vanishes uniformly for bounded $c=Er$.
 
+The [clock bound](../../lean/Sea/RareClock.lean) in `matched`
+and [row sensitivity check](../../scripts/experiments/general.py)
+supply the two constants in the opening estimate.
+
 ## Connected nodes
 
 - Uses [A limiting crossover for every fixed vector of positive report ages](../proofs/rare-general.md)
 - Uses [From Bellman residuals to a uniform horizon error](../sea/rare-residual.md)
 - Enables [A finite error bound from all 1,470 action comparisons](../hybrid/rare.md)
+- Enables [Propagating error through reports with vanishing probability](../sea/rare-reports.md)
 - [Research index](../../INDEX.md)

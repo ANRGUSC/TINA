@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "proof-queue-epochs", "anchor-rare"]
-enables: ["direct-redraw-price", "oracle-rare", "proof-growing"]
+enables: ["direct-redraw-price", "oracle-rare", "proof-growing", "proof-rare-law"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rare_oracle.py", "command": "python scripts/experiments/rare_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -191,4 +191,5 @@ adding this bound. The upper endpoint is positive before adding it.
 - Enables [The cost of the first redraw repeats unchanged](../direct/redraw-price.md)
 - Enables [Finite brackets through 1,600 epochs and a hidden-date test](../oracles/rare.md)
 - Enables [How the crossing moves when reporting delays grow with the horizon](growing.md)
+- Enables [A common dead-time law and different chances of winning](rare-law.md)
 - [Research index](../../INDEX.md)

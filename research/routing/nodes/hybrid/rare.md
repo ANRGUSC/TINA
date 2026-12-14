@@ -7,7 +7,7 @@ status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
-depends_on: ["friction-rare", "sea-rare-residual", "proof-epoch-memory", "proof-rare-held", "oracle-rare"]
+depends_on: ["sea-rare-reports", "friction-rare", "sea-rare-residual", "proof-epoch-memory", "proof-rare-held", "oracle-rare"]
 enables: ["hybrid-bracket"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rare_certificate.py", "command": "python scripts/experiments/rare_certificate.py", "last_exit_code": 0}]}
@@ -94,7 +94,8 @@ $$
  \|T_y h-T_y h'\|_*\le\|h-h'\|_* .
 $$
 
-This is why the [rare-report multiplier](../friction/rare.md) can
+The [report-weighted bound](../sea/rare-reports.md) formalizes this transport
+calculation after clearing denominators. This is why the [rare-report multiplier](../friction/rare.md) can
 stay in the calculation all the way to the initial expectation.
 
 ## A checkable trial column
@@ -196,6 +197,7 @@ mathematical arguments outside Lean.
 
 ## Connected nodes
 
+- Uses [Propagating error through reports with vanishing probability](../sea/rare-reports.md)
 - Uses [Which errors survive the rare-redraw limit?](../friction/rare.md)
 - Uses [From Bellman residuals to a uniform horizon error](../sea/rare-residual.md)
 - Uses [A finite controller can need arbitrarily old reports](../proofs/epoch-memory.md)

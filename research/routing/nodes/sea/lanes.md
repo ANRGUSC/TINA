@@ -46,7 +46,7 @@ $m-|X|+f\le m$ offers, regardless of length or how many epoch boundaries
 it crosses. Starting empty saves the extra unit. When $X=\varnothing$,
 any $k$ slots lose exactly $k+|q|-|q'|$ offers by storage balance.
 
-Lean in **Sea/Lanes.lean**, namespace **Routing.Epoch**, proves
+Lean in [Lanes.lean](../../lean/Sea/Lanes.lean), namespace **Routing.Epoch**, proves
 `g_loss`, `slot_spends`, `walk_trace`, `walk_add`, `walk_spends`,
 `walk_redraw_flag`, `walk_loss`, `walk_start` and `walk_dead`.
 
@@ -110,7 +110,7 @@ be one epoch's drops.
   $$
   whenever the bracket is nonnegative. The final potential is nonnegative.
 
-Lean in **Sea/LanesRenewal.lean**, namespace **Routing.Lanes**, proves
+Lean in [LanesRenewal.lean](../../lean/Sea/LanesRenewal.lean), namespace **Routing.Lanes**, proves
 `flag_le_account`, `copy`, `onset`, `redraw`, `first`, `certificate`,
 `total_sender`, `total_controller`, `strict`, `strict_test`, `miss_pos`,
 `strict_full_support` and `strict_long`. The two total identities match

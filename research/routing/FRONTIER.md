@@ -17,6 +17,10 @@ revisions. These are ordered by the earliest decisive result.
 | 5 | Can two changes of ordering occur when reporting age, review calendar and mask dwell are varied independently? | 5+4+5−1 = 13 | SD | 2 |
 | 6 | Which simultaneous reports cross a common bottleneck in time to remove a forced drop after accounting for displaced data? | 5+4+5−2 = 12 | SD | 2 |
 
+### A stronger form of question 1
+
+Can the same calculation bound the probability that a held policy ever catches up after a specified horizon? This scores 5+4+5−1 = 13 with a two-revision direct budget. Test an exponential of the compensated gap over every possible input to the redraw step.
+
 ### Decisive tests
 
 1. Compare each controller to three drops per all-dead epoch. Charge

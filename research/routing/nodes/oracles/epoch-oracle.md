@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-epochs", "sea-epoch", "refuted-fixed-priority", "refuted-short-memory"]
-enables: []
+enables: ["proof-queue-epochs"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/epoch_oracle.py", "command": "python scripts/experiments/epoch_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -70,4 +70,5 @@ The exception helps precisely below $(131-16\sqrt{67})/3$ on $[0,1]$. This compa
 - Uses [What one held relay command costs](../sea/epoch.md)
 - Uses [A fixed priority among vacant relays remains optimal](fixed-priority.md)
 - Uses [Latest reports plus previous commands always suffice](short-memory.md)
+- Enables [When remembering the last exit test is optimal](../proofs/queue-epochs.md)
 - [Research index](../../INDEX.md)

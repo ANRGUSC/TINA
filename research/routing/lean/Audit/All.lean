@@ -707,6 +707,11 @@ import Routing
 #print axioms Pressure.rank_submodular
 #print axioms Pressure.rank_tight_iff
 #print axioms Pressure.rank_gain_pos
+#print axioms Routing.Recency.stable
+#print axioms Routing.Recency.fee_loss
+#print axioms Routing.Recency.sample
+#print axioms Routing.Recency.drop_bound
+#print axioms Routing.Recency.checked
 #print axioms Reconfigure.series_sum
 #print axioms Reconfigure.gain_sum
 #print axioms Reconfigure.held_exact

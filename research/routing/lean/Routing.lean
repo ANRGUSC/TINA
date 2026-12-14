@@ -50,6 +50,7 @@ import Sea.Probe
 import Sea.Profiles
 import Sea.Program
 import Sea.Rank
+import Sea.Recency
 import Sea.Reconfigure
 import Sea.Relays
 import Sea.Remote

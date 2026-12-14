@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-three"]
-enables: []
+enables: ["proof-segments"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Frozen.lean", "theorems": ["Routing.Frozen.held_value", "Routing.Frozen.held_optimum", "Routing.Frozen.queue_lower", "Routing.Frozen.greedy_tail", "Routing.Frozen.greedy_value", "Routing.Frozen.queue_optimum", "Routing.Frozen.frozen_gap", "Routing.Frozen.frozen_ranking"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -56,4 +56,5 @@ Stay on the installed lane when empty. Otherwise take the first empty buffer in 
 ## Connected nodes
 
 - Uses [How much a held controller loses when a mask is redrawn](../sea/three.md)
+- Enables [One crossing at every horizon of at least two epochs](segments.md)
 - [Research index](../../INDEX.md)

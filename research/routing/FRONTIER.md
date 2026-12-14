@@ -127,3 +127,6 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Every subset of sources obeys a common saturation bound. Test submodularity and greedy priority schedules. | 5+5+5−1 = 14 | S1 | 3 |
 | Generalize the original BCP gradient example to arbitrary timed offers and temporary service restrictions | 5+5+5−1 = 14 | S1 | 2 |
 | Exact feasible integer demands under adversarial transfer order, with adaptive selection of the next source | 5+5+5−1 = 14 | S1 | 3 |
+| Minimum rejected demand over all source choices, via maximum excess over a subset rank | 5+5+5−1 = 14 | S1 | 2 |
+| Test expressiveness on bipartite graphs. Can one neighbor set per source realize any coverage rank after accounting for one local slot? | 5+4+5−1 = 13 | S1 | 2 |
+| Construct an executable certificate, including an adaptive order and an overloaded subset for a user-supplied graph | 5+4+5−1 = 13 | SD | 2 |

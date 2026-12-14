@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-work", "sea-pressure"]
-enables: []
+enables: ["proof-line"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Ledger.lean", "theorems": ["WorkLedger.Run.balance", "WorkLedger.Balance.pool", "WorkLedger.Balance.single", "WorkLedger.budget", "WorkLedger.Walk.cycle", "WorkLedger.drain_exists"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Graded.lean", "theorems": ["Pressure.recovery_cost", "Pressure.walk_debt", "Pressure.trace_debt"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -53,4 +53,5 @@ $a\,d(s)$ successful hops including exits. Failures must be added.
 
 - Uses [Why a lower attempt ratio can coexist with more failures](attempts.md)
 - Uses [Legal transfers and equilibrium bounds](../sea/pressure.md)
+- Enables [An unbounded gap on a single path](line.md)
 - [Research index](../../INDEX.md)

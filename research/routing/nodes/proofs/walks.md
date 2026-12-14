@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-saturation"]
-enables: []
+enables: ["proof-distance"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Paths.lean", "theorems": ["Pressure.Peak.attains", "Pressure.Base.attains", "Pressure.peak_iff_walks", "Pressure.base_iff_walks"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -48,4 +48,5 @@ all the packet trajectories.
 ## Connected nodes
 
 - Uses [Exact storage before the first loss on a directed graph](saturation.md)
+- Enables [Exactly how much burst traffic can a graph absorb?](distance.md)
 - [Research index](../../INDEX.md)

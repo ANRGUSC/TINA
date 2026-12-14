@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-probe", "proof-disruption", "sea-decisions"]
-enables: ["proof-persistence", "proof-polynomial"]
+enables: ["proof-persistence", "proof-polynomial", "anchor-rate"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/relay_hold.py", "command": "python scripts/experiments/relay_hold.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -127,4 +127,5 @@ and reporting delays in physical slots. These are finite experiments.
 - Uses [What is a complete transcript worth?](../sea/decisions.md)
 - Enables [Three sharp crossings on the same three-relay graph](../proofs/persistence.md)
 - Enables [Certifying a policy comparison on a whole interval](../proofs/polynomial.md)
+- Enables [When can a private coin save attempts?](../../anchors/rate.md)
 - [Research index](../../INDEX.md)

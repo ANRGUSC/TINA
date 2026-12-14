@@ -41,6 +41,7 @@ See the [graph examples](graphs.md) and [five mixed-age examples](controller.md)
 For longer horizons, see the [three-epoch checks and frozen limits](epochs.md).
 
 For the rare-redraw scaling, use [five exact controls](rare.md).
+For delivery floors, see [the four rate checks](rate.md).
 
 ## Connected nodes
 

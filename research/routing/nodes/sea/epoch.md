@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-epochs"]
-enables: ["oracle-epochs", "sea-lanes", "sea-three", "proof-epoch-memory", "proof-efficiency", "proof-pooled-floor", "hybrid-standby"]
+enables: ["oracle-epochs", "sea-lanes", "sea-three", "proof-epoch-memory", "proof-efficiency", "proof-pooled-floor", "hybrid-standby", "anchor-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Epoch.lean", "theorems": ["Routing.Epoch.pop_le", "Routing.Epoch.pop_zero", "Routing.Epoch.pop_fill", "Routing.Epoch.charge_lower", "Routing.Epoch.charge_empty", "Routing.Epoch.slot_loss", "Routing.Epoch.slot_loss_le", "Routing.Epoch.pop_split", "Routing.Epoch.slot_balance", "Routing.Epoch.run_balance", "Routing.Epoch.recovered_counts", "Routing.Epoch.block_succ", "Routing.Epoch.block_eq_epoch", "Routing.Epoch.block_loss", "Routing.Epoch.epoch_loss", "Routing.Epoch.expand_length", "Routing.Epoch.run_expand", "Routing.Epoch.replay_counts", "Routing.Epoch.replay_loss", "Routing.Epoch.run_held_lower", "Routing.Epoch.weighted_lower", "Routing.Epoch.frozen_cons", "Routing.Epoch.frozen_empty", "Routing.Epoch.pop_pos", "Routing.Epoch.frozen_lower", "Routing.Epoch.frozen_attained"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -87,4 +87,5 @@ Stay on a live initial route or change to a live one and keep it. If the initial
 - Enables [More deliveries with fewer attempts per delivery](../proofs/efficiency.md)
 - Enables [Five halves is sharp only with at most one delivery](../proofs/floor.md)
 - Enables [Why waiting on C minimizes the mean cost of leaving a dead mask](../hybrid/standby.md)
+- Enables [When can a private coin save attempts?](../../anchors/rate.md)
 - [Research index](../../INDEX.md)

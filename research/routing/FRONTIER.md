@@ -2,7 +2,53 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
 
-## Next cycle · Does the scaled redraw threshold converge?
+## Fifth cycle · Shortlist
+
+Scores add unification, blocker removal and falsifiability, then subtract
+redundancy. Each component ranges from 1 through 5. Budgets count
+revisions to the abstraction. The first three tests address the same
+threshold by different methods.
+
+| Rank | Sharpening | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | Does the optimal delayed controller have a finite limiting control problem at $1-p=c/E$ for every fixed vector of positive ages? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | Can an exact interval calculation isolate the limit of $E(1-p_E)$ at ages $(1,2,3)$ while allowing ties and changes of policy? | 5+5+5−1 = 14 | SD | 3 |
+| 3 | Which states and actions matter on long constant runs, including free repositioning while every exit is dead? | 5+5+5−1 = 14 | S1 | 3 |
+| 4 | Do both losses share a limiting dead-time fraction, and does knowing this fraction predict who wins after subtracting it? | 5+4+5−1 = 13 | S1 | 2 |
+| 5 | At which expected delivery floors do the optimal pooled attempt costs change order, and can one policy attain both optima? | 5+4+5−1 = 13 | SD | 2 |
+| 6 | Can a dated message mixing two epochs obstruct the causal simulation used to prove a unique crossing? | 5+4+5−2 = 12 | SD | 2 |
+
+### Decisive tests
+
+1. Subtract three drops per all-dead epoch. Separate the deterministic
+   long-run choices from the transient caused by a new report. Bound
+   both the cost and the probability of overlapping transients uniformly
+   on a compact interval of $c$. Check that the limit retains the strict
+   increase of the normalized gap.
+2. Derive a small recursion over the constant runs for each controller.
+   Bound the residuals of the proposed optimal actions over an entire
+   interval and certify opposite signs at rational endpoints. Compare
+   with exact finite Bellman values. Separate a numerical estimate from
+   a root enclosure.
+3. Force a single mask change and reveal each differing bit on its own
+   date. Group the choices by the first change actually observed. Retain
+   full bad queues after switching away, charge setup even on live
+   destinations and allow repeated changes for free on a full dead mask.
+   Test whether an isolated event price depends on the remaining time.
+4. Use the same masks for both policies. Condition on the redraw count,
+   include repeated draws of the same mask and find all endpoint atoms
+   of the limiting dead fraction. Seek traces with the same fraction and
+   opposite strict winners. Distinguish statements valid for every
+   optimizer from statements using a particular tie convention.
+5. Fix the recovery deadline. Intersect the lower convex hull of expected
+   deliveries and attempts with the delivery floor. Include mixtures at
+   a binding floor, rule out infeasible targets and compare with the
+   best ratio among loss minimizers.
+6. Try a binary XOR whose two dates straddle a backward simulation cut.
+   A failed simulation leaves uniqueness open. Test optimal differences
+   at three ordered rational persistences for alternating strict signs.
+
+## Previous ranking · Does the scaled redraw threshold converge?
 
 Scores add unification, blocker removal and falsifiability, then subtract
 redundancy. Each component ranges from 1 to 5. Budgets count revisions

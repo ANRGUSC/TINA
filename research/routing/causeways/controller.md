@@ -1,7 +1,7 @@
 ---
 id: "causeway-controller"
 title: "What can an optimal controller recover from old reports?"
-state: "S7"
+state: "S8"
 track: "causeway"
 status: "verified"
 branch_budget_remaining: null

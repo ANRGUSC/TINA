@@ -2,6 +2,11 @@
   "experiments": {
     "anchors/scripts/anchors.py": "bc8872f534852856ff8f917170919e61fe295b77cc81c7d9d937786a18a2def0",
     "anchors/scripts/graph_anchors.py": "594c35d0ffccf7faa60af3e405f65c11bf8542e55f8457fee2539217f079ac17",
+    "anchors/scripts/mixed_anchors.py": "82bacef7e06f2fd74d3d7b8b47d3f21bf8c018feb73f79eed87300fe7cca79e3",
+    "scripts/experiments/age_oracle.py": "33e5d3a2f6bbba9ea1690c4305f5302934a8e08998194f9977e4bd1049218444",
+    "scripts/experiments/burst_oracle.py": "3887860bd6e23b2d98bd8ce3367269f3c069d2e20ff0b1dd8f1c94a88094cc6d",
+    "scripts/experiments/calendar_oracle.py": "836fa78cbd303300483b4a6aa3501aed78170ad1635f9913b7a8bf4478d0e6f9",
+    "scripts/experiments/curves.py --verify-plot": "644b85d6b8f72eb201e61128ff6a8ffc72c44958af1060e1d08588fe066de374",
     "scripts/experiments/distance.py": "7c275f32d22de733394b0f370740994205dd711b26d4fb2a305c02c43ba38129",
     "scripts/experiments/endpoints.py": "7fe1048ae01da104c72fb8c1187fea7590091b4400588f8c9da48b8d83e3175e",
     "scripts/experiments/estimator.py": "742927aeb1951aa667ec4751ab04826ac45354c4b6239555ce56464d7d4dc91f",
@@ -11,18 +16,21 @@
     "scripts/experiments/multisource.py": "c7241b3df87f2870e6f2a48139e07dbb7ea78c6dc52639c1d0a9ceee5434df06",
     "scripts/experiments/network.py --check": "28158b1fdde4d5eb690549454692d157343e0c2d0a72fba32859006414424264",
     "scripts/experiments/paths.py": "90b4369af29d0674f568fc28e2b5bce72321b94d4685c871523df9c13febba8e",
+    "scripts/experiments/persistence.py": "da1d6d5bcec0da285c6cea16b92fd66d5e11d66c07ff0c9c89a5e47afb9ff898",
+    "scripts/experiments/relay_hold.py": "71b583e25ed5f6fd0db52a67344e56e060516c8b0348e0ce2c2a91a29ec172d2",
     "scripts/experiments/tandem.py": "5ed960aa1a0dc13107a18649ab856227d4ba232546e44c1c6bf616f9d5210406",
     "scripts/experiments/valuecheck.py": "20dd240fada2791723b8b3aac9bc80b9b21968ff70a803366048b3f46fec1e63",
     "scripts/flowplan.py --self-check": "75882aed37285c33bc54cdc7183380ea84e8d402e9921a173ec4f7d774728a58",
     "scripts/plan.py": "bfb630950a202f6a3a1c6056fd580ad1bab763f7906e1252daa1234153e2d14d",
-    "scripts/plan.py --reverse": "20b63ce04b266e9558af10a0d0dc2b9480627fff029ad1696a5ac5a89e02e18e"
+    "scripts/plan.py --reverse": "20b63ce04b266e9558af10a0d0dc2b9480627fff029ad1696a5ac5a89e02e18e",
+    "scripts/review.py --self-check": "039ed00a33480c43a780f9de562971b64d513d74005e19cbd3a06a9f935e1ed0"
   },
   "graph": {
-    "dependencies": 122,
-    "nodes": 56
+    "dependencies": 191,
+    "nodes": 84
   },
   "lean": {
-    "audited": 583,
+    "audited": 1049,
     "axioms": [
       "Classical.choice",
       "Quot.sound",

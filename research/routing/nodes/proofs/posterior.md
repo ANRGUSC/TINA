@@ -16,7 +16,7 @@ extension_hooks: []
 
 # When every possible route pays for missing information
 
-Commit to a finite directed walk from $s$ to $t$ in a fixed graph with at least one such walk. Parallel arcs, cycles and shared segments are allowed. In world $w$ each traversal of arc $e$ costs $c_w(e)$. For each history, solve the shortest-path problem with arc prices $\sum_{w:H(w)=h}m_wc_w(e)$. This follows by exchanging the sums over worlds and traversals. Correlated arcs pose no difficulty. Condition on the entire transcript, including other reporters.
+Commit to a finite directed walk from $s$ to $t$ in a fixed graph with at least one such walk. Use a finite law with nonnegative integer weights and nonnegative integer costs, clearing denominators for rational data. Parallel arcs, cycles and shared segments are allowed. In world $w$ each traversal of arc $e$ costs $c_w(e)$. For each history, solve the shortest-path problem with arc prices $\sum_{w:H(w)=h}m_wc_w(e)$. This follows by exchanging the sums over worlds and traversals. Correlated arcs pose no difficulty. Condition on the entire transcript, including other reporters.
 
 There is a second shortest-path calculation that measures **regret against full information** directly. Let $d_w(v)$ be the shortest distance from $v$ to $t$, capped at the shortest distance from $s$ to $t$. Use the cap at vertices that cannot reach $t$. For $e=(u,v)$ define
 

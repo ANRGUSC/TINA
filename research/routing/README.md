@@ -1,150 +1,52 @@
-# How much traffic can backpressure save during an outage?
+# When do fresh queues beat an optimal routing controller?
 
-A finite network can have **100 usable queue slots and still lose 25 of
-100 offers**. In the [50-source example](nodes/direct/flow.md), 25 sources
-offer 75 packets but can reach only 50 slots. The remaining space is
-somewhere else. No legal schedule can admit more than 75. A controller
-that chooses the next source after each round of transfers attains 75
-even if an adversary chooses the transfers.
+A controller can know the entire interference law, receive reports about every exit and solve the right optimization problem. **How often can it revise the installed path, and how old is its evidence when packets actually use it?** These two constraints change the answer.
 
-[Read the graph proofs](causeways/graphs.md) · [Try your graph](nodes/direct/flow.md) · [Earlier comparisons](causeways/routing.md) · [All results](INDEX.md) · [Open questions](FRONTIER.md)
+[Read the results and proofs](causeways/controller.md) · [Try a reporting schedule](nodes/direct/review.md) · [Reproduce the crossings](nodes/proofs/persistence.md) · [All results](INDEX.md) · [Next questions](FRONTIER.md)
 
-## An exact answer on finite directed graphs
+## Two policies, three crossings
 
-The pressure rule moves one packet from $u$ to $v$ if $v$ has space
-and $q_u>q_v+h_{uv}$ for a positive integer edge penalty. During an
-outage the sink exits are closed. During recovery an exit can send if
-the queue exceeds its threshold. Successful moves occur one at a time
-using current occupancies. Settling means continuing until no move is
-legal. It leaves a gradient of packets in the network.
+In a six-offer example, three paths have report ages of one, two and three epochs. The central controller commits to a path for three slots. A local rule can follow current relay queues each slot. **Both lose one offer whenever they switch.** At each boundary an interference pattern is copied with probability $p$ and otherwise redrawn. Every exit is up half the time across this entire family.
 
-Let $B$ be the greatest settled occupancy with exits open. Start there.
-Suppose each source $i$ offers $d_i$ packets during the outage and
-all queues have capacity $C$. For each vertex $v$, compute $D_i(v)$,
-the cheapest walk from $i$ through $v$ to an exit, including the exit
-threshold. With $(x)^+=\max(0,x)$, missing walks worth zero and empty
-groups contributing zero, define
+- **Below $p\approx0.444644$**, one simple queue rule beats every held controller on both loss and attempts per delivery.
+- **Between $0.670924$ and $0.945912$**, the held controller can attain a lower cost per delivery, while queue-only control can deliver more.
+- **Above $p\approx0.945912$**, a single [four-case policy](nodes/proofs/persistence.md) using the delayed reports beats every queue-only policy on both measures.
 
-$$r(S)=\sum_v\max_{i\in S}(C-D_i(v))^+.$$
+The middle crossing separates the best pooled costs. A policy can optimize that ratio by sacrificing five of six offers. The two vertical scales below therefore compare separate minima. [All three roots and the intervening cases](nodes/proofs/persistence.md) follow from polynomial bounds over the whole interval. The plotted lines connect exact evaluations.
 
-This counts usable slots reachable by a group of sources, counting
-each shared slot once. Demand $d(S)$ is the sum over that group.
-The [exact minimum loss](nodes/proofs/geometry.md) is
+![Separate queue and controller optima over the full persistence interval](persistence.svg)
 
-$$L^*=\max_{S\subseteq V}(d(S)-r(S))^+.$$
+**These thresholds are specific to the stated network and switching cost.** Loss here includes both relay rejections and offers lost during setup. The [packet ledger](nodes/direct/relay-hold.md) separates them. Making reconfiguration free can change the ranking. The next results isolate assumptions that do generalize.
 
-The lower bound holds for every history of closed-exit admissions.
-To attain it, the controller may reorder a known batch and observe
-settled occupancies before choosing each next source. Complete recovery
-returns to $B$ and delivers total demand minus $L^*$, in count.
-[Unequal capacities](nodes/proofs/walks.md) use clipped profiles in
-place of ordinary distances. [Finite priority classes](nodes/proofs/priority.md)
-can attain maximum count and maximum admitted value together.
+## Results with wider scope
 
-## What changes when arrivals cannot be reordered?
+| Question | Answer and scope |
+|---|---|
+| Can any committed path match perfect information? | On an arbitrary directed graph with additive costs, compute a [shortest path using posterior regret costs](nodes/proofs/posterior.md) whose length is exactly the cost of missing information. A directed cut certifies strict loss. |
+| How much can reach a controller in time? | The [directed control graph](nodes/sea/telemetry.md) gives an exact causal test accounting for heterogeneous clocks, message delays, processing and return commands. Correlated nearby observations can matter. |
+| When is a finite queue forced to drop packets? | For a persistent two-port bottleneck, a locked action can force strict extra tail loss at $K+1$ offers. An unseen previous state alone first forces it at $K+2$. The [joint criterion](nodes/proofs/locked.md) accounts for which slots are affected. |
+| Is changing the path worth it? | With a fixed charge per change and constant report age, [the first decision](nodes/proofs/review.md) depends on remaining time, regardless of how it is split into reviews. A [lost service slot](nodes/proofs/disruption.md) has a different threshold. |
+| What if a controller delegates? | A [one-bit program installed once](nodes/proofs/programs-feedback.md) matches the local ACK rule on every trace in the complementary-port model. A frozen instruction can still select different next hops. |
 
-* **Prescribed order.** Accept when there is space and settle after each
-  acceptance. [Any order gets at least half](nodes/proofs/fixed-order.md)
-  the adaptive optimum. A three-queue fork attains half. On a triangle
-  [none of 1,680 fixed orders](nodes/friction/fixed.md) guarantees all nine
-  requests, while adaptive order does.
-* **Fast arrivals.** Without time for transfers, [one source can admit one
-  instead of arbitrarily many](nodes/proofs/timing.md). If $A$ requests
-  were accepted and $r$ is the maximum number of rejected requests that
-  fit on one retry each in adaptive order after settling, [the optimum is at most $2A+r$](nodes/proofs/residual.md).
-* **Intermittent service.** From $B$, [arbitrary pauses and temporary
-  restrictions](nodes/proofs/interruptions.md) preserve the return to $B$
-  and the count of accepted arrivals over complete recovery, even when
-  the queues never settle during the interruption.
-* **Network design.** One extra slot at a single relay can [unlock
-  arbitrarily many deliveries](nodes/proofs/bottleneck.md). A side branch
-  that rejoins its parent can count as storage. On a [512-queue example](nodes/oracles/geometry.md)
-  the walk formula gives 1,532 releases where counting only simple paths
-  would give 34.
+## Reproduce
 
-## Does pressure also cost fewer transmissions?
-
-Sometimes. This question needs a comparator and an attempt schedule.
-
-| Warm period on a 32-queue line | Delivered | Tail losses | Attempts | Attempts per delivery |
-|---|---:|---:|---:|---:|
-| Pressure | 1,024 | 0 | 33,792 | 33 |
-| Eager, ACK before capacity check | 64 | 960 | 32,832 | 513 |
-| Eager, free receiver-space check, FIFO replay | 1,024 | 0 | 33,792 | 33 |
-
-The [single-path proof](nodes/proofs/line.md) gives unbounded ratios
-in both metrics for the first two rows as the line, queues and burst
-grow together. It charges pressure for all failed exit probes.
-The [controls](nodes/hybrid/path-checks.md) show how much depends on
-receiver feedback and the recovery duration. Pressure spends 960 more
-raw attempts in this example. Equal delivery counts need not mean equal delays.
-
-For a **separate delayed-routing model**, [arbitrarily correlated relay
-outages](nodes/proofs/many-relays.md) give two sharp thresholds. Let $m$
-be the number of choices committed before useful feedback. Assume every
-relay has positive blockage risk, some relay always works, blocked
-nonempty relays retry and all residents drain reliably at the end.
-A comparator told a working relay after its first least-risk assignment
-strictly wins on pooled attempts per delivery once $m$ exceeds the
-largest capacity among least-risk relays. To strictly win on **both**
-metrics against every delayed policy, $m$ must exceed the sum of all
-capacities. Both conditions are necessary and sufficient under the
-specified observations.
-
-These are idealized models. The results isolate queue occupancy,
-timing and information. They establish no universal volatility threshold
-for deployed BCP versus CTP. The [field hypothesis](nodes/friction/attribution.md)
-and [earlier packet simulator](nodes/hybrid/network.md) describe that gap.
-
-## Run the calculations
-
-From `research/routing` use Python 3.12. Only the standard library is
-needed for the planners. The [flow implementation](scripts/flowplan.py)
-computes the optimum and a minimum-cut witness, then chooses the next
-source after every observed relaxation. Use `--allocate-only` to skip
-packet-by-packet replay. [Input format and algorithm](nodes/direct/flow.md).
+From `research/routing` use Python 3.12 and Lean 4.19.0 with Lake. The experiments use the Python standard library.
 
 ```sh
-python3 scripts/flowplan.py
-python3 scripts/flowplan.py --self-check
-echo '{"capacities":[10,2],"edges":[[0,1,1]],"exits":[[1,1]],"demand":[9,0]}' | python3 scripts/flowplan.py -
+python3 scripts/review.py --flip 1/10 --fee 1 --holds 5 --ages 2
+python3 scripts/review.py --flip 1/4 --fee 7/20 --holds 1,1 --clock 2,0,0,1
+python3 scripts/experiments/persistence.py
+python3 scripts/verify.py --clean
 ```
 
-The last command delivers nine. Change the second capacity to one
-and the receiver stays full at the recovery threshold. All nine are
-refused at the source. The [subset planner](scripts/plan.py) is an
-independent selection method for up to 12 active sources.
+The [verification driver](scripts/verify.py) builds from source, audits [1,049 public Lean declarations](lean/Audit/All.lean), checks 24 replay commands and validates the graph. See the [receipt](.rising-sea/verification.json) and [independent review](nodes/oracles/controller-audit.md).
 
-## Verification
+**Proof boundary.** Lean checks the graph, decision, queue and switching theorems, the polynomial comparison method and the bracket arithmetic. The mapping of the three-relay packet histories to the actual polynomial coefficients is an exact Python computation. The real-root existence argument uses continuity. No field trace was fitted. This work does not establish a universal performance ordering or verify a deployed protocol.
 
-Run `python3 scripts/verify.py --clean` here with Lean 4.19.0 available
-via Lake or Elan. The [driver](scripts/verify.py) builds the Lean Std
-project, [audits 583 public declarations](lean/Audit/All.lean),
-rejects proof placeholders and unexpected axioms, runs 16 replay commands
-and validates the [research graph](INDEX.md). See the
-[verification record](.rising-sea/verification.json) and [independent review](nodes/oracles/graph-audit.md). The Lean results
-concern mathematical transitions. The Python programs are separately tested.
+## Context and earlier results
 
-For just the proofs, run the following.
+[TINA's manuscript](https://github.com/ANRGUSC/TINA/blob/fb39d6f615e823e8fa8d620932bdaad3f6a18ab7/submissions/arxiv-v3/main-v3.tex) compares information structures for a quadratic objective. Here today's action can change tomorrow's queue and what a sender learns from it. Related work by [Ying and Shakkottai](https://users.ece.utexas.edu/~shakkott/Pubs/delayed-NSI.pdf) studies routing and scheduling with differently delayed network-state information and throughput-optimality criteria. [Su and de Veciana](https://users.ece.utexas.edu/~gustavo/papers/de%20Veciana1252677885.pdf) study source routing under uncertainty. Our comparisons concern finite bursts, timing of measurements and changes to the installed path.
 
-```sh
-cd lean
-lake build
-lake env lean -DwarningAsError=true Audit/All.lean
-```
-
-## Earlier results and relation to TINA
-
-The [first cycle](cycle-one.md) covers source withholding, delays,
-two relays, Markov interference, the 1,728-run comparison and its
-relation to TINA and the published protocols. Its tandem comparison
-delivers all 20 residents with an ungated final drain. The new
-[gated recovery](nodes/proofs/cycles.md) delivers 14 and retains six.
-
-Explore the [two-run characterization of arbitrary saturation and
-recovery programs](nodes/proofs/programs.md), the [capacity-two
-construction for Hall's inequalities](nodes/proofs/hall.md) and
-[packet accounting for cycles and detours](nodes/proofs/ledger.md).
-The [reusable results](HOOKS.md) and [next experiments](FRONTIER.md)
-identify what remains open. TINA's existing manuscripts, archives
-and Lean projects keep their original toolchains.
+- [Graph storage and admission](cycle-two.md) gives a capacity formula and a planner for finite graphs under pressure forwarding.
+- [Earlier routing comparisons](cycle-one.md) cover withholding, delay, relay failures and the relation to the published BCP and CTP systems.
+- [Reusable results](HOOKS.md) and the [ranked questions](FRONTIER.md) support further research.

@@ -34,6 +34,10 @@ specific reaction policy. It does not represent continuous re-estimation.
 The [independent packet queue](scripts/anchors.py) verifies each count and
 prints the exact attempt ratios. The terminal drain is part of the model.
 
+## Further cases
+
+See the [graph examples](graphs.md) and [five mixed-age examples](controller.md) for the later extensions.
+
 ## Connected nodes
 
 - Enables [Independent recovery of all five anchors](../nodes/oracles/recovery.md)

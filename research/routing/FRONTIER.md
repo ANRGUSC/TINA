@@ -2,6 +2,74 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
 
+## Next cycle · Does the three-relay crossing persist over longer runs?
+
+The [three-relay experiment](scripts/experiments/relay_hold.py) gives [a unique loss crossing](nodes/proofs/persistence.md) for two traffic epochs and three different report ages. A useful next theorem would say when its change in ordering survives a longer run, with the installed route and occupied buffers carried forward.
+
+Scores add unification, blocker removal and falsifiability, then subtract redundancy. Each component ranges from 1 to 5. Admission starts at 11. The budget counts revisions to the abstraction. These are open investigations.
+
+| Rank | Question | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | Does the optimal loss difference change sign exactly once for every horizon of three or more traffic epochs? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | Can a Lean checker certify optimal causal policies over a whole persistence interval from packet transitions and polynomial bounds? | 5+5+5−1 = 14 | S1 | 3 |
+| 3 | When reports and data compete for airtime, which control schedules can still reproduce the local decisions by their deadlines? | 5+5+5−1 = 14 | S1 | 3 |
+| 4 | With a physical setup slot, how do report age, allowed change dates and a switch budget interact at first overflow? | 5+4+5−1 = 13 | S1 | 2 |
+| 5 | How small a message lets a local forwarder override a held route and match a controller seeing both reports and current queues? | 5+4+5−1 = 13 | SD | 2 |
+| 6 | What is the best pooled cost subject to a minimum delivery requirement and a limited recovery window? | 4+5+5−2 = 12 | SD | 2 |
+
+### Decisive tests
+
+1. **More epochs.** Keep the original mask law, unit buffers, three-slot holds, one lost offer per change and ages $(1,2,3)$ in epochs. Compare optimal held routing with optimal per-slot queue-only routing. Vary persistence $p$ over $[0,1]$, with no intermediate drain. For $E$ traffic epochs, each fixed queue-only policy has expected loss of degree at most $E-1$ in $p$. Including the three monitoring epochs raises the corresponding bound to $E+2$. At $E=3$ the local polynomial can already be quadratic, so endpoint checks alone need justification. **Three increasing rational values of $p$ with certified signs $+,-,+$ or $-,+,-$ for the optimal loss difference refute a single crossing.** Then vary one report distance or one capacity at a time. Keep the mask dwell fixed when testing changes to the review calendar.
+2. **Check the optimization.** The [two-stage polynomial proof](nodes/proofs/polynomial.md) assumes given coefficient rows. Connect it to packet transitions and their induced observation classes, including changes to subsequent information caused by earlier commands. Check an attaining policy and a lower bound over every legal action, grouping indistinguishable histories before minimization. Use exact Bernstein coefficients on subintervals to check signs. Taking coefficientwise minima can give a lower bound without a realizing policy. The minimum of $p$ and $1-p$ at $1/2$ is $1/2$, although the coefficientwise minimum is zero. Reject a certificate that chooses a second action using an unreported mask bit or that silently omits a setup loss.
+3. **Airtime.** Replace unlimited forwarding in the [control graph](nodes/proofs/control.md) by a shared channel on which a report hop, command, probe or data attempt occupies a slot. Start with two independent binary decisions due together. Both reports have individually timely paths through a common bottleneck with only one fixed binary transmission available. Two symbols cannot distinguish four required action pairs. Count silence and timing as symbols if allowed. Derive a joint feasibility condition, then use the [packet ledger](nodes/proofs/ledger.md) to test whether a failed deadline actually causes overflow.
+4. **Paid calendars.** In the [two-port burst](nodes/proofs/locked.md), use capacity $K\ge1$, $T=K+1$, a known initial sign, flip probability $0<q\le1/2$ and free initial choice. A switch consumes one service slot and reveals no ACK. Otherwise attempt the installed port. With only attempted-port ACKs, let $m$ be the smaller of the pathwise budget and the maximum number of nonconsecutive allowed change dates in $2,\ldots,K-1$. Test the conjectured minimum drop probability
+   $$q(1-q)^{K-1}\min\{1,2q/(1-q)\}^{m}.$$
+   Only the all-miss branch matters. An isolated change followed by an attempt replaces two stay misses of probability $(1-q)^2$ by an odd number of flips over two transitions, of probability $2q(1-q)$. Try adjacent changes and a final-slot change first. Then deliver a delayed state sample during setup. Seek the shortest schedule where equal $m$ gives unequal optima because of that information.
+5. **Local overrides.** For one override, group remote histories by the message sent. At each possible local queue reading, a group must share an optimal action across all compatible histories of positive mass. Can the minimum alphabet be certified by the smallest partition with this property? Pairwise agreement alone fails for optimal sets $\{A,B\},\{B,C\},\{A,C\}$. Extend to two overrides with retained memory and charge the same physical changes to both controllers. Check which queue histories are reachable under the installed program.
+6. **Useful delivery.** A slot-by-slot policy can spend five of six offers changing routes to optimize attempts per delivery. Impose $\mathbb E Y\ge y>0$ by a fixed deadline, charge retries and record residents separately. Test whether two deterministic policies mixed by one initial private coin always suffice at a binding expected floor. Compare with a per-trace floor, which can exclude either component. Recompute pooled cost from total attempts and deliveries for the mixture.
+
+## What the third cycle resolved
+
+- [Directed propagation](nodes/sea/telemetry.md) and [exact history value](nodes/sea/decisions.md) extend the earlier information result beyond a common reporting delay.
+- [Prediction at use time](nodes/sea/forecast.md), [finite loss](nodes/proofs/locked.md) and [optimal remote histories](nodes/oracles/burst.md) separate information, waiting and mandatory holds.
+- [Path regret](nodes/proofs/posterior.md), [delayed exit reports](nodes/proofs/probe.md) and the [age counterexample](nodes/oracles/younger.md) settle the questions about detours, joint shocks and age alone. The ACK result covers a committed prefix. Fully sequential exit probes are still open.
+- [Reconfiguration prices](nodes/proofs/review.md), [installation downtime](nodes/proofs/disruption.md) and [the three-relay thresholds](nodes/proofs/persistence.md) address changing paths and give distinct tests for the two metrics.
+
+## Third-cycle questions and scores
+
+<details>
+<summary>Completed investigations and the hold-time extension</summary>
+
+A remote node can optimize over every path and exploit the known
+interference law. The question is what it can infer before its decisions
+take effect. The next tests extend earlier items 1, 4 and 6 and the
+[observation comparison](nodes/sea/information.md) to unequal timestamps.
+The priorities below use the same four-component rubric.
+
+| Test | Score | Route | Budget |
+|---|---|---|---:|
+| Timestamped telemetry, control distances and the last usable sample | 5+5+5−1 = 14 | S1 | 3 |
+| Finite observation classes, universal routing cost and strict value of local information | 5+5+5−1 = 14 | S1 | 3 |
+| Exact hidden-state prediction error at each age, including fresh correlated measurements | 5+5+5−1 = 14 | S1 | 3 |
+| Transfer the error floor to finite drops and attempts on a congested cut | 5+5+5−1 = 14 | S1 | 3 |
+| Optimal packet decisions and exact state enumeration against a local ACK rule | 5+5+4−1 = 13 | SD | 2 |
+| Posterior path prices, delayed edge use and geometry of competing paths | 5+4+5−1 = 13 | SD + S1 | 2 |
+| How much can a few returning acknowledgments reveal under joint shocks? | 5+4+5−1 = 13 | SD | 2 |
+| Attack scalar age rules, hidden-state leakage and universal dominance claims | 5+4+5−1 = 13 | S3 | 2 |
+| Can one hidden most recent transition force strict overflow even below the mean-error threshold? Compare every policy on the full tree at capacities near the horizon. | 5+5+5−1 = 14 | S1 | 3 |
+| Separate a fixed next hop from an installed local program. Test a forced hold and a one-slot service blackout. | 5+5+5−1 = 14 | S1 | 3 |
+| Compute when a switch is worthwhile with unequal future review ages. | 5+5+5−1 = 14 | S1 | 3 |
+| Certify the reversal across all persistence values and distinguish pooled optima from a common witness. | 5+5+5−1 = 14 | SD + S1 | 3 |
+
+</details>
+
+## Previous research queues
+
+The rankings below are preserved as history. The six items above form the current queue. In particular the earlier question about equal marginal probabilities has a negative answer for the committed-prefix problem. Unresolved questions about admission planners, delays and traffic priorities remain available.
+
+<details>
+<summary>Earlier questions, experiments and scores</summary>
+
 **How much useful transmission time is enough to keep the advantage?**
 On a line, the delivery gap is unbounded with a full recovery period,
 yet it vanishes in the short-window controls. On arbitrary graphs the
@@ -205,22 +273,4 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
 
-## Cycle 3 selections for general controllers
-
-A remote node can optimize over every path and exploit the known
-interference law. The question is what it can infer before its decisions
-take effect. The next tests extend earlier items 1, 4 and 6 and the
-[observation comparison](nodes/sea/information.md) to unequal timestamps.
-The priorities below use the same four-component rubric.
-
-| Test | Score | Route | Budget |
-|---|---|---|---:|
-| Timestamped telemetry, control distances and the last usable sample | 5+5+5−1 = 14 | S1 | 3 |
-| Finite observation classes, universal routing cost and strict value of local information | 5+5+5−1 = 14 | S1 | 3 |
-| Exact hidden-state prediction error at each age, including fresh correlated measurements | 5+5+5−1 = 14 | S1 | 3 |
-| Transfer the error floor to finite drops and attempts on a congested cut | 5+5+5−1 = 14 | S1 | 3 |
-| Optimal packet decisions and exact state enumeration against a local ACK rule | 5+5+4−1 = 13 | SD | 2 |
-| Posterior path prices, delayed edge use and geometry of competing paths | 5+4+5−1 = 13 | SD + S1 | 2 |
-| How much can a few returning acknowledgments reveal under joint shocks? | 5+4+5−1 = 13 | SD | 2 |
-| Attack scalar age rules, hidden-state leakage and universal dominance claims | 5+4+5−1 = 13 | S3 | 2 |
-| Can one hidden most recent transition force strict overflow even below the mean-error threshold? Compare every policy on the full tree at capacities near the horizon. | 5+5+5−1 = 14 | S1 | 3 |
+</details>

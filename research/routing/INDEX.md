@@ -4,14 +4,15 @@
 
 ## Verified
 
-- **Start here** · [When does local routing beat the best held route?](causeways/epochs.md)
 - **Start here** · [What can an optimal controller recover from old reports?](causeways/controller.md)
+- **Start here** · [When does local routing beat the best held route?](causeways/epochs.md)
 - **Start here** · [How much traffic fits during an outage?](causeways/graphs.md)
 - **Start here** · [When does backpressure win on both metrics?](causeways/routing.md)
 - [Five paired traces](anchors/ANCHORS.md)
 - [Five mixed-age routing examples](anchors/controller.md)
 - [What survives a third relay epoch?](anchors/epochs.md)
 - [Five finite queue graphs](anchors/graphs.md)
+- [What one rare redraw can cost](anchors/rare.md)
 - [One delayed observation can settle a routing decision](nodes/direct/controller.md)
 - [A route change has to beat the next admission](nodes/direct/first-hit.md)
 - [Compute the optimum without enumerating source subsets](nodes/direct/flow.md)

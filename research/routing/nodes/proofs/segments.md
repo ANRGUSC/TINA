@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-queue-epochs", "proof-frozen", "sea-renewal-flags", "sea-odds"]
-enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency"]
+enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency", "anchor-rare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/segments.py", "command": "python scripts/experiments/segments.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -479,4 +479,5 @@ distribution and any bounded one-step expected cost.
 - Enables [How often can the held policy catch up?](tail.md)
 - Enables [Which reports are enough to reverse the ranking?](visibility.md)
 - Enables [More deliveries with fewer attempts per delivery](efficiency.md)
+- Enables [What one rare redraw can cost](../../anchors/rare.md)
 - [Research index](../../INDEX.md)

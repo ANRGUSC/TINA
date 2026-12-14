@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-queue-epochs", "proof-frozen", "sea-renewal-flags", "sea-odds"]
-enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency", "anchor-rare", "proof-rare-general"]
+enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency", "anchor-rare", "proof-rare-general", "oracle-rare", "proof-equal"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/segments.py", "command": "python scripts/experiments/segments.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -481,4 +481,6 @@ distribution and any bounded one-step expected cost.
 - Enables [More deliveries with fewer attempts per delivery](efficiency.md)
 - Enables [What one rare redraw can cost](../../anchors/rare.md)
 - Enables [A limiting crossover for every fixed vector of positive report ages](rare-general.md)
+- Enables [Finite brackets through 1,600 epochs and a hidden-date test](../oracles/rare.md)
+- Enables [Four occupancy counts when all report ages agree](equal.md)
 - [Research index](../../INDEX.md)

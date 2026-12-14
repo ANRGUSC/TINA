@@ -37,6 +37,7 @@
 - [Independent enumeration of directed graphs and outage sets](nodes/oracles/graph-checks.md)
 - [Independent enumeration of multi-source admissions](nodes/oracles/multi.md)
 - [Direct checks of priorities and the retry correction](nodes/oracles/priority.md)
+- [Finite brackets through 1,600 epochs and a hidden-date test](nodes/oracles/rare.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)
 - [Three sharp limits on optimal service with a finite buffer](nodes/proofs/ack.md)
@@ -55,6 +56,7 @@
 - [More deliveries with fewer attempts per delivery](nodes/proofs/efficiency.md)
 - [From relay actions to a strict comparison of optimized losses](nodes/proofs/epoch-entry.md)
 - [A finite controller can need arbitrarily old reports](nodes/proofs/epoch-memory.md)
+- [Four occupancy counts when all report ages agree](nodes/proofs/equal.md)
 - [Sharp delay thresholds with arbitrary later feedback](nodes/proofs/feedback.md)
 - [Every prescribed order gets at least half the adaptive optimum](nodes/proofs/fixed-order.md)
 - [A causal switch can chase yesterday’s good link](nodes/proofs/flips.md)
@@ -111,6 +113,7 @@
 
 ## Refuted
 
+- [The cost of the first redraw repeats unchanged](nodes/direct/redraw-price.md)
 - [A fixed source order need not realize a feasible demand](nodes/friction/fixed.md)
 - [Arbitrary partial bursts and changing graphs always settle uniquely](nodes/oracles/early.md)
 - [The fixed A, B, C order among vacant relays remains optimal](nodes/oracles/fixed-priority.md)

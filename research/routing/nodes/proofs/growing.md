@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "proof-equal", "sea-lanes", "proof-rare-general", "proof-visibility"]
-enables: []
+enables: ["proof-slow"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/growing.py", "command": "python scripts/experiments/growing.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -214,4 +214,5 @@ uniform inequalities above.
 - Uses [When long holds favor queue observations on parallel relays](../sea/lanes.md)
 - Uses [A limiting crossover for every fixed vector of positive report ages](rare-general.md)
 - Uses [Which reports are enough to reverse the ranking?](visibility.md)
+- Enables [An old third report can move the limiting crossing](slow.md)
 - [Research index](../../INDEX.md)

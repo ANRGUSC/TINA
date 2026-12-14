@@ -97,6 +97,7 @@
 - [Exact storage before the first loss on a directed graph](nodes/proofs/saturation.md)
 - [One crossing at every horizon of at least two epochs](nodes/proofs/segments.md)
 - [When can one report simulate another?](nodes/proofs/simulation.md)
+- [An old third report can move the limiting crossing](nodes/proofs/slow.md)
 - [How the five redraw checks connect to packet transitions](nodes/proofs/special.md)
 - [How much storage can backpressure actually use?](nodes/proofs/storage.md)
 - [How often can the held policy catch up?](nodes/proofs/tail.md)

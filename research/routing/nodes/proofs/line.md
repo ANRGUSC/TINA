@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-distance", "proof-ledger"]
-enables: ["hybrid-paths"]
+enables: ["hybrid-paths", "causeway-graphs"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/LineCycle.lean", "theorems": ["Pressure.Line.line_service", "Pressure.Line.period"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/LineCost.lean", "theorems": ["Pressure.Line.eager_cost", "Pressure.Line.count_ratios_iff"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/LineSweep.lean", "theorems": ["Pressure.Line.Sweep.failed_eq", "Pressure.Line.Sweep.warm_burst", "Pressure.Line.Sweep.warm_recovery"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/Separation.lean", "theorems": ["Pressure.Line.sweep_cost", "Pressure.Line.simultaneous", "Pressure.Line.thirty_two"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -58,4 +58,5 @@ in the [packet replays](../hybrid/path-checks.md).
 - Uses [Exactly how much burst traffic can a graph absorb?](distance.md)
 - Uses [Account for every attempt on arbitrary directed walks](ledger.md)
 - Enables [Which assumptions make the single-path gap disappear?](../hybrid/path-checks.md)
+- Enables [How much traffic fits during an outage?](../../causeways/graphs.md)
 - [Research index](../../INDEX.md)

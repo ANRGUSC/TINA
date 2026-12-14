@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["direct-plan", "proof-bipartite", "proof-admission"]
-enables: []
+enables: ["causeway-graphs"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/flowplan.py", "command": "python scripts/flowplan.py --self-check", "last_exit_code": 0}, {"path": "scripts/flowplan.py", "command": "python scripts/flowplan.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -100,4 +100,5 @@ are separate algorithmic evidence. Lean does not verify the Python code.
 - Uses [Plan a burst on your own graph](plan.md)
 - Uses [Every finite bipartite neighborhood constraint occurs at capacity two](../proofs/hall.md)
 - Uses [Exact admission against arbitrary legal transfer choices](../proofs/admission.md)
+- Enables [How much traffic fits during an outage?](../../causeways/graphs.md)
 - [Research index](../../INDEX.md)

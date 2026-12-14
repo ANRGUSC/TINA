@@ -4,6 +4,7 @@
 
 ## Verified
 
+- **Start here** · [How much traffic fits during an outage?](causeways/graphs.md)
 - **Start here** · [When does backpressure win on both metrics?](causeways/routing.md)
 - [Five paired traces](anchors/ANCHORS.md)
 - [Five finite queue graphs](anchors/graphs.md)
@@ -17,8 +18,10 @@
 - [Independent build and reader review](nodes/oracles/cold-read.md)
 - [Five million executions test the half guarantee and its limits](nodes/oracles/fixed.md)
 - [Independent distance and capacity checks](nodes/oracles/geometry.md)
+- [Independent build and reading of the graph results](nodes/oracles/graph-audit.md)
 - [Independent enumeration of directed graphs and outage sets](nodes/oracles/graph-checks.md)
 - [Independent enumeration of multi-source admissions](nodes/oracles/multi.md)
+- [Direct checks of priorities and the retry correction](nodes/oracles/priority.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)
 - [Exact admission against arbitrary legal transfer choices](nodes/proofs/admission.md)

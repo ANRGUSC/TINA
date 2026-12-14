@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["anchor-graphs", "proof-walks", "proof-cycles"]
-enables: []
+enables: ["causeway-graphs"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/GraphCases.lean", "theorems": ["Pressure.GraphCases.peak_of_check", "Pressure.GraphCases.base_of_check", "Pressure.GraphCases.tandem_counts", "Pressure.GraphCases.diamond_counts", "Pressure.GraphCases.cycle_counts", "Pressure.GraphCases.neck3_counts", "Pressure.GraphCases.neck4_counts"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "anchors/scripts/graph_anchors.py", "command": "python anchors/scripts/graph_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -35,4 +35,5 @@ enumerates every legal relaxation order for the five cases.
 - Uses [Five finite queue graphs](../../anchors/graphs.md)
 - Uses [Two directed walks certify the storage at a vertex](walks.md)
 - Uses [Every warm burst has the same service limit](cycles.md)
+- Enables [How much traffic fits during an outage?](../../causeways/graphs.md)
 - [Research index](../../INDEX.md)

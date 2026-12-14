@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-fixed", "proof-geometry"]
-enables: ["oracle-fixed", "proof-residual"]
+enables: ["oracle-fixed", "proof-residual", "causeway-graphs"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Timing.lean", "theorems": ["Pressure.FixedOrder.burst", "Pressure.Timing.base", "Pressure.Timing.peak", "Pressure.Timing.settled", "Pressure.Timing.immediate", "Pressure.Timing.separation"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -39,4 +39,5 @@ See `Timing.settled` and `Timing.separation` in
 - Uses [From distances to exact multi-source deliveries](geometry.md)
 - Enables [Five million executions test the half guarantee and its limits](../oracles/fixed.md)
 - Enables [Measure the cost of refusing before queues settle](residual.md)
+- Enables [How much traffic fits during an outage?](../../causeways/graphs.md)
 - [Research index](../../INDEX.md)

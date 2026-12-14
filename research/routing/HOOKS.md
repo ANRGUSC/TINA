@@ -17,3 +17,28 @@ adding premises to those comparisons.
 | H9 | [Accounting.lean](lean/Hybrid/Accounting.lean) · `Diamond.window`, `budget` | Counts alone suffice for the two-hop work identity. Extend the event ledger to retry discard or an explicit price for probes before comparing total radio costs. |
 
 [Research index](INDEX.md) · [Ranked open questions](FRONTIER.md)
+
+## Extensions to the graph results
+
+The [graph guide](causeways/graphs.md) follows one calculation from
+pressure to admitted counts. The following statements also apply when
+some of its simplifying assumptions are removed. Names below are in
+`Pressure` unless another namespace appears.
+
+| ID | Declaration | What to vary or test |
+|---|---|---|
+| H10 | [Pressure](lean/Sea/Pressure.lean) · `Net`, `Step`, `Run` and [Saturation](lean/Sea/Saturation.lean) · `Fill` | Vertices can have any type with an explicit finite enumeration. Edge and exit relations admit parallel penalties and disconnected components. Test graph changes without changing node identities. |
+| H11 | [Order bounds](lean/Sea/OrderBounds.lean) · `Stable.joined`, `Stable.met`, `Step.upper`, `Step.lower` | A stable bound can survive a move far from equilibrium. Use these lemmas for intermediate observation points or disjoint transfers. |
+| H12 | [Energy](lean/Sea/Energy.lean) · `walk_energy`, `run_steps_bound` | Bound successful moves between arrivals without a particular queue discipline. Add waiting time per legal move to study deadlines. |
+| H13 | [Profiles](lean/Sea/Profiles.lean) · `Peak`, `Base` and [Paths](lean/Sea/Paths.lean) · `peak_iff_walks`, `base_iff_walks` | Certify proposed profiles by local tight witnesses. Adapt the five [finite diagrams](lean/Causeway/GraphCases.lean) to multiple exit penalties or link budgets. |
+| H14 | [Cycles](lean/Sea/Cycles.lean) · `History.warm` and [Program](lean/Sea/Program.lean) · `Program.two_probes`, `Program.repeat_once` | Vary burst lengths, saturation sources and recovery exit sets. Look for weaker conditions on changing internal edges under which two starting states still suffice. |
+| H15 | [Monotonicity](lean/Sea/Monotone.lean) · `Expansion.contribution_mono`, `service_pos_iff_walk` | Upgrade individual capacities, links and thresholds. Price joint upgrades where a single blocked suffix has no marginal gain. |
+| H16 | [Interruptions](lean/Sea/Interruptions.lean) · `Interruptions.Window.prefix`, `Window.concat`, `Window.complete` | Interleave accepted arrivals, pauses, partial service and tighter penalties without requiring stability at observation boundaries. Derive guarantees on admissions under measured service envelopes. |
+| H17 | [Rank](lean/Sea/Rank.lean) · `rank_defect`, `rank_tight_iff` and [Subset](lean/Sea/Subset.lean) · `Input.subset_bound` | Distinguish shared physical storage from the overlap visible in a source group. Use Boolean selectors for traffic classes or regions. |
+| H18 | [Tight](lean/Sea/Tight.lean) · `tight_selector` and [Deficit](lean/Sea/Deficit.lean) · `feasible_split` | These steps work on normalized submodular functions. Compare a residual flow implementation with the abstract selector and its tight witnesses. |
+| H19 | [Greedy](lean/Sea/Greedy.lean) · `greedy_optimal` and [Priority](lean/Sea/Priority.lean) · `finite_priority_realized` | Pass from unlimited supply to finite demand and integer priorities. Test online allocation with hidden future priorities. |
+| H20 | [Bipartite](lean/Sea/Bipartite.lean) · `Bipartite.robust_iff_hall` | Arbitrary incidence graphs realize the neighborhood problem. Use these as test cases for the best order chosen without feedback. |
+| H21 | [Residual](lean/Sea/Residual.lean) · `Input.residual_refined`, `residual_room` | Separate unlimited future offers from one retry per loss. Bound the missed admissions using partial information about the final state. |
+| H22 | [Markets](lean/Sea/Markets.lean) · `Relay.Markets.loss_floor`, `pooled_iff`, `one_bit_totals` | Use arbitrary joint outage laws and unequal capacities. Replace the live-lane report with the actual ACK process. |
+| H23 | [Ledger](lean/Sea/Ledger.lean) · `WorkLedger.Balance.pool`, `Balance.periodic`, `Walk.cycle` and [Graded](lean/Sea/Graded.lean) · `return_cost` | Pool complete periods, detours and losses with packet IDs. Combine a distance potential with a conflict graph for airtime accounting. |
+| H24 | [Line sweep](lean/Sea/LineSweep.lean) · `Line.Sweep.burst_prefix`, `recovery_prefix` and [line cost](lean/Sea/LineCost.lean) · `Line.Eager.period` | Stop the line before recovery finishes, cap retries, or charge requests for receiver state. Check whether either ratio reverses. |

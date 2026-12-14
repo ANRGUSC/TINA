@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-distance"]
-enables: ["oracle-distance"]
+enables: ["oracle-distance", "causeway-graphs"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Avalanche.lean", "theorems": ["Pressure.Avalanche.service_gain", "Pressure.Avalanche.cold_pair", "Pressure.Avalanche.warm_one", "Pressure.Avalanche.warm_two", "Pressure.Avalanche.unbounded", "Pressure.Avalanche.distance_counterexample"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -41,4 +41,5 @@ truth. See `distance_counterexample` for the two inequalities.
 
 - Uses [Exactly how much burst traffic can a graph absorb?](distance.md)
 - Enables [Independent distance and capacity checks](../oracles/geometry.md)
+- Enables [How much traffic fits during an outage?](../../causeways/graphs.md)
 - [Research index](../../INDEX.md)

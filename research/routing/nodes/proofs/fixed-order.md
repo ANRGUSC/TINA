@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-deficit", "proof-interruptions", "refuted-word"]
-enables: ["oracle-fixed", "proof-timing", "proof-residual"]
+enables: ["oracle-fixed", "proof-timing", "proof-residual", "causeway-graphs"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/FixedOrder.lean", "theorems": ["Pressure.fixed_order_exists", "Pressure.FixedOrder.record", "Pressure.FixedOrder.refined", "Pressure.FixedOrder.half", "Pressure.FixedOrder.release", "Pressure.Fork.base", "Pressure.Fork.sharp"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -49,4 +49,5 @@ than the worst order.
 - Enables [Five million executions test the half guarantee and its limits](../oracles/fixed.md)
 - Enables [Deferring transfers can cost an unbounded factor](timing.md)
 - Enables [Measure the cost of refusing before queues settle](residual.md)
+- Enables [How much traffic fits during an outage?](../../causeways/graphs.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-deficit"]
-enables: []
+enables: ["oracle-priority"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Priority.lean", "theorems": ["Pressure.finite_priority_certificates", "Pressure.finite_priority", "Pressure.finite_priority_realized"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -42,4 +42,5 @@ literal refusals for its omitted requests.
 ## Connected nodes
 
 - Uses [The most overloaded source group certifies minimum loss](deficit.md)
+- Enables [Direct checks of priorities and the retry correction](../oracles/priority.md)
 - [Research index](../../INDEX.md)

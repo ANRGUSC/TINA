@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-line"]
-enables: []
+enables: ["causeway-graphs"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/paths.py", "command": "python scripts/experiments/paths.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -39,4 +39,5 @@ Eager sends all $n$ packets over $L-1$ internal edges and loses $n-k$ after the 
 ## Connected nodes
 
 - Uses [An unbounded gap on a single path](../proofs/line.md)
+- Enables [How much traffic fits during an outage?](../../causeways/graphs.md)
 - [Research index](../../INDEX.md)

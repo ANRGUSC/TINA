@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-fixed", "proof-timing", "proof-deficit"]
-enables: []
+enables: ["causeway-graphs", "oracle-priority"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Residual.lean", "theorems": ["Pressure.Input.full_persists", "Pressure.Input.residual_balance", "Pressure.Input.residual_refined", "Pressure.Input.residual_bound", "Pressure.rank_zero_iff_full", "Pressure.residual_room", "Pressure.Input.residual_finite"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -63,4 +63,6 @@ and `Input.residual_finite` in [Residual.lean](../../lean/Sea/Residual.lean).
 - Uses [Every prescribed order gets at least half the adaptive optimum](fixed-order.md)
 - Uses [Deferring transfers can cost an unbounded factor](timing.md)
 - Uses [The most overloaded source group certifies minimum loss](deficit.md)
+- Enables [How much traffic fits during an outage?](../../causeways/graphs.md)
+- Enables [Direct checks of priorities and the retry correction](../oracles/priority.md)
 - [Research index](../../INDEX.md)

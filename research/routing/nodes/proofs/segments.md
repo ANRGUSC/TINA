@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-queue-epochs", "proof-frozen", "sea-renewal-flags", "sea-odds"]
-enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency", "anchor-rare", "proof-rare-general", "oracle-rare", "proof-equal", "proof-rare-held", "proof-rare-law"]
+enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency", "anchor-rare", "proof-rare-general", "oracle-rare", "proof-equal", "proof-rare-held", "proof-rare-law", "proof-growing"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/segments.py", "command": "python scripts/experiments/segments.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -485,4 +485,5 @@ distribution and any bounded one-step expected cost.
 - Enables [Four occupancy counts when all report ages agree](equal.md)
 - Enables [An optimal response to isolated redraws at ages one, two and three](rare-held.md)
 - Enables [A common dead-time law and different chances of winning](rare-law.md)
+- Enables [How the crossing moves when reporting delays grow with the horizon](growing.md)
 - [Research index](../../INDEX.md)

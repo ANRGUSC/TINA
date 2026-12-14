@@ -66,6 +66,7 @@
 - [The flip threshold survives every finite buffer size](nodes/proofs/general-order.md)
 - [From distances to exact multi-source deliveries](nodes/proofs/geometry.md)
 - [Five explicit graph instances verified in Lean](nodes/proofs/graph-cases.md)
+- [How the crossing moves when reporting delays grow with the horizon](nodes/proofs/growing.md)
 - [Every finite bipartite neighborhood constraint occurs at capacity two](nodes/proofs/hall.md)
 - [Exact crossings with delayed reports and carried packets](nodes/proofs/horizon.md)
 - [The gradient returns after arbitrary interruptions](nodes/proofs/interruptions.md)

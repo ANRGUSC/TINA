@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "proof-frozen", "sea-telemetry"]
-enables: ["causeway-epochs"]
+enables: ["causeway-epochs", "proof-growing"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/visibility.py", "command": "python scripts/experiments/visibility.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -285,4 +285,5 @@ above, separately from these finite replay checks.
 - Uses [How many offers make a frozen report useful?](frozen.md)
 - Uses [Which measurements can influence this command?](../sea/telemetry.md)
 - Enables [When does local routing beat the best held route?](../../causeways/epochs.md)
+- Enables [How the crossing moves when reporting delays grow with the horizon](growing.md)
 - [Research index](../../INDEX.md)

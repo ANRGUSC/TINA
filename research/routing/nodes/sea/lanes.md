@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-epoch", "sea-renewal"]
-enables: ["causeway-epochs"]
+enables: ["causeway-epochs", "proof-growing"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Lanes.lean", "theorems": ["Routing.Epoch.g_stay", "Routing.Epoch.g_empty", "Routing.Epoch.g_loss", "Routing.Epoch.slot_compatible", "Routing.Epoch.Compatible.pop_bound", "Routing.Epoch.pop_eq_zero_iff", "Routing.Epoch.potential_le", "Routing.Epoch.flag_le_potential", "Routing.Epoch.potential_start", "Routing.Epoch.slot_spends", "Routing.Epoch.walk_trace", "Routing.Epoch.walk_add", "Routing.Epoch.walk_compatible", "Routing.Epoch.walk_limits", "Routing.Epoch.walk_first", "Routing.Epoch.walk_spends", "Routing.Epoch.walk_dead", "Routing.Epoch.walk_redraw_flag", "Routing.Epoch.walk_redraw", "Routing.Epoch.walk_loss", "Routing.Epoch.walk_start"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/LanesRenewal.lean", "theorems": ["Routing.Lanes.faithful", "Routing.Lanes.flag_le_account", "Routing.Lanes.copy", "Routing.Lanes.onset", "Routing.Lanes.redraw", "Routing.Lanes.first", "Routing.Lanes.certificate", "Routing.Lanes.sender_play", "Routing.Lanes.total_sender", "Routing.Lanes.total_controller", "Routing.Lanes.strict", "Routing.Lanes.strict_test", "Routing.Lanes.miss_pos", "Routing.Lanes.strict_full_support", "Routing.Lanes.strict_long"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/LanesLimit.lean", "theorems": ["Routing.Lanes.stage_lower", "Routing.Lanes.outage_stage", "Routing.Lanes.outage_path", "Routing.Lanes.stage_upper", "Routing.Lanes.loss_window", "Routing.Lanes.risk_le", "Routing.Lanes.miss_fresh", "Routing.Lanes.stationary", "Routing.Lanes.miss_optimum", "Routing.Lanes.optimum_window", "Routing.Lanes.choice_floor", "Routing.Lanes.tape_replay", "Routing.Lanes.queue_loss", "Routing.Lanes.limit_estimate", "Routing.Lanes.rule_estimate", "Routing.Lanes.class_estimate", "Routing.Lanes.common_risk", "Routing.Lanes.risk_pos_iff", "Routing.Lanes.restricted_window", "Routing.Lanes.misses_invariant"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -250,4 +250,5 @@ when forming each cell.
 - Uses [What one held relay command costs](epoch.md)
 - Uses [One copy inequality and one redraw inequality control every horizon](renewal.md)
 - Enables [When does local routing beat the best held route?](../../causeways/epochs.md)
+- Enables [How the crossing moves when reporting delays grow with the horizon](../proofs/growing.md)
 - [Research index](../../INDEX.md)

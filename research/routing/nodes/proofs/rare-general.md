@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rare", "proof-epoch-memory", "proof-segments", "proof-queue-epochs", "sea-rare-residual"]
-enables: ["friction-rare", "proof-rare-law"]
+enables: ["friction-rare", "proof-rare-law", "proof-growing"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RareClock.lean", "theorems": ["Routing.RareClock.deficit", "Routing.RareClock.jensen", "Routing.RareClock.harmonic", "Routing.RareClock.axes", "Routing.RareClock.grid", "Routing.RareClock.matched"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/general.py", "command": "python scripts/experiments/general.py", "last_exit_code": 0}]}
 extension_hooks: ["H50"]
@@ -275,4 +275,5 @@ finite examples.
 - Uses [From Bellman residuals to a uniform horizon error](../sea/rare-residual.md)
 - Enables [Which errors survive the rare-redraw limit?](../friction/rare.md)
 - Enables [A common dead-time law and different chances of winning](rare-law.md)
+- Enables [How the crossing moves when reporting delays grow with the horizon](growing.md)
 - [Research index](../../INDEX.md)

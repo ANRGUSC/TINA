@@ -11,7 +11,7 @@ depends_on: ["proof-equal", "proof-slow", "proof-segments", "proof-visibility"]
 enables: ["proof-slow-short", "proof-aged-graph"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SlowLimit.lean", "theorems": ["Routing.SlowLimit.dated", "Routing.SlowLimit.ordinary", "Routing.SlowLimit.startup"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/slow_limit.py", "command": "python scripts/experiments/slow_limit.py", "last_exit_code": 0}]}
-extension_hooks: []
+extension_hooks: ["H61"]
 ---
 
 # A limiting crossing with two fast reports and one slow report

@@ -8,10 +8,10 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-fixed-rate", "proof-fixed-early"]
-enables: ["causeway-rate"]
+enables: ["causeway-rate", "oracle-rate-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SharpRate.lean", "theorems": ["Routing.SharpRate.merge", "Routing.SharpRate.keep", "Routing.SharpRate.cubic", "Routing.SharpRate.residual"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/sharp_fixed.py", "command": "python scripts/experiments/sharp_fixed.py", "last_exit_code": 0}]}
-extension_hooks: []
+extension_hooks: ["H59"]
 ---
 
 # One unresolved lane gives the sharp queue price above half rate
@@ -168,4 +168,5 @@ the calculator.
 - Uses [A higher delivery floor can reverse the winner at fixed persistence](fixed-rate.md)
 - Uses [A single queue policy wins through 85 percent copying](fixed-early.md)
 - Enables [The price of a delivery guarantee](../../causeways/rate.md)
+- Enables [Replaying the delivery-floor and graph results](../oracles/rate-audit.md)
 - [Research index](../../INDEX.md)

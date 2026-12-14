@@ -8,10 +8,10 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-held", "proof-matching-queue", "proof-slow-limit"]
-enables: ["causeway-rate"]
+enables: ["causeway-rate", "proof-joint-graph", "oracle-rate-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/AgedGraph.lean", "theorems": ["Routing.AgedGraph.splitMass", "Routing.AgedGraph.silent", "Routing.AgedGraph.changedReturn", "Routing.AgedGraph.partition", "Routing.AgedGraph.matchingValue", "Routing.AgedGraph.complement", "Routing.AgedGraph.ceiling", "Routing.AgedGraph.history", "Routing.AgedGraph.simultaneous", "Routing.AgedGraph.optimum", "Routing.AgedGraph.rejection", "Routing.AgedGraph.premium"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/aged_graph.py", "command": "python scripts/experiments/aged_graph.py", "last_exit_code": 0}]}
-extension_hooks: []
+extension_hooks: ["H64"]
 ---
 
 # A graph scaling law for stale reports
@@ -224,4 +224,6 @@ combined coefficient $1/s+1/\beta$ with both error terms retained.
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
 - Uses [A limiting crossing with two fast reports and one slow report](slow-limit.md)
 - Enables [The price of a delivery guarantee](../../causeways/rate.md)
+- Enables [One spare relay gives simultaneous improvements at large report ages](joint-graph.md)
+- Enables [Replaying the delivery-floor and graph results](../oracles/rate-audit.md)
 - [Research index](../../INDEX.md)

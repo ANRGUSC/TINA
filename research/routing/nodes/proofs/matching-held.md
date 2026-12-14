@@ -8,10 +8,10 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-ledger", "proof-matching-queue", "proof-held-rate"]
-enables: ["proof-aged-graph", "causeway-rate"]
+enables: ["proof-aged-graph", "causeway-rate", "proof-joint-graph", "oracle-rate-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MatchFlow.lean", "theorems": ["Routing.MatchFlow.boundary", "Routing.MatchFlow.packet", "Routing.MatchFlow.marginal", "Routing.MatchFlow.history", "Routing.MatchFlow.telescope", "Routing.MatchFlow.aggregate", "Routing.MatchFlow.lower", "Routing.MatchFlow.upper", "Routing.MatchFlow.packet_totals", "Routing.MatchFlow.flags", "Routing.MatchFlow.prices", "Routing.MatchFlow.lane_prices", "Routing.MatchFlow.matched", "Routing.MatchFlow.matched_total", "Routing.MatchFlow.drain", "Routing.MatchFlow.rescale"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/matching_held.py", "command": "python scripts/experiments/matching_held.py", "last_exit_code": 0}]}
-extension_hooks: []
+extension_hooks: ["H63"]
 ---
 
 # The full cost and delivery boundary for a held matching on any bipartite graph
@@ -254,4 +254,6 @@ action and estimates on tracking errors belong to the application.
 - Uses [The least pooled cost of a held route at a delivery floor](held-rate.md)
 - Enables [A graph scaling law for stale reports](aged-graph.md)
 - Enables [The price of a delivery guarantee](../../causeways/rate.md)
+- Enables [One spare relay gives simultaneous improvements at large report ages](joint-graph.md)
+- Enables [Replaying the delivery-floor and graph results](../oracles/rate-audit.md)
 - [Research index](../../INDEX.md)

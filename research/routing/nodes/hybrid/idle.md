@@ -11,7 +11,7 @@ depends_on: ["proof-queue-rate", "proof-held-rate", "sea-price-probe"]
 enables: ["causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/Idle.lean", "theorems": ["Routing.Idle.idle_mean", "Routing.Idle.lines", "Routing.Idle.vertices", "Routing.Idle.ordered"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/idle.py", "command": "python scripts/experiments/idle.py", "last_exit_code": 0}]}
-extension_hooks: []
+extension_hooks: ["H60"]
 ---
 
 # A free idle in place creates two more optimal search policies

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "proof-queue-epochs", "sea-rate-dual", "sea-price-probe", "hybrid-pair-price", "proof-held-rate"]
-enables: ["proof-price-cross", "hybrid-idle", "proof-matching-queue"]
+enables: ["proof-price-cross", "hybrid-idle", "proof-matching-queue", "proof-joint-graph"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/queue_rate.py", "command": "python scripts/experiments/queue_rate.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -395,4 +395,5 @@ the probabilistic summation are paper arguments.
 - Enables [A single price crossing below a critical delivery fraction](price-cross.md)
 - Enables [A free idle in place creates two more optimal search policies](../hybrid/idle.md)
 - Enables [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
+- Enables [One spare relay gives simultaneous improvements at large report ages](joint-graph.md)
 - [Research index](../../INDEX.md)

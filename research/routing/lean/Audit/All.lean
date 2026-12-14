@@ -1529,6 +1529,10 @@ import Routing
 #print axioms Pressure.Line.sweep_cost
 #print axioms Pressure.Line.simultaneous
 #print axioms Pressure.Line.thirty_two
+#print axioms Routing.Spare.retention
+#print axioms Routing.Spare.blocks
+#print axioms Routing.Spare.feasible
+#print axioms Routing.Spare.both
 #print axioms Tandem.both_iff
 #print axioms Tandem.twenty_one
 #print axioms Tandem.small_source

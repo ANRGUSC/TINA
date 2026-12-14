@@ -8,10 +8,10 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-ledger", "proof-queue-rate"]
-enables: ["proof-aged-graph", "proof-matching-held", "causeway-rate"]
+enables: ["proof-aged-graph", "proof-matching-held", "causeway-rate", "proof-joint-graph", "oracle-rate-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MatchTests.lean", "theorems": ["Routing.MatchTests.sum_eq", "Routing.MatchTests.tested", "Routing.MatchTests.identity", "Routing.MatchTests.omission_cost", "Routing.MatchTests.telescope", "Routing.MatchTests.copies", "Routing.MatchTests.additions", "Routing.MatchTests.stretch", "Routing.MatchTests.competition", "Routing.MatchTests.vector", "Routing.MatchTests.premium", "Routing.MatchTests.strict", "Routing.MatchTests.aggregate", "Routing.MatchTests.complete"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/matching_queue.py", "command": "python scripts/experiments/matching_queue.py", "last_exit_code": 0}]}
-extension_hooks: []
+extension_hooks: ["H62"]
 ---
 
 # Exactly which source rates cost three attempts on a graph?
@@ -310,4 +310,6 @@ limits are proved in prose.
 - Enables [A graph scaling law for stale reports](aged-graph.md)
 - Enables [The full cost and delivery boundary for a held matching on any bipartite graph](matching-held.md)
 - Enables [The price of a delivery guarantee](../../causeways/rate.md)
+- Enables [One spare relay gives simultaneous improvements at large report ages](joint-graph.md)
+- Enables [Replaying the delivery-floor and graph results](../oracles/rate-audit.md)
 - [Research index](../../INDEX.md)

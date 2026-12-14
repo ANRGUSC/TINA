@@ -18,7 +18,7 @@ extension_hooks: []
 
 A possible shortcut is to store only the latest test and date on
 each lane, along with current queues, the installed relay and time.
-[Two histories](../oracles/rate.md) have identical summaries yet
+[Two histories](../oracles/rate.md) from the [exact replay](../../scripts/experiments/rate_oracle.py) have identical summaries yet
 different uniquely optimal commands at price three. A posterior
 over masks retains the missing information. The example addresses
 optimal continuation on reachable histories. It makes no claim that

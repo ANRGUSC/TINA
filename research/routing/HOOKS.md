@@ -96,3 +96,24 @@ general components support other questions.
 | H52 | [RareReports](lean/Sea/RareReports.lean) · `Transport`, `certificate`, `report_invariant` | A finite report space, any nonnegative transport with invariant left weights and arbitrary control-dependent state transitions over those reports. Generate report tables for other fixed ages and certify an explicit finite error even at histories becoming impossible. Paid reports may require a common upper bound for several transports. |
 | H53 | [RareLocal](lean/Sea/RareLocal.lean) · `triangular`, `closed_form` | Arbitrary integer copy and redraw weights and all horizons from two. Extract a correction to the limiting queue loss before minimizing across tied held actions. Check whether other exchangeable redraw laws retain the same reduction. |
 | H54 | [RareStandby](lean/Hybrid/RareStandby.lean) · `common`, `arbitrary` | Overlapping candidate dates, arbitrary installation and finite boundary terms. Change report order or use irregular date weights. Determine when a nonconstant periodic route beats every fixed standby route. |
+
+## Delivery floors, target rates and the value of a spare relay
+
+The [worked packet example](causeways/rate.md) uses
+[Rate](lean/Causeway/Rate.lean) and [RateDual](lean/Sea/RateDual.lean).
+The [finite graph comparison](nodes/proofs/joint-graph.md) uses
+[Spare](lean/Causeway/Spare.lean). The following components support
+questions beyond those two examples.
+
+| ID | Declaration | What it generalizes and where to apply it |
+|---|---|---|
+| H55 | [RateGeneral](lean/Sea/RateGeneral.lean) · `dist_covers`, `finite_geometric`, `repair` | Arbitrary finite signed vectors, kernels and terminal slack. Convert regional approximation into a cost at a strict floor. Test a shrinking slack next. |
+| H56 | [RateDual](lean/Sea/RateDual.lean) · `mix_tight`, `equality`, `two_point` | Any finite weighted law with zero-delivery programs allowed. Add paid probes or different per-attempt energy costs before finding the supporting price. |
+| H57 | [RateProbe](lean/Sea/RateProbe.lean) · `martingale`, `fresh_slot`, `residuals` | Symbolic continuation values, partial test sets and simultaneous service. Recompute the rows for a fourth relay or nonuniform interference within one draw. |
+| H58 | [HeldRate](lean/Sea/HeldRate.lean) · `shrink`, `accumulated`, `support` | Arbitrary exposure counts, copy weights and run lengths. Measure the price paid for a delivery target within one packet of the maximum. |
+| H59 | [FixedRate](lean/Sea/FixedRate.lean) · `quadratic`, `accumulate`, `queue_ratio` and [SharpRate](lean/Sea/SharpRate.lean) · `merge`, `cubic` | Interval checks with arbitrary certificate coefficients and an unresolved lane. Test for another supported schedule at fixed copying probability. |
+| H60 | [PairPrice](lean/Hybrid/PairPrice.lean) · `same_history`, `span` and [Idle](lean/Hybrid/Idle.lean) · `idle_mean`, `lines` | General history maps and marked returns separate a route change from an idle in place. Determine the finite-scale cost of waiting with the same installed relay. |
+| H61 | [SlowLimit](lean/Sea/SlowLimit.lean) · `dated`, `partialResponse`, `overlap` | Arbitrary fast masks and sequences of overlapping commands on dead queues. Test whether a late bit can change energy after it stops affecting drops. |
+| H62 | [MatchTests](lean/Sea/MatchTests.lean) · `omission_cost`, `vector`, `premium` | Common availability and arbitrary graph counts. Sharpen the premium above the least-cost vector region on graphs with one spare relay. |
+| H63 | [MatchFlow](lean/Sea/MatchFlow.lean) · `packet`, `telescope`, `prices`, `lane_prices` | Arbitrary holds of at least two slots and heterogeneous relay marginals. Add differentiated source guarantees or first-hop costs. |
+| H64 | [AgedGraph](lean/Sea/AgedGraph.lean) · `silent`, `optimum`, `premium` | Mixed-age gaps, weighted histories and a matching extension hypothesis. Close the remaining cost interval for positive scaled age or replace the common clock with separate clocks. |

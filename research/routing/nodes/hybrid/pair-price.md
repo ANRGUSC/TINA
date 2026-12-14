@@ -8,10 +8,10 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["friction-rate", "sea-price-probe", "sea-three"]
-enables: ["proof-queue-rate"]
+enables: ["proof-queue-rate", "oracle-rate-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/PairPrice.lean", "theorems": ["Routing.PairPrice.gap_bounds", "Routing.PairPrice.coverage", "Routing.PairPrice.signs", "Routing.PairPrice.waiting", "Routing.PairPrice.one_miss_short", "Routing.PairPrice.singleton", "Routing.PairPrice.one_step", "Routing.PairPrice.same_history", "Routing.PairPrice.deadline", "Routing.PairPrice.span"], "sorry_count": 0, "axioms_checked": true}], "python": []}
-extension_hooks: []
+extension_hooks: ["H60"]
 ---
 
 # Charging a skipped test at the next return
@@ -100,4 +100,5 @@ permitted price are affine on each part and increase with the price.
 - Uses [What the next queue test does to a price bound](../sea/price-probe.md)
 - Uses [How much a held controller loses when a mask is redrawn](../sea/three.md)
 - Enables [The optimal queue sender has three operating regimes](../proofs/queue-rate.md)
+- Enables [Replaying the delivery-floor and graph results](../oracles/rate-audit.md)
 - [Research index](../../INDEX.md)

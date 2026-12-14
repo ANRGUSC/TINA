@@ -11,7 +11,7 @@ depends_on: ["proof-slow-limit", "proof-rare-held", "proof-segments"]
 enables: ["causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SlowLimit.lean", "theorems": ["Routing.SlowLimit.partialResponse", "Routing.SlowLimit.stable", "Routing.SlowLimit.deadTable", "Routing.SlowLimit.adjacent", "Routing.SlowLimit.overlap"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/slow_short.py", "command": "python scripts/experiments/slow_short.py", "last_exit_code": 0}]}
-extension_hooks: []
+extension_hooks: ["H61"]
 ---
 
 # Why a third report of age two already moves the crossing

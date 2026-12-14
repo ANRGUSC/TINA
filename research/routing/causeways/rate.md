@@ -7,8 +7,8 @@ status: "verified"
 branch_budget_remaining: null
 created: "2026-12-15"
 updated: "2026-12-15"
-depends_on: ["proof-rate-special", "proof-rate-frontier", "oracle-rate", "proof-price-cross", "proof-sharp-fixed", "proof-fixed-rate", "hybrid-idle", "proof-matching-queue", "proof-matching-held", "proof-aged-graph", "sea-rate-general", "proof-slow-short"]
-enables: []
+depends_on: ["proof-rate-special", "proof-rate-frontier", "oracle-rate", "proof-price-cross", "proof-sharp-fixed", "proof-fixed-rate", "hybrid-idle", "proof-matching-queue", "proof-matching-held", "proof-aged-graph", "sea-rate-general", "proof-slow-short", "proof-joint-graph"]
+enables: ["oracle-rate-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/Rate.lean", "theorems": ["Routing.Rate.represent", "Routing.Rate.all_queues", "Routing.Rate.deterministic", "Routing.Rate.support3", "Routing.Rate.all_mixtures", "Routing.Rate.queue_infeasible", "Routing.Rate.queue_values", "Routing.Rate.queue_attained", "Routing.Rate.one_command", "Routing.Rate.held_three", "Routing.Rate.on_dead", "Routing.Rate.held_values", "Routing.Rate.held_optimum", "Routing.Rate.frozen_probe", "Routing.Rate.redraw_probe", "Routing.Rate.two_epoch_points", "Routing.Rate.before_bound", "Routing.Rate.before_value", "Routing.Rate.queue_six", "Routing.Rate.frozen_lower", "Routing.Rate.frozen_attained", "Routing.Rate.left_endpoints", "Routing.Rate.redraw_coins"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/RateDual.lean", "theorems": ["Routing.RateDual.mix", "Routing.RateDual.mix_tight", "Routing.RateDual.infeasible", "Routing.RateDual.lower", "Routing.RateDual.pooled", "Routing.RateDual.equality", "Routing.RateDual.optimal", "Routing.RateDual.coin_mass", "Routing.RateDual.coin_floor", "Routing.RateDual.two_point"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/rate_plot.py", "command": "python scripts/experiments/rate_plot.py", "last_exit_code": 0}, {"path": "scripts/experiments/rate_frontier.py", "command": "python scripts/experiments/rate_frontier.py", "last_exit_code": 0}, {"path": "scripts/experiments/rate_oracle.py", "command": "python scripts/experiments/rate_oracle.py", "last_exit_code": 0}, {"path": "scripts/experiments/price_cross.py", "command": "python scripts/experiments/price_cross.py", "last_exit_code": 0}, {"path": "scripts/experiments/queue_rate.py", "command": "python scripts/experiments/queue_rate.py", "last_exit_code": 0}, {"path": "scripts/experiments/matching_queue.py", "command": "python scripts/experiments/matching_queue.py", "last_exit_code": 0}, {"path": "scripts/experiments/matching_held.py", "command": "python scripts/experiments/matching_held.py", "last_exit_code": 0}, {"path": "scripts/experiments/aged_graph.py", "command": "python scripts/experiments/aged_graph.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -88,7 +88,7 @@ also checks the six-offer frozen queue optimum ($p=1$) $1115/411$ at $3/4$.
 
 ## Change the floor, holding the network fixed
 
-For two epochs with $p=1/2$, run these commands from the research
+For two epochs with $p=1/2$, run the [optimizer](../scripts/experiments/rate_frontier.py) from the research
 directory.
 
 ```sh
@@ -101,7 +101,8 @@ python3 scripts/experiments/rate_frontier.py --epochs 2 --copy 1/2 --floor 2/3
 | 3 | $335117/123600$ | $1506145/550902$ | Queue |
 | 4 | $454301/164800$ | $1506145/550902$ | Held |
 
-The supporting queue programs deliver $5/2$ and $5135/1024$.
+The queue line $t\ge(7449/2575)y-4487/8240$ is tight at
+$(5/2,107/16)$ and $(5135/1024,14297/1024)$.
 Mix in the high program with probability $512/2575$ or $1536/2575$.
 The held optimum already delivers more than four. The
 [finite solver](../nodes/proofs/rate-frontier.md) returns both
@@ -139,6 +140,14 @@ packet replays.
   A positive scaled age raises the price above three. The right plot uses two sources that can each reach all
   three relays.
 
+At a target of $5/4$ packets per slot in the second experiment, set
+$ar\to\log(4/3)$. One queue policy delivers $11/8$ at price at
+most $34/11$. Every eligible held policy delivers at most $41/32$
+at price at least $22/7$. The [general separation and a finite
+instance](../nodes/proofs/joint-graph.md) give the strict comparisons.
+[Spare.lean](../lean/Causeway/Spare.lean) checks the finite
+implications from explicit bounds on the packet counts.
+
 These limits are analytic proofs with Lean checks of finite steps
 and exact numerical tests. The models separate information, timing,
 queueing and setup. Neither is an implementation of a deployed
@@ -158,4 +167,6 @@ routing protocol.
 - Uses [A graph scaling law for stale reports](../nodes/proofs/aged-graph.md)
 - Uses [A limiting delivery and transmission region on finite networks](../nodes/sea/rate-general.md)
 - Uses [Why a third report of age two already moves the crossing](../nodes/proofs/slow-short.md)
+- Uses [One spare relay gives simultaneous improvements at large report ages](../nodes/proofs/joint-graph.md)
+- Enables [Replaying the delivery-floor and graph results](../nodes/oracles/rate-audit.md)
 - [Research index](../INDEX.md)

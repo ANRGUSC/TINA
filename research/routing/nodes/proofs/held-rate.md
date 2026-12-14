@@ -11,7 +11,7 @@ depends_on: ["anchor-rate", "proof-segments", "sea-epoch"]
 enables: ["proof-price-cross", "proof-queue-rate", "hybrid-idle", "proof-matching-held"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/HeldRate.lean", "theorems": ["Routing.HeldRate.slope", "Routing.HeldRate.copy", "Routing.HeldRate.fresh", "Routing.HeldRate.relabel", "Routing.HeldRate.rows", "Routing.HeldRate.shrink", "Routing.HeldRate.deficit", "Routing.HeldRate.accumulated", "Routing.HeldRate.chord", "Routing.HeldRate.support"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/held_rate.py", "command": "python scripts/experiments/held_rate.py", "last_exit_code": 0}]}
-extension_hooks: []
+extension_hooks: ["H58"]
 ---
 
 # The least pooled cost of a held route at a delivery floor
@@ -274,7 +274,8 @@ virtual command history. The reports are unaffected.
 On the event $H_s$ that every mask from $-a$ through $s$ really was
 dead, the change earns one admission. The next original target is
 full, so the different installation costs no extra admissions
-regardless of that next mask. Both a stay at a full target and a\nchange lose the first offer before the exit is attempted. An extra resident at $j$ can cost at
+regardless of that next mask. Both a stay at a full target and a
+change lose the first offer before the exit is attempted. An extra resident at $j$ can cost at
 most one later admission because the first resulting rejection
 removes the discrepancy. If the first redraw within the remaining
 $h-1$ epochs makes $j$ live, even that cost disappears. The original

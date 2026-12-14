@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-rate-dual", "direct-held-support", "proof-queue-support", "oracle-rate", "proof-rate-special"]
-enables: ["causeway-rate"]
+enables: ["causeway-rate", "oracle-rate-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rate_frontier.py", "command": "python scripts/experiments/rate_frontier.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -109,4 +109,5 @@ are supplied here.
 - Uses [Raising the delivery floor can reverse the cost ranking](../oracles/rate.md)
 - Uses [From packet transitions to two optimal private coins](rate-special.md)
 - Enables [The price of a delivery guarantee](../../causeways/rate.md)
+- Enables [Replaying the delivery-floor and graph results](../oracles/rate-audit.md)
 - [Research index](../../INDEX.md)

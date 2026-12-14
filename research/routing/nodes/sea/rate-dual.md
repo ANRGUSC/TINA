@@ -8,10 +8,10 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rate"]
-enables: ["proof-queue-support", "friction-rate", "proof-queue-rate", "proof-rate-frontier", "proof-rate-special"]
+enables: ["proof-queue-support", "friction-rate", "proof-queue-rate", "proof-rate-frontier", "proof-rate-special", "oracle-rate-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RateDual.lean", "theorems": ["Routing.RateDual.mix", "Routing.RateDual.mix_tight", "Routing.RateDual.infeasible", "Routing.RateDual.lower", "Routing.RateDual.pooled", "Routing.RateDual.equality", "Routing.RateDual.optimal", "Routing.RateDual.coin_mass", "Routing.RateDual.coin_floor", "Routing.RateDual.two_point"], "sorry_count": 0, "axioms_checked": true}], "python": []}
-extension_hooks: []
+extension_hooks: ["H56"]
 ---
 
 # One supporting line certifies a delivery floor
@@ -89,4 +89,5 @@ deterministic program remain specific to the routing problem.
 - Enables [The optimal queue sender has three operating regimes](../proofs/queue-rate.md)
 - Enables [An exact finite optimizer for a required delivery rate](../proofs/rate-frontier.md)
 - Enables [From packet transitions to two optimal private coins](../proofs/rate-special.md)
+- Enables [Replaying the delivery-floor and graph results](../oracles/rate-audit.md)
 - [Research index](../../INDEX.md)

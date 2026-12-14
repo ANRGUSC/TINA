@@ -11,7 +11,7 @@ depends_on: ["sea-epoch", "proof-queue-epochs", "proof-efficiency", "proof-poole
 enables: ["proof-sharp-fixed", "causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/FixedRate.lean", "theorems": ["Routing.FixedRate.quadratic", "Routing.FixedRate.accumulate", "Routing.FixedRate.rows", "Routing.FixedRate.held", "Routing.FixedRate.held_ratio", "Routing.FixedRate.queue_ratio"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/fixed_rate.py", "command": "python scripts/experiments/fixed_rate.py", "last_exit_code": 0}]}
-extension_hooks: []
+extension_hooks: ["H59"]
 ---
 
 # A higher delivery floor can reverse the winner at fixed persistence

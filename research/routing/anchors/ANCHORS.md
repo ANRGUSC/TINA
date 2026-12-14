@@ -6,7 +6,7 @@ track: "anchor"
 status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-14"
-updated: "2026-12-14"
+updated: "2026-12-15"
 depends_on: []
 enables: ["oracle-recovery", "sea-capacity", "proof-one-queue", "sea-relays"]
 refuted_by: []

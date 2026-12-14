@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-persistence"]
-enables: ["sea-epoch", "sea-renewal"]
+enables: ["sea-epoch", "sea-renewal", "oracle-epochs", "refuted-fixed-priority", "refuted-short-memory"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/epoch_anchors.py", "command": "python anchors/scripts/epoch_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -121,4 +121,7 @@ Run [epoch_anchors.py](scripts/epoch_anchors.py) with Python 3. It emits exact J
 - Uses [Three sharp crossings on the same three-relay graph](../nodes/proofs/persistence.md)
 - Enables [What one held relay command costs](../nodes/sea/epoch.md)
 - Enables [One copy inequality and one redraw inequality control every horizon](../nodes/sea/renewal.md)
+- Enables [Nine-offer checks of report memory and queue rules](../nodes/oracles/epoch-oracle.md)
+- Enables [A fixed priority among vacant relays remains optimal](../nodes/oracles/fixed-priority.md)
+- Enables [Latest reports plus previous commands always suffice](../nodes/oracles/short-memory.md)
 - [Research index](../INDEX.md)

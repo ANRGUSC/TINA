@@ -26,6 +26,7 @@
 - [Independent checks of holds, charges and forecast reversals](nodes/oracles/calendar.md)
 - [Independent build and reader review](nodes/oracles/cold-read.md)
 - [Independent checks of mixed reporting and reconfiguration](nodes/oracles/controller-audit.md)
+- [Nine-offer checks of report memory and queue rules](nodes/oracles/epoch-oracle.md)
 - [Five million executions test the half guarantee and its limits](nodes/oracles/fixed.md)
 - [Independent distance and capacity checks](nodes/oracles/geometry.md)
 - [Independent build and reading of the graph results](nodes/oracles/graph-audit.md)
@@ -90,6 +91,8 @@
 
 - [A fixed source order need not realize a feasible demand](nodes/friction/fixed.md)
 - [Arbitrary partial bursts and changing graphs always settle uniquely](nodes/oracles/early.md)
+- [A fixed priority among vacant relays remains optimal](nodes/oracles/fixed-priority.md)
+- [Latest reports plus previous commands always suffice](nodes/oracles/short-memory.md)
 - [A positive differential always makes more space useful](nodes/oracles/small-source.md)
 - [Faster changes alone force a local win](nodes/oracles/volatility.md)
 - [Replacing every report by a younger one always helps](nodes/oracles/younger.md)

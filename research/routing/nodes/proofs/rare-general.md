@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rare", "proof-epoch-memory", "proof-segments", "proof-queue-epochs", "sea-rare-residual"]
-enables: []
+enables: ["friction-rare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RareClock.lean", "theorems": ["Routing.RareClock.deficit", "Routing.RareClock.jensen", "Routing.RareClock.harmonic", "Routing.RareClock.axes", "Routing.RareClock.grid", "Routing.RareClock.matched"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/general.py", "command": "python scripts/experiments/general.py", "last_exit_code": 0}]}
 extension_hooks: ["H50"]
@@ -273,4 +273,5 @@ finite examples.
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
 - Uses [When remembering the last exit test is optimal](queue-epochs.md)
 - Uses [From Bellman residuals to a uniform horizon error](../sea/rare-residual.md)
+- Enables [Which errors survive the rare-redraw limit?](../friction/rare.md)
 - [Research index](../../INDEX.md)

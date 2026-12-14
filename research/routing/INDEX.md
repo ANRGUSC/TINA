@@ -19,6 +19,7 @@
 - [Plan a burst on your own graph](nodes/direct/plan.md)
 - [A change in the ranking on three relay paths](nodes/direct/relay-hold.md)
 - [Calculate optimal switching with several reporting clocks](nodes/direct/review.md)
+- [Which errors survive the rare-redraw limit?](nodes/friction/rare.md)
 - [Deriving a reaction lag from live link feedback](nodes/hybrid/estimator.md)
 - [A paired diamond simulation with feedback on both sides](nodes/hybrid/network.md)
 - [Which assumptions make the single-path gap disappear?](nodes/hybrid/path-checks.md)

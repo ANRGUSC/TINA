@@ -1,4 +1,4 @@
-"""Exact one-epoch checks for the refresh proof in ../segments.md.
+"""Exact one-epoch checks for the refresh proof in ../../nodes/proofs/segments.md.
 
 Python 3.11+ standard library. No repository imports or generated data.
 Bits 0, 1, 2 are A, B, C. A 1 in a mask denotes a working exit.

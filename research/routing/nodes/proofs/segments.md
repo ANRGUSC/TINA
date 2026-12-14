@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-queue-epochs", "proof-frozen", "sea-renewal-flags"]
-enables: []
+enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/segments.py", "command": "python scripts/experiments/segments.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -472,4 +472,7 @@ distribution and any bounded one-step expected cost.
 - Uses [When remembering the last exit test is optimal](queue-epochs.md)
 - Uses [How many offers make a frozen report useful?](frozen.md)
 - Uses [What a fixed set of redraw dates guarantees](../sea/renewal-flags.md)
+- Enables [Exact crossings with delayed reports and carried packets](horizon.md)
+- Enables [How often can the held policy catch up?](tail.md)
+- Enables [Which reports are enough to reverse the ranking?](visibility.md)
 - [Research index](../../INDEX.md)

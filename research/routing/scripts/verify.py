@@ -14,7 +14,12 @@ from validate_graph import lean_source, validate
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
-SCRIPTS = ["scripts/experiments/segments.py",
+SCRIPTS = ["scripts/experiments/tail_epochs.py",
+           "scripts/experiments/visibility.py",
+           "scripts/experiments/epochs_plot.py",
+           "scripts/experiments/horizon.py",
+           "scripts/experiments/epoch_memory.py",
+           "scripts/experiments/segments.py",
            "scripts/experiments/queue_epochs.py",
            "scripts/experiments/epoch_oracle.py",
            "anchors/scripts/epoch_anchors.py",

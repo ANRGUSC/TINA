@@ -17,7 +17,7 @@ extension_hooks: []
 # Exact queue loss and its limit under rare redraws
 
 Start with A installed and three empty unit queues. Each mask lasts
-three slots. At the next boundary it is copied with probability $1-r$
+three slots. At the next boundary it is copied with probability $p=1-r$
 or sampled independently with probability $r$. The first mask and
 all fresh masks have weights $(1,5,5,5,5,5,5,1)/32$ in bit order.
 Let $C_E$ be the expected drops under [recency](queue-epochs.md),
@@ -154,20 +154,20 @@ They simplify to $B(r),D(r),F(r)$ above.
 
 ## Uniform finite-horizon error
 
-Let $e=e^{-\alpha c}$ and $x=\alpha r$. For any integer $k\ge0$,
+Let $\eta=e^{-\alpha c}$ and $x=\alpha r$. For any integer $k\ge0$,
 $$
  0\le e^{-kx}-(1-x)^k\le kx^2/2.
 $$
 This follows by factoring the difference of powers and bounding
 $e^{-x}-(1-x)$ by $x^2/2$. With $k=E-2$ or $E-3$ the right side
 vanishes uniformly on compact intervals as $E$ grows, and
-$|e^{-kx}-e|\le(E-k)x$. This proves the claimed compact convergence.
+$|e^{-kx}-\eta|\le(E-k)x$. This proves the claimed compact convergence.
 
 For the sharper bound suppose $c\le1/4$ and $E\ge2$.
 Since $\log(1-x)\ge-x/(1-x)$ and $Ex\le2$,
-$e\le T\le e^{-nx}$. Define
+$\eta\le T\le e^{-nx}$. Define
 $$
- J=2x-T+e,\qquad P=ce-V-2r .
+ J=2x-T+\eta,\qquad P=c\eta-V-2r .
 $$
 We have
 $$
@@ -176,13 +176,14 @@ $$
 $$
 Indeed, $J$ is the sum of $e^{-nx}-T$ and the integral of
 $1-e^{-s}$ from $nx$ to $Ex$. The first term lies between zero and
-$nx^2/2$. Bound the integrand below by $s e$ and above by $s$.
-The integral of $s$ is $2\alpha^2 r(c-r)$, with $c/2\le c-r\le c$.
+$nx^2/2$. Bound the integrand below by $s\eta$ and above by $s$.
+The integral of $s$ is $2\alpha^2 r(c-r)$. Use $c/2\le c-r\le c$
+and $\eta\ge1-\alpha/4$.
 For $P$ use
 $$
- P=2r(e-1)-nr(q^{n-1}-e).
+ P=2r(\eta-1)-nr(q^{n-1}-\eta).
 $$
-When $n>0$, $0\le q^{n-1}-e\le e^{-(n-1)x}-e\le3x$.
+When $n>0$, $0\le q^{n-1}-\eta\le e^{-(n-1)x}-\eta\le3x$.
 At $n=0$ that term has zero multiplier.
 
 Let $B_1,D_1,F_1$ denote the coefficients of $r$ in the three affine

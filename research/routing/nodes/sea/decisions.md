@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-information", "sea-telemetry"]
-enables: ["oracle-age", "proof-probe", "sea-forecast"]
+enables: ["oracle-age", "proof-probe", "sea-forecast", "proof-posterior", "proof-simulation"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Decision.lean", "theorems": ["Routing.Decision.Law.bound", "Routing.Decision.Law.optimal_iff", "Routing.Decision.Law.attain", "Routing.Decision.Law.finite_attain", "Routing.Decision.Law.lottery", "Routing.Decision.Law.oracle_tie_iff", "Routing.Decision.Law.dominance_iff", "Routing.Decision.Law.refinement_strict_iff"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -37,4 +37,6 @@ See [Decision.lean](../../lean/Sea/Decision.lean) in `Routing.Decision`, especia
 - Enables [Common walks, discarded samples and correlated exits](../oracles/age.md)
 - Enables [How many delayed exit bits prevent an overflow?](../proofs/probe.md)
 - Enables [Prediction at the age of actual use](forecast.md)
+- Enables [When every possible route pays for missing information](../proofs/posterior.md)
+- Enables [When can one report simulate another?](../proofs/simulation.md)
 - [Research index](../../INDEX.md)

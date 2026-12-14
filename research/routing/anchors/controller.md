@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-information", "proof-feedback"]
-enables: ["sea-telemetry"]
+enables: ["sea-telemetry", "proof-controller-cases"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/mixed_anchors.py", "command": "python anchors/scripts/mixed_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -119,4 +119,5 @@ selects D. These examples do not model steady-state queue feedback or drops.
 - Uses [Two limits on information advantages](../nodes/sea/information.md)
 - Uses [Sharp delay thresholds with arbitrary later feedback](../nodes/proofs/feedback.md)
 - Enables [Which measurements can influence this command?](../nodes/sea/telemetry.md)
+- Enables [Five controller examples on a directed graph](../nodes/proofs/controller-cases.md)
 - [Research index](../INDEX.md)

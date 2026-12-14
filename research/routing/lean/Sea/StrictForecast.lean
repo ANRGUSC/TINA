@@ -343,7 +343,7 @@ theorem drops_boundary (s f k : Nat) (h : History) :
   exact ⟨rfl, rfl⟩
 
 /-- lag j counts extra missing innovations at slot j, beyond the
-unavailable current one. The total age is 1 + lag j. -/
+unavailable current one. The queueMass age is 1 + lag j. -/
 def Admissible (lag : Nat → Nat) (p : Strategy) : Prop :=
   ∀ j, Sealed (lag j) (p j)
 
@@ -373,16 +373,33 @@ have no influence on the drops in n+1 slots. -/
 def imitate (b : Bool) (n : Nat) : Strategy :=
   fun j u => if 2 ≤ j ∧ j ≤ n then some u.now else some b
 
-theorem imitate_value (s f : Nat) (g : Nat → Nat) (n : Nat) (h : History) :
-    value s f g (imitate h.now n) n 1 h 0 = best s f g n 0 := by
+theorem imitate_prefix (s f : Nat) (g : Nat → Nat) (m n : Nat) (h : History)
+    (bound : n ≤ m) :
+    value s f g (imitate h.now m) n 1 h 0 = best s f g n 0 := by
   cases n with
   | zero => rfl
   | succ n =>
-    have rest : ∀ j, 2 ≤ j → j < 2+n → ∀ u, imitate h.now (n+1) j u = some u.now := by
+    have rest : ∀ j, 2 ≤ j → j < 2+n → ∀ u, imitate h.now m j u = some u.now := by
       intro j low high u
-      simp [imitate, low, show j ≤ n+1 by omega]
+      simp [imitate, low, show j ≤ m by omega]
     rw [value, value_agree _ _ _ _ _ _ _ _ rest, value_agree _ _ _ _ _ _ _ _ rest, best]
     cases h with | mk b bs => cases b <;> rfl
+
+theorem imitate_value (s f : Nat) (g : Nat → Nat) (n : Nat) (h : History) :
+    value s f g (imitate h.now n) n 1 h 0 = best s f g n 0 :=
+  imitate_prefix s f g n n h (Nat.le_refl n)
+
+theorem imitate_admissible (b : Bool) (n : Nat) (lag : Nat → Nat)
+    (none : ¬∃ j, 2 ≤ j ∧ j ≤ n ∧ 0 < lag j) : Admissible lag (imitate b n) := by
+  intro j u v eq
+  by_cases range : 2 ≤ j ∧ j ≤ n
+  · have fresh : lag j = 0 := by
+      by_cases old : 0 < lag j
+      · exact False.elim (none ⟨j, range.1, range.2, old⟩)
+      omega
+    rw [fresh, rewind, rewind] at eq
+    rw [eq]
+  · simp only [imitate, if_neg range]
 
 /-- Sharp test for a strict gap against every controller with the stated
 information cutoffs. The buffer holds k+1 packets. There are n+1 arrivals.
@@ -410,20 +427,136 @@ theorem profile_strict_iff (s f k n : Nat) (hf : 0 < f) (hs : f < s) (h : Histor
       omega
     · apply Classical.byContradiction
       intro none
-      have feasible : Admissible lag (imitate h.now n) := by
-        intro j u v eq
-        by_cases range : 2 ≤ j ∧ j ≤ n
-        · have fresh : lag j = 0 := by
-            by_cases old : 0 < lag j
-            · exact False.elim (none ⟨j, range.1, range.2, old⟩)
-            omega
-          rw [fresh, rewind, rewind] at eq
-          rw [eq]
-        · simp only [imitate, if_neg range]
-      have worse := strict _ feasible
+      have worse := strict _ (imitate_admissible h.now n lag none)
       rw [drops_value, drops_value, ack_value, imitate_value] at worse
       omega
   · rintro ⟨long, j, early, late, old⟩ p ok
     exact drops_strict s f k hf hs p n j h early late long (admissible_blind lag p ok j old)
+
+/-- Always attempt one of the two links, including on the last slot. -/
+def Active (p : Strategy) : Prop := ∀ j h, p j h ≠ none
+
+theorem ack_active : Active ack := fun _ _ => by simp [ack]
+
+theorem imitate_active (b : Bool) (n : Nat) : Active (imitate b n) := by
+  intro j h
+  unfold imitate
+  split <;> simp
+
+theorem active_failures (p : Strategy) (act : Active p) (n t : Nat) (w : History) :
+    Routing.failures (events p n t w) = Routing.misses (events p n t w) := by
+  induction n generalizing t with
+  | zero => rfl
+  | succ n ih =>
+    rw [events]
+    cases e : p t (rewind (n+1) w) with
+    | none => exact False.elim (act t _ e)
+    | some b =>
+      simp only [service]
+      split <;> simp only [Routing.failures, Routing.misses, ih]
+
+theorem events_length (p : Strategy) (n t : Nat) (w : History) :
+    (events p n t w).length = n := by
+  induction n generalizing t with
+  | zero => rfl
+  | succ n ih => rw [events, List.length_cons, ih]
+
+/-- All physical slots, including the last one. -/
+def queueMass (s f n : Nat) (h : History) (p : Strategy)
+    (stat : List Routing.Slot → Nat) : Nat :=
+  tree s f (n+1) h (fun w => stat (events p (n+1) 1 w))
+
+theorem total_positive (s f n k : Nat) (pos : 0 < s+f) (h : History) (p : Strategy) :
+    0 < queueMass s f n h p (Routing.delivered k) := by
+  have ht : 0 < tree s f (n+1) h (fun _ => 1) := by
+    rw [tree_mass]
+    exact Nat.pow_pos pos
+  apply Nat.lt_of_lt_of_le ht
+  apply tree_mono
+  intro w
+  exact Routing.delivery_pos k _ (by rw [events_length]; omega)
+
+theorem total_packets (s f n k : Nat) (h : History) (p : Strategy) :
+    queueMass s f n h p (Routing.delivered k) + queueMass s f n h p (Routing.drops k) =
+      (s+f)^(n+1) * (n+1) := by
+  unfold queueMass
+  rw [← tree_add]
+  simp only [Routing.conservation, events_length, tree_const]
+
+theorem total_work (s f n k : Nat) (h : History) (p : Strategy) :
+    queueMass s f n h p (Routing.attempts k) =
+      queueMass s f n h p (Routing.delivered k) + queueMass s f n h p Routing.failures := by
+  unfold queueMass
+  rw [← tree_add]
+  simp only [← Routing.accounting]
+
+theorem total_failures (s f n : Nat) (h : History) (p : Strategy) (act : Active p) :
+    queueMass s f n h p Routing.failures = value s f (overflow 0) p (n+1) 1 h 0 := by
+  rw [← events_value]
+  simp only [queueMass, active_failures p act, overflow, Nat.zero_add, Nat.sub_zero]
+
+/-- Pooled attempts divided by pooled deliveries. The positive
+denominators are certified by total_positive when s+f is positive. -/
+def LowerCost (s f n k : Nat) (h : History) (p : Strategy) : Prop :=
+  queueMass s f n h ack (Routing.attempts k) * queueMass s f n h p (Routing.delivered k) <
+    queueMass s f n h p (Routing.attempts k) * queueMass s f n h ack (Routing.delivered k)
+
+/-- With all slots charged, one blind action already forces more
+failed transmissions. It may be the last action, when drops are fixed. -/
+theorem failures_strict (s f n : Nat) (hf : 0 < f) (hs : f < s)
+    (h : History) (p : Strategy) (act : Active p) (j : Nat)
+    (early : 2 ≤ j) (late : j ≤ n+1) (blind : BlindAt p j) :
+    queueMass s f n h ack Routing.failures < queueMass s f n h p Routing.failures := by
+  rw [total_failures s f n h ack ack_active, total_failures s f n h p act, ack_value]
+  exact blind_strict s f 0 hf hs p (n+1) 1 j h 0 early (by omega) (by omega) blind
+
+theorem pooled_strict (s f n k : Nat) (hf : 0 < f) (hs : f < s)
+    (h : History) (p : Strategy) (act : Active p) (j : Nat)
+    (early : 2 ≤ j) (late : j ≤ n+1) (blind : BlindAt p j) :
+    LowerCost s f n k h p := by
+  have failure := failures_strict s f n hf hs h p act j early late blind
+  have delivery : queueMass s f n h p (Routing.delivered k) ≤ queueMass s f n h ack (Routing.delivered k) := by
+    have hd : queueMass s f n h ack (Routing.drops k) ≤ queueMass s f n h p (Routing.drops k) :=
+      drops_minimum s f k (Nat.le_of_lt hs) p n 1 h
+    have ha := total_packets s f n k h ack
+    have hp := total_packets s f n k h p
+    omega
+  unfold LowerCost
+  rw [total_work, total_work, Nat.add_mul, Nat.add_mul,
+    Nat.mul_comm (queueMass s f n h ack (Routing.delivered k))]
+  exact Nat.add_lt_add_of_le_of_lt (Nat.le_refl _)
+    (Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_right failure
+       (total_positive s f n k (by omega) h p)) (Nat.mul_le_mul_left _ delivery))
+
+theorem imitate_tie (s f n k : Nat) (h : History) :
+    ¬LowerCost s f n k h (imitate h.now (n+1)) := by
+  have d : queueMass s f n h (imitate h.now (n+1)) (Routing.drops k) =
+      queueMass s f n h ack (Routing.drops k) := by
+    unfold queueMass
+    rw [drops_value, drops_value, ack_value, imitate_prefix s f _ (n+1) n h (by omega)]
+  have y : queueMass s f n h (imitate h.now (n+1)) (Routing.delivered k) =
+      queueMass s f n h ack (Routing.delivered k) := by
+    have ha := total_packets s f n k h ack
+    have hp := total_packets s f n k h (imitate h.now (n+1))
+    omega
+  unfold LowerCost
+  rw [total_work, total_work, y, total_failures s f n h ack ack_active,
+    total_failures s f n h _ (imitate_active _ _), ack_value, imitate_value]
+  exact Nat.lt_irrefl _
+
+/-- Exact pooled-cost criterion for age profiles with mandatory attempts.
+Unlike strict improvement on drops, there is no capacity threshold. -/
+theorem profile_pooled_iff (s f k n : Nat) (hf : 0 < f) (hs : f < s) (h : History)
+    (lag : Nat → Nat) :
+    (∀ p : Strategy, Active p → Admissible lag p → LowerCost s f n k h p) ↔
+      ∃ j, 2 ≤ j ∧ j ≤ n+1 ∧ 0 < lag j := by
+  constructor
+  · intro strict
+    apply Classical.byContradiction
+    intro none
+    exact imitate_tie s f n k h
+      (strict _ (imitate_active _ _) (imitate_admissible _ _ lag none))
+  · rintro ⟨j, early, late, old⟩ p act ok
+    exact pooled_strict s f n k hf hs h p act j early late (admissible_blind lag p ok j old)
 
 end Forecast

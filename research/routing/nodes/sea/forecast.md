@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-decisions", "sea-telemetry"]
-enables: ["oracle-age"]
+enables: ["oracle-age", "proof-ack", "proof-commitment"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Forecast.lean", "theorems": ["Forecast.wrong_formula", "Forecast.horizon_exact", "Forecast.horizon_floor", "Forecast.horizon_attain", "Forecast.scaled_strict", "Forecast.risk_strict", "Forecast.fair", "Forecast.frozen", "Forecast.mixed_sealed", "Forecast.observation_floor", "Forecast.proxy_strict"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -33,4 +33,6 @@ The conditional masses of an unchanged and a changed sign sum to $(s+f)^d$. Thei
 - Uses [What is a complete transcript worth?](decisions.md)
 - Uses [Which measurements can influence this command?](telemetry.md)
 - Enables [Common walks, discarded samples and correlated exits](../oracles/age.md)
+- Enables [Three sharp limits on optimal service with a finite buffer](../proofs/ack.md)
+- Enables [What mean errors imply about loss, attempts and waiting](../proofs/commitment.md)
 - [Research index](../../INDEX.md)

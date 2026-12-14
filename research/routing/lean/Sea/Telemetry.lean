@@ -286,7 +286,7 @@ private theorem grading {x y : Point} (w : SourceCost Wire x y d) :
   | start => rfl
   | hop _ edge ih => cases edge <;> simp only [level] at ih ⊢ <;> omega
 
-private theorem minimal {x y : Point} (w : SourceCost Wire x y d) :
+theorem wire_min {x y : Point} (w : SourceCost Wire x y d) :
     LeastCost (SourceCost Wire x y) (some d) := by
   refine ⟨w, fun n z => ?_⟩
   have := grading w
@@ -301,11 +301,11 @@ theorem mixed_graph :
      graphLatest Wire A C src 0 (four 0) 12, graphLatest Wire A C src 0 (four 3) 12,
      graphLatest Wire D C src 0 (four 2) 12] =
     [some 10, some 9, some 8, some 7, some 10] := by
-  have down := minimal (.hop .start Wire.cs)
-  have wa := minimal (.hop (.hop (.hop .start Wire.au) Wire.uv) Wire.vc)
-  have we := minimal (.hop (.hop .start Wire.ev) Wire.vc)
-  have wb := minimal (.hop .start Wire.bc)
-  have wd := minimal (.hop .start Wire.dc)
+  have down := wire_min (.hop .start Wire.cs)
+  have wa := wire_min (.hop (.hop (.hop .start Wire.au) Wire.uv) Wire.vc)
+  have we := wire_min (.hop (.hop .start Wire.ev) Wire.vc)
+  have wb := wire_min (.hop .start Wire.bc)
+  have wd := wire_min (.hop .start Wire.dc)
   simp only [graphLatest, via_min wa down, via_min we down, via_min wb down, via_min wd down]
   decide
 

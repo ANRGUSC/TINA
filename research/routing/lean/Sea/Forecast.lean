@@ -402,4 +402,54 @@ theorem proxy_strict {α : Type} (s f H t d e : Nat) (hf : 0 < f) (hs : f < s)
   exact Nat.lt_of_lt_of_le (scaled_strict s f H d e hf hs de (by omega))
     (observation_floor s f H t e (Nat.le_of_lt hs) et ht h p id id safe)
 
+/-- Independent finite private randomness. Repeat a seed to give it
+an integer weight. Each seed is paired with the same full tree. -/
+def lottery {σ : Type} (seeds : List σ) (g : σ → Nat) : Nat := (seeds.map g).sum
+
+theorem lottery_const {σ : Type} (seeds : List σ) (c : Nat) :
+    lottery seeds (fun _ => c) = seeds.length * c := by
+  induction seeds with
+  | nil => simp [lottery]
+  | cons z zs ih =>
+    simp only [lottery, List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul] at *
+    omega
+
+theorem lottery_add {σ : Type} (seeds : List σ) (g j : σ → Nat) :
+    lottery seeds (fun z => g z + j z) = lottery seeds g + lottery seeds j := by
+  induction seeds with
+  | nil => rfl
+  | cons z zs ih =>
+    simp only [lottery, List.map_cons, List.sum_cons] at *
+    omega
+
+theorem lottery_scale {σ : Type} (seeds : List σ) (c : Nat) (g : σ → Nat) :
+    lottery seeds (fun z => c * g z) = c * lottery seeds g := by
+  induction seeds with
+  | nil => simp [lottery]
+  | cons z zs ih =>
+    simp only [lottery, List.map_cons, List.sum_cons, Nat.mul_add] at *
+    rw [ih]
+
+theorem lottery_lt {σ : Type} (seeds : List σ) (ne : seeds ≠ []) (g j : σ → Nat)
+    (lt : ∀ z, g z < j z) : lottery seeds g < lottery seeds j := by
+  induction seeds with
+  | nil => contradiction
+  | cons z zs ih =>
+    have hb : lottery zs g ≤ lottery zs j := by
+      by_cases e : zs = []
+      · rw [e]; exact Nat.le_refl _
+      exact Nat.le_of_lt (ih e)
+    exact Nat.add_lt_add_of_lt_of_le (lt z) hb
+
+/-- The randomized rule pays the same irreducible loss plus its
+seed-averaged regret, in units of the full product law. -/
+theorem lottery_exact {σ : Type} (s f H t d : Nat) (hs : f ≤ s) (hd : d ≤ t)
+    (ht : t ≤ H) (h : History) (seeds : List σ) (p : σ → History → Option Bool) :
+    lottery seeds (fun z => tree s f H h
+      (fun k => miss (p z (rewind (H-t+d) k)) (rewind (H-t) k).now)) =
+      seeds.length * ((s+f)^(H-d) * wrong s f d) +
+      (s+f)^(H-t) * lottery seeds (fun z =>
+        tree s f (t-d) h (fun u => excess s f d (p z u) u.now)) := by
+  simp only [horizon_exact s f H t d hs hd ht, lottery_add, lottery_const, lottery_scale]
+
 end Forecast

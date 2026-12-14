@@ -96,6 +96,22 @@ private theorem exchange (xs : List W) (ys : List O) (f : W → O → Nat) :
     simp only [List.map_cons, List.sum_cons, ih]
     exact (sum_add ys (f w) (fun y => (xs.map (fun x => f x y)).sum)).symm
 
+private theorem mul_sum (xs : List W) (g : W → Nat) (k : Nat) :
+    k * (xs.map g).sum = (xs.map (fun w => k * g w)).sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp [Nat.mul_add, ih]
+
+theorem Law.scale (P : Law W) (k : Nat) (f : W → Nat) :
+    k * P.total f = P.total (fun w => k * f w) := by
+  simp only [total, mul_sum, Nat.mul_left_comm k (P.weight _)]
+
+theorem Law.swap (P : Law W) (Q : Law Y) (f : W → Y → Nat) :
+    P.total (fun w => Q.total (f w)) = Q.total (fun y => P.total (fun w => f w y)) := by
+  simp only [total, mul_sum]
+  rw [exchange P.worlds Q.worlds (fun w y => P.weight w * (Q.weight y * f w y))]
+  simp only [Nat.mul_left_comm (P.weight _) (Q.weight _)]
+
 private def unique [DecidableEq O] : List O → List O
   | [] => []
   | y :: ys => if y ∈ ys then unique ys else y :: unique ys

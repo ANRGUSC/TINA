@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-rank"]
-enables: ["oracle-multi", "proof-deficit", "proof-bipartite"]
+enables: ["oracle-multi", "proof-deficit", "proof-bipartite", "direct-flow"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Admission.lean", "theorems": ["Pressure.admission_iff", "Pressure.robust_iff", "Pressure.safe_next", "Pressure.enough"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Tight.lean", "theorems": ["Pressure.Feasible.tight_pair", "Pressure.tight_selector"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Greedy.lean", "theorems": ["Pressure.greedy_optimal", "Pressure.greedy_value", "Pressure.Input.priority_bound"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -54,4 +54,5 @@ supply priority statement separately.
 - Enables [Independent enumeration of multi-source admissions](../oracles/multi.md)
 - Enables [The most overloaded source group certifies minimum loss](deficit.md)
 - Enables [Every finite bipartite neighborhood constraint occurs at capacity two](hall.md)
+- Enables [Compute the optimum without enumerating source subsets](../direct/flow.md)
 - [Research index](../../INDEX.md)

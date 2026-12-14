@@ -130,3 +130,12 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Minimum rejected demand over all source choices, via maximum excess over a subset rank | 5+5+5−1 = 14 | S1 | 2 |
 | Test expressiveness on bipartite graphs. Can one neighbor set per source realize any coverage rank after accounting for one local slot? | 5+4+5−1 = 13 | S1 | 2 |
 | Construct an executable certificate, including an adaptive order and an overloaded subset for a user-supplied graph | 5+4+5−1 = 13 | SD | 2 |
+
+### Further consequences of the admission theorem
+
+| Candidate | Score | Route | Budget |
+|---|---|---|---:|
+| Sharp guarantee without control of request order, and its failure without settlement | 5+5+5−1 = 14 | SD | 2 |
+| Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
+| One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
+| Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |

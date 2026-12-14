@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-cycles", "hybrid-recovery"]
-enables: ["proof-geometry"]
+enables: ["proof-geometry", "proof-fixed"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Interruptions.lean", "theorems": ["Pressure.Interruptions.Restriction.legal", "Pressure.Interruptions.Window.concat", "Pressure.Interruptions.Window.prefix", "Pressure.Interruptions.Window.recover", "Pressure.Interruptions.Window.fromBase", "Pressure.Interruptions.Window.complete"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -46,4 +46,5 @@ leave, or how long it takes for service to resume.
 - Uses [Every warm burst has the same service limit](cycles.md)
 - Uses [What wakes a held queue after interference clears?](../hybrid/recovery.md)
 - Enables [From distances to exact multi-source deliveries](geometry.md)
+- Enables [Every prescribed order gets at least half the adaptive optimum](fixed-order.md)
 - [Research index](../../INDEX.md)

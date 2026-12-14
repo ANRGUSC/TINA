@@ -6,6 +6,7 @@ import Sea.Cycles
 import Sea.Deficit
 import Sea.Distance
 import Sea.Energy
+import Sea.FixedOrder
 import Sea.Geometry
 import Sea.Graded
 import Sea.Greedy
@@ -25,14 +26,17 @@ import Sea.Order
 import Sea.OrderBounds
 import Sea.Paths
 import Sea.Pressure
+import Sea.Priority
 import Sea.Profiles
 import Sea.Program
 import Sea.Rank
 import Sea.Relays
+import Sea.Residual
 import Sea.Saturation
 import Sea.Subset
 import Sea.Tandem
 import Sea.Tight
+import Sea.Timing
 import Sea.Waiting
 import Hybrid.Accounting
 import Hybrid.Estimator

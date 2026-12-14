@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-deficit", "proof-distance", "proof-interruptions"]
-enables: ["direct-plan", "proof-bipartite"]
+enables: ["direct-plan", "proof-bipartite", "proof-timing"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Geometry.lean", "theorems": ["Pressure.Input.release", "Pressure.geometric_rank", "Pressure.geometry_iff", "Pressure.geometry_robust", "Pressure.warm_optimum"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -47,4 +47,5 @@ criterion against arbitrary transfers.
 - Uses [The gradient returns after arbitrary interruptions](interruptions.md)
 - Enables [Plan a burst on your own graph](../direct/plan.md)
 - Enables [Every finite bipartite neighborhood constraint occurs at capacity two](hall.md)
+- Enables [Deferring transfers can cost an unbounded factor](timing.md)
 - [Research index](../../INDEX.md)

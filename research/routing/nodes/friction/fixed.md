@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["oracle-multi"]
-enables: ["direct-plan"]
+enables: ["direct-plan", "proof-fixed"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/multisource.py", "command": "python scripts/experiments/multisource.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -31,4 +31,5 @@ An adaptive strategy gives all three first offers and then A its second. If A fi
 
 - Uses [Independent enumeration of multi-source admissions](../oracles/multi.md)
 - Enables [Plan a burst on your own graph](../direct/plan.md)
+- Enables [Every prescribed order gets at least half the adaptive optimum](../proofs/fixed-order.md)
 - [Research index](../../INDEX.md)

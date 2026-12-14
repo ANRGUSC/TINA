@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-admission", "proof-geometry"]
-enables: []
+enables: ["direct-flow"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Bipartite.lean", "theorems": ["Pressure.Bipartite.base_profile", "Pressure.Bipartite.left_peak", "Pressure.Bipartite.rank_coverage", "Pressure.Bipartite.admission_iff_hall", "Pressure.Bipartite.robust_iff_hall"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -43,4 +43,5 @@ require a sender to target a chosen receiver.
 
 - Uses [Exact admission against arbitrary legal transfer choices](admission.md)
 - Uses [From distances to exact multi-source deliveries](geometry.md)
+- Enables [Compute the optimum without enumerating source subsets](../direct/flow.md)
 - [Research index](../../INDEX.md)

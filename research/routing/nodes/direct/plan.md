@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-geometry", "refuted-word"]
-enables: []
+enables: ["direct-flow"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/plan.py", "command": "python scripts/plan.py", "last_exit_code": 0}, {"path": "scripts/plan.py", "command": "python scripts/plan.py --reverse", "last_exit_code": 0}]}
 extension_hooks: []
@@ -45,4 +45,5 @@ The example delivers nine packets. Changing the second capacity to one leaves th
 
 - Uses [From distances to exact multi-source deliveries](../proofs/geometry.md)
 - Uses [A fixed source order need not realize a feasible demand](../friction/fixed.md)
+- Enables [Compute the optimum without enumerating source subsets](flow.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["anchor-five", "sea-capacity"]
-enables: []
+enables: ["direct-bypass"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/Recovery.lean", "theorems": ["Routing.Recovery.advantage", "Routing.Recovery.buffer_boundary", "Routing.Recovery.equal_delay", "Routing.Recovery.no_bypass", "Routing.Recovery.flicker"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "anchors/scripts/anchors.py", "command": "python anchors/scripts/anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -28,4 +28,5 @@ flicker reverses the result when the alternative stays on the wrong route.
 
 - Uses [Five paired traces](../../anchors/ANCHORS.md)
 - Uses [How a missed slot becomes a loss](../sea/capacity.md)
+- Enables [A route change has to beat the next admission](../direct/first-hit.md)
 - [Research index](../../INDEX.md)

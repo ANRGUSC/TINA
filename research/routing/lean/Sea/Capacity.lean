@@ -56,17 +56,17 @@ structure State where
 
 def initial : State := ⟨0, 0, 0, 0⟩
 
-def admit (k : Nat) (s : State) : State :=
+def enqueue (k : Nat) (s : State) : State :=
   if s.queued < k + 1 then {s with queued := s.queued + 1}
   else {s with dropped := s.dropped + 1}
 
-theorem admit_pos (k : Nat) (s : State) : 0 < (admit k s).queued := by
-  unfold admit
+theorem enqueue_pos (k : Nat) (s : State) : 0 < (enqueue k s).queued := by
+  unfold enqueue
   split <;> simp only <;> omega
 
 /-- Admission guarantees a nonempty queue, so every scheduled attempt can run. -/
 def step (k : Nat) (s : State) (x : Slot) : State :=
-  let u := admit k s
+  let u := enqueue k s
   match x with
   | .hit => {u with queued := u.queued - 1, sent := u.sent + 1, tried := u.tried + 1}
   | .fail => {u with tried := u.tried + 1}
@@ -85,7 +85,7 @@ theorem run_append (k : Nat) (s : State) (xs ys : List Slot) :
 
 theorem step_capacity (k : Nat) (s : State) (x : Slot) (h : s.queued ≤ k + 1) :
     (step k s x).queued ≤ k + 1 := by
-  cases x <;> simp only [step, admit] <;> split <;> simp only <;> omega
+  cases x <;> simp only [step, enqueue] <;> split <;> simp only <;> omega
 
 theorem run_capacity (k : Nat) (s : State) (xs : List Slot) (h : s.queued ≤ k + 1) :
     (run k s xs).queued ≤ k + 1 := by
@@ -120,11 +120,11 @@ theorem run_drops_last (k : Nat) (s : State) (xs : List Slot) (x : Slot)
     (run k s (xs ++ [x])).dropped = s.dropped + (s.queued + misses xs - k) := by
   induction xs generalizing s with
   | nil =>
-    cases x <;> simp only [List.nil_append, run, step, admit, misses] <;>
+    cases x <;> simp only [List.nil_append, run, step, enqueue, misses] <;>
       split <;> simp only <;> omega
   | cons y ys ih =>
     rw [List.cons_append, run, ih _ (step_capacity k s y h)]
-    cases y <;> simp only [step, admit, misses] <;> split <;> simp only <;> omega
+    cases y <;> simp only [step, enqueue, misses] <;> split <;> simp only <;> omega
 
 theorem drops_last (k : Nat) (xs : List Slot) (x : Slot) :
     drops k (xs ++ [x]) = misses xs - k := by
@@ -135,7 +135,7 @@ theorem drops_last (k : Nat) (xs : List Slot) (x : Slot) :
 theorem step_conservation (k : Nat) (s : State) (x : Slot) :
     let u := step k s x
     u.queued + u.sent + u.dropped = s.queued + s.sent + s.dropped + 1 := by
-  cases x <;> simp only [step, admit] <;> split <;> simp only <;> omega
+  cases x <;> simp only [step, enqueue] <;> split <;> simp only <;> omega
 
 theorem run_conservation (k : Nat) (s : State) (xs : List Slot) :
     let u := run k s xs
@@ -158,7 +158,7 @@ theorem conservation (k : Nat) (xs : List Slot) :
 theorem step_accounting (k : Nat) (s : State) (x : Slot) :
     let u := step k s x
     u.tried + s.sent = s.tried + u.sent + failures [x] := by
-  cases x <;> simp only [step, admit, failures] <;> split <;> simp only <;> omega
+  cases x <;> simp only [step, enqueue, failures] <;> split <;> simp only <;> omega
 
 theorem run_accounting (k : Nat) (s : State) (xs : List Slot) :
     let u := run k s xs

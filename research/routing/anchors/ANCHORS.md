@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: []
-enables: ["oracle-recovery", "sea-capacity"]
+enables: ["oracle-recovery", "sea-capacity", "proof-one-queue"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/anchors.py", "command": "python anchors/scripts/anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -38,4 +38,5 @@ prints the exact attempt ratios. The terminal drain is part of the model.
 
 - Enables [Independent recovery of all five anchors](../nodes/oracles/recovery.md)
 - Enables [How a missed slot becomes a loss](../nodes/sea/capacity.md)
+- Enables [Waiting alone cannot lower losses in a single queue](../nodes/proofs/one-queue.md)
 - [Research index](../INDEX.md)

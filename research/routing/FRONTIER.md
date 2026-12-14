@@ -15,3 +15,14 @@ Start with the [five traces](anchors/ANCHORS.md). Keep the finite-queue extensio
 separate from TINA's exogenous quadratic model. Require identical arrival and
 link opportunities for paired comparisons. Count unsuccessful transmissions and
 avoid treating resident packets as losses.
+
+## Second round
+
+The initial traces motivate four tests with a direct counterexample or proof target.
+
+| Candidate | Score | Budget |
+|---|---|---:|
+| Delayed observation with adaptive suffix after a shared prefix | 5+5+5−1 = 14 | 3 |
+| Tandem buffers under differential forwarding | 5+5+5−1 = 14 | 2 |
+| Markov flips and a causal ACK rule | 5+5+5−1 = 14 | 2 |
+| Compute response delay from live link updates and a parent margin | 5+5+4−1 = 13 | 2 |

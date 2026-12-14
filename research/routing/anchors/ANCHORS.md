@@ -38,6 +38,8 @@ prints the exact attempt ratios. The terminal drain is part of the model.
 
 See the [graph examples](graphs.md) and [five mixed-age examples](controller.md) for the later extensions.
 
+For longer horizons, see the [three-epoch checks and frozen limits](epochs.md).
+
 ## Connected nodes
 
 - Enables [Independent recovery of all five anchors](../nodes/oracles/recovery.md)

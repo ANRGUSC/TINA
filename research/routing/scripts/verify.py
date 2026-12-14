@@ -14,7 +14,8 @@ from validate_graph import lean_source, validate
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
-SCRIPTS = ["scripts/experiments/persistence.py",
+SCRIPTS = ["anchors/scripts/epoch_anchors.py",
+           "scripts/experiments/persistence.py",
            "scripts/review.py --self-check",
            "scripts/experiments/curves.py --verify-plot",
            "scripts/experiments/calendar_oracle.py",

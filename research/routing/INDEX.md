@@ -9,6 +9,7 @@
 - **Start here** · [When does backpressure win on both metrics?](causeways/routing.md)
 - [Five paired traces](anchors/ANCHORS.md)
 - [Five mixed-age routing examples](anchors/controller.md)
+- [What survives a third relay epoch?](anchors/epochs.md)
 - [Five finite queue graphs](anchors/graphs.md)
 - [One delayed observation can settle a routing decision](nodes/direct/controller.md)
 - [A route change has to beat the next admission](nodes/direct/first-hit.md)

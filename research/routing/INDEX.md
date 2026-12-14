@@ -86,6 +86,7 @@
 - [Usable storage is a coverage function of the sources](nodes/proofs/rank.md)
 - [A limiting crossover for every fixed vector of positive report ages](nodes/proofs/rare-general.md)
 - [An optimal response to isolated redraws at ages one, two and three](nodes/proofs/rare-held.md)
+- [A common dead-time law and different chances of winning](nodes/proofs/rare-law.md)
 - [Exact queue loss and its limit under rare redraws](nodes/proofs/rare-local.md)
 - [Is it worth changing routes for a single hold?](nodes/proofs/reconfigure.md)
 - [Measure the cost of refusing before queues settle](nodes/proofs/residual.md)

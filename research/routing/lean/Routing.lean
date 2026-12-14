@@ -55,6 +55,7 @@ import Sea.Program
 import Sea.QueueBounds
 import Sea.Rank
 import Sea.RareClock
+import Sea.RareLaw
 import Sea.RareLocal
 import Sea.RareResidual
 import Sea.RatioFloor

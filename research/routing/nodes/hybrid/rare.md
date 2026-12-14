@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-rare-reports", "friction-rare", "sea-rare-residual", "proof-epoch-memory", "proof-rare-held", "oracle-rare"]
-enables: ["hybrid-bracket"]
+enables: ["hybrid-bracket", "proof-stability", "causeway-rare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rare_certificate.py", "command": "python scripts/experiments/rare_certificate.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -204,4 +204,6 @@ mathematical arguments outside Lean.
 - Uses [An optimal response to isolated redraws at ages one, two and three](../proofs/rare-held.md)
 - Uses [Finite brackets through 1,600 epochs and a hidden-date test](../oracles/rare.md)
 - Enables [A certified interval for the scaled crossing](bracket.md)
+- Enables [The held route wins more often even when recency loses fewer offers](../proofs/stability.md)
+- Enables [When can a local sender lose more often and still deliver more?](../../causeways/rare.md)
 - [Research index](../../INDEX.md)

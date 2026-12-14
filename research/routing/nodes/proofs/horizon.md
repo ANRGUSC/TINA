@@ -36,7 +36,7 @@ These are optimal policies for [the single-crossing theorem](segments.md) with r
 | 64 | 998193583 | 0.1156 |
 | 100 | 998845481 | 0.1155 |
 
-The last column counts expected redraws on the $E$ boundaries entering traffic, including the initial one. These values suggest a limiting constant. They do not prove convergence or monotonicity.
+The last column counts expected redraws on the $E$ boundaries entering traffic, including the initial one. The [limiting constant and finite error bound](../hybrid/bracket.md) now explain this pattern. Monotonicity in the horizon remains open.
 
 ## What the controller can remember
 

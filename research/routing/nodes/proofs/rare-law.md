@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "proof-queue-epochs", "proof-tail-epochs", "proof-rare-general", "proof-equal"]
-enables: []
+enables: ["proof-stability", "causeway-rare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RareLaw.lean", "theorems": ["Routing.RareLaw.segment", "Routing.RareLaw.storage", "Routing.RareLaw.absolute_total", "Routing.RareLaw.continuation", "Routing.RareLaw.repair", "Routing.RareLaw.repair_risk", "Routing.RareLaw.setup_bc", "Routing.RareLaw.after_bc", "Routing.RareLaw.lag_one", "Routing.RareLaw.win_weights", "Routing.RareLaw.mark_weight", "Routing.RareLaw.atom_row", "Routing.RareLaw.atom_total", "Routing.RareLaw.exclude", "Routing.RareLaw.retain", "Routing.RareLaw.fill_bound", "Routing.RareLaw.prefer_empty", "Routing.RareLaw.jammed", "Routing.RareLaw.after_jam", "Routing.RareLaw.full_fee", "Routing.RareLaw.full_lag", "Routing.RareLaw.escape_weights"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/rare_law.py", "command": "python scripts/experiments/rare_law.py", "last_exit_code": 0}]}
 extension_hooks: ["H51"]
@@ -443,4 +443,6 @@ are proved in this note.
 - Uses [How often can the held policy catch up?](tail.md)
 - Uses [A limiting crossover for every fixed vector of positive report ages](rare-general.md)
 - Uses [Four occupancy counts when all report ages agree](equal.md)
+- Enables [The held route wins more often even when recency loses fewer offers](stability.md)
+- Enables [When can a local sender lose more often and still deliver more?](../../causeways/rare.md)
 - [Research index](../../INDEX.md)

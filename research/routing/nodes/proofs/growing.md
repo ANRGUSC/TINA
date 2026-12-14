@@ -174,7 +174,7 @@ also be another distinct flag anywhere in the $M$ boundaries. By
 independence and a union bound, the expected number of proposal
 misses on this event is at most $E b'(M-1)r^2$. Since
 $b'/\ell\le32/11$, three times this quantity is at most
-$3c(32/11)\eta<4\eta$. This proves
+$3c(32/11)\eta\le4\eta$. This proves
 $$
  R_E-\mathbb E B\le X+18\eta .
 $$

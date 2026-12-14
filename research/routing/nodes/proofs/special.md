@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rare", "proof-frozen", "proof-rare-local", "proof-queue-epochs", "hybrid-standby"]
-enables: []
+enables: ["causeway-rare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/Rare.lean", "theorems": ["Routing.Rare.frozen_gap", "Routing.Rare.repeated_dead", "Routing.Rare.standby", "Routing.Rare.conditional_values", "Routing.Rare.mixed_minimum", "Routing.Rare.unit_minimum", "Routing.Rare.conditional_gaps", "Routing.Rare.exact_queue", "Routing.Rare.signed_controls"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "anchors/scripts/rare_anchors.py", "command": "python anchors/scripts/rare_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -75,4 +75,5 @@ Python. These two comparisons alone give no asymptotic conclusion.
 - Uses [Exact queue loss and its limit under rare redraws](rare-local.md)
 - Uses [When remembering the last exit test is optimal](queue-epochs.md)
 - Uses [Why waiting on C minimizes the mean cost of leaving a dead mask](../hybrid/standby.md)
+- Enables [When can a local sender lose more often and still deliver more?](../../causeways/rare.md)
 - [Research index](../../INDEX.md)

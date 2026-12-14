@@ -88,7 +88,7 @@ nonexpansiveness $N-h$ times and the triangle inequality.
 ## Exact arithmetic in Lean
 
 [RareResidual.lean](../../lean/Sea/RareResidual.lean) uses the
-[common row representation](../../lean/Sea/BellmanDrift.lean) from
+[common row representation for `Row` and `score`](../../lean/Sea/BellmanDrift.lean) from
 the [efficiency proof](../proofs/efficiency.md). Clear rational row
 probabilities to nonnegative integer weights with common positive
 mass $W$. Express signed stage costs in a common integer unit.

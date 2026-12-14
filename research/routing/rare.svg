@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 636" width="1180" height="636" role="img" aria-labelledby="title desc">
+<title id="title">How often each controller wins and how much it saves</title>
+<desc id="desc">With report ages one, two and three the held controller wins strictly more runs throughout. Above 0.11517 expected redraws the local controller saves more packets on average. The curves are limiting values.</desc>
+<rect width="1180" height="636" fill="#fafbf8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="40" y="50" text-anchor="start" fill="#122f38" font-weight="700" font-size="30">The local sender wins less often, but its wins can be larger</text>
+<text x="41" y="85" text-anchor="start" fill="#435d67" font-weight="400" font-size="18">Long runs   /   Three relays   /   Report ages of 1, 2 and 3 epochs</text>
+<line x1="778" y1="79" x2="811" y2="79" stroke="#b44b1c" stroke-dasharray="none" stroke-width="5"/>
+<text x="821" y="85" text-anchor="start" fill="#b44b1c" font-weight="700" font-size="18">Held route</text>
+<line x1="970" y1="79" x2="1003" y2="79" stroke="#006c70" stroke-dasharray="10,4" stroke-width="5"/>
+<text x="1013" y="85" text-anchor="start" fill="#006c70" font-weight="700" font-size="18">Local queues</text>
+<text x="40" y="148" text-anchor="start" fill="#122f38" font-weight="700" font-size="24">Share of runs won</text>
+<text x="40" y="179" text-anchor="start" fill="#435d67" font-weight="400" font-size="18">Strict wins only. Most runs tie.</text>
+<line x1="100" y1="443" x2="560" y2="443" stroke="#cddbd9" stroke-dasharray="none" stroke-width="1.2"/>
+<text x="89" y="449" text-anchor="end" fill="#435d67" font-weight="400" font-size="16">0%</text>
+<line x1="100" y1="385" x2="560" y2="385" stroke="#cddbd9" stroke-dasharray="none" stroke-width="1.2"/>
+<text x="89" y="391" text-anchor="end" fill="#435d67" font-weight="400" font-size="16">4%</text>
+<line x1="100" y1="327" x2="560" y2="327" stroke="#cddbd9" stroke-dasharray="none" stroke-width="1.2"/>
+<text x="89" y="333" text-anchor="end" fill="#435d67" font-weight="400" font-size="16">8%</text>
+<line x1="100" y1="269" x2="560" y2="269" stroke="#cddbd9" stroke-dasharray="none" stroke-width="1.2"/>
+<text x="89" y="275" text-anchor="end" fill="#435d67" font-weight="400" font-size="16">12%</text>
+<line x1="100" y1="211" x2="560" y2="211" stroke="#cddbd9" stroke-dasharray="none" stroke-width="1.2"/>
+<text x="89" y="217" text-anchor="end" fill="#435d67" font-weight="400" font-size="16">16%</text>
+<text x="100" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0</text>
+<text x="192" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0.05</text>
+<text x="284" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0.10</text>
+<text x="376" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0.15</text>
+<text x="468" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0.20</text>
+<text x="560" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0.25</text>
+<polyline points="100.00,216.438 109.20,217.285 118.40,218.129 127.60,218.969 136.80,219.805 146.00,220.638 155.20,221.467 164.40,222.292 173.60,223.113 182.80,223.930 192.00,224.744 201.20,225.554 210.40,226.361 219.60,227.164 228.80,227.963 238.00,228.759 247.20,229.551 256.40,230.340 265.60,231.125 274.80,231.906 284.00,232.684 293.20,233.459 302.40,234.230 311.60,234.997 320.80,235.762 330.00,236.522 339.20,237.280 348.40,238.034 357.60,238.784 366.80,239.531 376.00,240.275 385.20,241.016 394.40,241.753 403.60,242.487 412.80,243.218 422.00,243.945 431.20,244.669 440.40,245.390 449.60,246.108 458.80,246.822 468.00,247.534 477.20,248.242 486.40,248.947 495.60,249.649 504.80,250.347 514.00,251.043 523.20,251.736 532.40,252.425 541.60,253.112 550.80,253.795 560.00,254.475" stroke="#b44b1c" stroke-linecap="round" stroke-dasharray="none" stroke-width="4.2" fill="none"/>
+<polyline points="100.00,443.000 109.20,439.105 118.40,435.221 127.60,431.348 136.80,427.487 146.00,423.638 155.20,419.800 164.40,415.973 173.60,412.157 182.80,408.353 192.00,404.559 201.20,400.777 210.40,397.006 219.60,393.247 228.80,389.498 238.00,385.760 247.20,382.033 256.40,378.318 265.60,374.613 274.80,370.919 284.00,367.236 293.20,363.563 302.40,359.902 311.60,356.251 320.80,352.611 330.00,348.981 339.20,345.362 348.40,341.754 357.60,338.156 366.80,334.569 376.00,330.992 385.20,327.426 394.40,323.870 403.60,320.325 412.80,316.790 422.00,313.265 431.20,309.751 440.40,306.246 449.60,302.753 458.80,299.269 468.00,295.795 477.20,292.332 486.40,288.878 495.60,285.435 504.80,282.002 514.00,278.578 523.20,275.165 532.40,271.762 541.60,268.368 550.80,264.984 560.00,261.611" stroke="#006c70" stroke-linecap="round" stroke-dasharray="10,5" stroke-width="4.2" fill="none"/>
+<text x="615" y="148" text-anchor="start" fill="#122f38" font-weight="700" font-size="24">Packets saved per run</text>
+<text x="615" y="179" text-anchor="start" fill="#435d67" font-weight="400" font-size="18">A loss or tie contributes zero.</text>
+<rect x="886.9134" y="211" width="248.08659999999998" height="232" fill="#e4f1ee"/>
+<line x1="886.9134" y1="211" x2="886.9134" y2="443" stroke="#435d67" stroke-dasharray="5,5" stroke-width="1.7"/>
+<line x1="675" y1="443" x2="1135" y2="443" stroke="#cddbd9" stroke-dasharray="none" stroke-width="1.2"/>
+<text x="664" y="449" text-anchor="end" fill="#435d67" font-weight="400" font-size="16">0.00</text>
+<line x1="675" y1="385" x2="1135" y2="385" stroke="#cddbd9" stroke-dasharray="none" stroke-width="1.2"/>
+<text x="664" y="391" text-anchor="end" fill="#435d67" font-weight="400" font-size="16">0.08</text>
+<line x1="675" y1="327" x2="1135" y2="327" stroke="#cddbd9" stroke-dasharray="none" stroke-width="1.2"/>
+<text x="664" y="333" text-anchor="end" fill="#435d67" font-weight="400" font-size="16">0.16</text>
+<line x1="675" y1="269" x2="1135" y2="269" stroke="#cddbd9" stroke-dasharray="none" stroke-width="1.2"/>
+<text x="664" y="275" text-anchor="end" fill="#435d67" font-weight="400" font-size="16">0.24</text>
+<line x1="675" y1="211" x2="1135" y2="211" stroke="#cddbd9" stroke-dasharray="none" stroke-width="1.2"/>
+<text x="664" y="217" text-anchor="end" fill="#435d67" font-weight="400" font-size="16">0.32</text>
+<text x="675" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0</text>
+<text x="767" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0.05</text>
+<text x="859" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0.10</text>
+<text x="951" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0.15</text>
+<text x="1043" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0.20</text>
+<text x="1135" y="472" text-anchor="middle" fill="#435d67" font-weight="400" font-size="16">0.25</text>
+<polyline points="675.00,329.719 684.20,330.107 693.40,330.494 702.60,330.880 711.80,331.263 721.00,331.645 730.20,332.026 739.40,332.404 748.60,332.781 757.80,333.157 767.00,333.531 776.20,333.903 785.40,334.274 794.60,334.643 803.80,335.011 813.00,335.377 822.20,335.742 831.40,336.105 840.60,336.466 849.80,336.826 859.00,337.184 868.20,337.541 877.40,337.897 886.60,338.251 895.80,338.603 905.00,338.954 914.20,339.303 923.40,339.651 932.60,339.998 941.80,340.343 951.00,340.686 960.20,341.028 969.40,341.369 978.60,341.708 987.80,342.046 997.00,342.383 1006.20,342.718 1015.40,343.051 1024.60,343.383 1033.80,343.714 1043.00,344.044 1052.20,344.372 1061.40,344.698 1070.60,345.024 1079.80,345.347 1089.00,345.670 1098.20,345.991 1107.40,346.311 1116.60,346.630 1125.80,346.947 1135.00,347.263" stroke="#b44b1c" stroke-linecap="round" stroke-dasharray="none" stroke-width="4.2" fill="none"/>
+<polyline points="675.00,443.000 684.20,438.482 693.40,433.960 702.60,429.437 711.80,424.910 721.00,420.381 730.20,415.850 739.40,411.315 748.60,406.778 757.80,402.239 767.00,397.697 776.20,393.152 785.40,388.605 794.60,384.055 803.80,379.503 813.00,374.948 822.20,370.390 831.40,365.831 840.60,361.268 849.80,356.703 859.00,352.136 868.20,347.566 877.40,342.993 886.60,338.419 895.80,333.841 905.00,329.261 914.20,324.679 923.40,320.095 932.60,315.508 941.80,310.918 951.00,306.326 960.20,301.732 969.40,297.136 978.60,292.537 987.80,287.935 997.00,283.332 1006.20,278.725 1015.40,274.117 1024.60,269.506 1033.80,264.893 1043.00,260.278 1052.20,255.660 1061.40,251.041 1070.60,246.418 1079.80,241.794 1089.00,237.167 1098.20,232.538 1107.40,227.907 1116.60,223.274 1125.80,218.638 1135.00,214.000" stroke="#006c70" stroke-linecap="round" stroke-dasharray="10,5" stroke-width="4.2" fill="none"/>
+<text x="875.9134" y="410" text-anchor="end" fill="#122f38" font-weight="700" font-size="17">0.11517</text>
+<text x="908.9134" y="409" text-anchor="start" fill="#006c70" font-weight="700" font-size="18">Local saves more</text>
+<text x="590" y="512" text-anchor="middle" fill="#435d67" font-weight="400" font-size="19">Expected redraws during traffic in the limit,  c = E(1 − p)</text>
+<rect x="40" y="538" width="1100" height="75" fill="#e9efef"/>
+<text x="60" y="569" text-anchor="start" fill="#122f38" font-weight="700" font-size="19">At c = 0.125</text>
+<text x="60" y="594" text-anchor="start" fill="#435d67" font-weight="400" font-size="17">79.28% tie</text>
+<text x="284" y="569" text-anchor="start" fill="#b44b1c" font-weight="700" font-size="19">Held wins 14.24% of runs</text>
+<text x="284" y="594" text-anchor="start" fill="#122f38" font-weight="400" font-size="17">Mean margin when it wins  ·  1.008 packets</text>
+<text x="721" y="569" text-anchor="start" fill="#006c70" font-weight="700" font-size="19">Local wins 6.48% of runs</text>
+<text x="721" y="594" text-anchor="start" fill="#122f38" font-weight="400" font-size="17">Mean margin when it wins  ·  2.419 packets</text>
+</g>
+</svg>

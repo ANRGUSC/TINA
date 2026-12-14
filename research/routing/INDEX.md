@@ -4,6 +4,7 @@
 
 ## Verified
 
+- **Start here** · [When can a local sender lose more often and still deliver more?](causeways/rare.md)
 - **Start here** · [What can an optimal controller recover from old reports?](causeways/controller.md)
 - **Start here** · [When does local routing beat the best held route?](causeways/epochs.md)
 - **Start here** · [How much traffic fits during an outage?](causeways/graphs.md)
@@ -99,6 +100,7 @@
 - [When can one report simulate another?](nodes/proofs/simulation.md)
 - [An old third report can move the limiting crossing](nodes/proofs/slow.md)
 - [How the five redraw checks connect to packet transitions](nodes/proofs/special.md)
+- [The held route wins more often even when recency loses fewer offers](nodes/proofs/stability.md)
 - [How much storage can backpressure actually use?](nodes/proofs/storage.md)
 - [How often can the held policy catch up?](nodes/proofs/tail.md)
 - [Deferring transfers can cost an unbounded factor](nodes/proofs/timing.md)

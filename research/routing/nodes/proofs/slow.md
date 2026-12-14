@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-growing", "proof-visibility", "proof-segments"]
-enables: []
+enables: ["causeway-rare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/slow.py", "command": "python scripts/experiments/slow.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -228,4 +228,5 @@ $h$ in the table certifies $h/10^{12}<C(\alpha)<(h+1)/10^{12}$.
 - Uses [How the crossing moves when reporting delays grow with the horizon](growing.md)
 - Uses [Which reports are enough to reverse the ranking?](visibility.md)
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
+- Enables [When can a local sender lose more often and still deliver more?](../../causeways/rare.md)
 - [Research index](../../INDEX.md)

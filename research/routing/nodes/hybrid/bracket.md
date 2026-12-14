@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["hybrid-rare", "proof-rare-general", "proof-rare-local", "proof-rare-held", "oracle-rare", "proof-segments"]
-enables: []
+enables: ["proof-stability", "causeway-rare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/RareBracket.lean", "theorems": ["Routing.RareBracket.coefficients", "Routing.RareBracket.common_scale", "Routing.RareBracket.expand", "Routing.RareBracket.scale_pos", "Routing.RareBracket.feasible", "Routing.RareBracket.endpoints", "Routing.RareBracket.rescale", "Routing.RareBracket.monotone", "Routing.RareBracket.squeeze", "Routing.RareBracket.separation", "Routing.RareBracket.margins", "Routing.RareBracket.strict_signs", "Routing.RareBracket.eighth_bounds", "Routing.RareBracket.eighth_test", "Routing.RareBracket.slope_floor", "Routing.RareBracket.error_constant", "Routing.RareBracket.crossing"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/rare_crossing.py", "command": "python scripts/experiments/rare_crossing.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -122,4 +122,6 @@ predict $80/693$, strictly above the true limit.
 - Uses [An optimal response to isolated redraws at ages one, two and three](../proofs/rare-held.md)
 - Uses [Finite brackets through 1,600 epochs and a hidden-date test](../oracles/rare.md)
 - Uses [One crossing at every horizon of at least two epochs](../proofs/segments.md)
+- Enables [The held route wins more often even when recency loses fewer offers](../proofs/stability.md)
+- Enables [When can a local sender lose more often and still deliver more?](../../causeways/rare.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rare", "proof-queue-epochs"]
-enables: ["proof-rare-special", "hybrid-bracket"]
+enables: ["proof-rare-special", "hybrid-bracket", "proof-stability", "causeway-rare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RareLocal.lean", "theorems": ["Routing.RareLocal.offset_advance", "Routing.RareLocal.offset_scaled", "Routing.RareLocal.offset_next", "Routing.RareLocal.reduced", "Routing.RareLocal.loss_next", "Routing.RareLocal.U_next", "Routing.RareLocal.W_next", "Routing.RareLocal.Z_next", "Routing.RareLocal.H_next", "Routing.RareLocal.initial", "Routing.RareLocal.triangular", "Routing.RareLocal.transformed", "Routing.RareLocal.closed_form"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/rare_local.py", "command": "python scripts/experiments/rare_local.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -201,7 +201,7 @@ $B_1+\alpha D_1+5D_0\alpha^2/2=38037/15488<5/2$.
 ## What the checks cover
 
 [RareLocal.lean](../../lean/Sea/RareLocal.lean) imports the integer
-redraw rows in [QueueBounds.lean](../../lean/Sea/QueueBounds.lean).
+redraw rows `a00` through `a31` in [QueueBounds.lean](../../lean/Sea/QueueBounds.lean).
 For copy and redraw weights $a,b$ put $S=32(a+b)$ and $r=32b/S$
 when $S>0$. The theorem `closed_form` proves the identity for
 $2662S^{n+1}L_{n+2}$ from those rows, including the restoration of
@@ -227,4 +227,6 @@ $(D_0+F_0/4)(\alpha/4)^{19}/19!<10^{-15}$.
 - Uses [When remembering the last exit test is optimal](queue-epochs.md)
 - Enables [How the five redraw checks connect to packet transitions](special.md)
 - Enables [A certified interval for the scaled crossing](../hybrid/bracket.md)
+- Enables [The held route wins more often even when recency loses fewer offers](stability.md)
+- Enables [When can a local sender lose more often and still deliver more?](../../causeways/rare.md)
 - [Research index](../../INDEX.md)

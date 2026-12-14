@@ -1,58 +1,124 @@
-# How much interference makes local routing pay?
+# How stale reports change the price of delivery
 
-**A held route can win more than twice as many runs and still deliver fewer packets overall.** The local sender sometimes pays an extra switch to find a working relay. When interference changes without warning, staying on a failing route can cost the remote sender several packets before the first report arrives.
+**A single queue policy can deliver more and spend fewer transmissions
+per delivery than every held controller meeting the target.** The
+[graph theorem](nodes/proofs/joint-graph.md) gives sufficient conditions,
+an explicit age threshold and a finite example. When reports arrive
+quickly, the cost ranking can reverse at exactly the same load.
 
-[Start with the experiment and proof](causeways/rare.md) · [Earlier three-metric result](cycle-four.md) · [Index](INDEX.md) · [Next questions](FRONTIER.md)
+[Worked packet example](causeways/rate.md) · [Simultaneous comparison](nodes/proofs/joint-graph.md) · [Proof index](INDEX.md) · [Next questions](FRONTIER.md)
 
-## The comparison
+## Two sources, three relays, one target
 
-Three relays have one buffer place each. A controller receives every dated exit report and chooses one relay for three consecutive packet offers. Its decisions can use the full history and the known model, including the remaining horizon. The local sender sees only queue occupancy and its own actions, and can react before each offer. Both lose one offer per route change.
+Each source offers one packet per slot and can reach every relay.
+Each relay holds one packet. Exits retry every slot, including setup.
+A mask of working exits persists for a three-slot epoch. It is redrawn
+independently with probability $r$ at each boundary, otherwise copied.
+On a redraw the exits work independently with probability $1/2$.
+The **queue** sender coordinates from pre-slot occupancies and its own
+history. The **held** controller gets every link report after $a$
+epochs, can optimize using all previous reports and commands, and
+holds a matching for the whole epoch. It gets no additional undelayed
+queue or service feedback. Both can idle. Changing a route may consume
+one offer.
 
-The set of working exits is constant during each three-offer epoch. It is redrawn independently with probability $r$, otherwise copied. Every link works half the time. Redraws include repeats. This changes predictability while keeping marginal availability fixed.
+Require **1.25 deliveries per slot** in expectation across the two
+sources. Count both hops, rejections, failed retries and one final
+recovery. The price is expected data attempts divided by expected
+deliveries. Take $E\to\infty$, $r\to0$ and $Er\to\infty$.
 
-For report ages of one, two and three epochs, let $E$ grow with $Er=1/8$. Using the **same** realizations for the two senders gives these [limiting outcomes](nodes/proofs/stability.md).
+| Scaled age $ar$ | Held controller | Queue-only controller |
+|---|---|---|
+| Tends to zero | Can deliver $11/8$ at price $3$ | Every eligible policy costs at least $3+1/35$ in the limit |
+| Tends to $\log(4/3)$ | At most $41/32$ deliveries per slot and price at least $22/7$ | One policy delivers $11/8$ at price at most $34/11$ |
 
-| Result of one run | Probability | Mean additional deliveries for the winner |
-|---|---:|---:|
-| Held route wins | 14.24% | 1.008 |
-| Tie | 79.28% | 0 |
-| Local queues win | 6.48% | 2.419 |
+Both controllers can meet the target in both rows. In the second row
+the same queue policy gains at least $3/32$ deliveries per slot and
+saves at least $4/77$ attempts per delivery in the limit. These are
+bounds. The exact cost under intermediate delay is still open.
 
-The local rule delivers **0.01337 more packets per run** on average. This is a small difference in total deliveries even on long runs. The probability of winning and the size of the win answer different questions. Here local priority starts A, B, C. Changing that order can change win probabilities without changing the mean.
+The [finite proof](lean/Causeway/Spare.lean) checks the implications
+of explicit packet and observation bounds for $r=1/65536$, age
+19,000 epochs and $E\ge268435456$. This is a sufficient horizon for the proof. Deployment thresholds
+would need separate measurements.
 
-![How the chance of winning and the size of the wins change with the expected number of redraws](rare.svg)
+## What generalizes
 
-## Three results about delay
+* On a finite bipartite source–relay graph let $m$ be maximum
+  matching size, $s$ the common live probability and $U$ the mean
+  maximum matching size into the live set. For common scaled age
+  $ar\to\alpha$, [optimal held throughput](nodes/proofs/aged-graph.md)
+  tends to $sm+e^{-\alpha}(U-sm)$. The excess above $sm$ halves
+  every $\log(2)/r$ additional epochs of delay to leading order.
+  A finite calculation handles unequal ages and correlated failures.
+* With independent common-$s$ exits, [queue feedback](nodes/proofs/matching-queue.md)
+  buys exactly $sm$ aggregate deliveries per slot at limiting
+  price $1+1/s$. The result also describes the vector of source
+  guarantees. [Timely held matching](nodes/proofs/matching-held.md)
+  can pay that price up to $U$. A prefix calculation gives the full
+  cost curve for unequal exit availabilities.
+* With more than $m$ usable relays, common $0<s<1$ and all singleton
+  live sets possible, [one spare suffices](nodes/proofs/joint-graph.md)
+  for a persistent simultaneous advantage at large enough scaled age.
+  This result allows correlated exits.
+* [Finite information states](nodes/sea/rate-general.md) give an
+  approximation of the entire achievable region under separate
+  regularity assumptions. At $r=c/E$ the error is $O(E^{-1/3})$.
+  Interior delivery floors inherit that bound. The top feasible
+  rate can behave differently.
 
-**1. A sharp threshold.** For [any fixed positive report ages](nodes/proofs/rare-general.md), the unique redraw probability $r_E$ that ties the optimal expected losses satisfies $Er_E\to c_*$. At ages $(1,2,3)$ the [certified bracket](nodes/hybrid/bracket.md) is
+![Two experiments on delivery prices and delay](rate.svg)
 
-$$
- 0.11517031396631258842<c_*<0.11517031396631258843,\qquad
- \left|r_E-\frac{c_*}E\right|<\frac{3}{8E^2}\quad(E\ge4).
-$$
+## One source and the original command menu
 
-Below $r_E$ the held route wins in expectation. Above it the local class wins. The limit comes from [comparing all 1,470 actions across 490 states](nodes/hybrid/rare.md). A [second derivation](nodes/proofs/rare-held.md) explains the response to a single redraw in 28 settled states. [Independent finite calculations](nodes/oracles/rare.md) go through 1,600 epochs.
+The left plot uses the earlier three-relay law, with mask weights
+1 on empty and full and 5 otherwise. A sender must choose a relay.
+There is no free idle. The [optimal queue schedule](nodes/proofs/queue-rate.md)
+allocates time to waiting by changing routes, using one lane and
+searching. The [optimal held cost](nodes/proofs/held-rate.md) is
+independent of the fixed positive delivery floor below $31/32$
+in the rare-redraw limit with fixed positive ages.
 
-**2. A delay law.** With [equal ages](nodes/proofs/equal.md), each additional epoch of report age adds exactly $45c/32$ expected losses to the limiting gap at $r=c/E$. If the common age $d$ grows with $E$, the [critical probability](nodes/proofs/growing.md) is asymptotic to $1/(9Ed)$, even when $d$ exceeds the traffic horizon. When the installed route and one other have age $d$ but the third report is much older than $Ed$, the answer becomes $1/(15Ed)$. The [general formula for growing delays](nodes/proofs/slow.md) accounts for which relay starts installed and what the sender knew before traffic.
+* For a floor below $3107936/5651407\approx54.994\%$ the
+  [limiting price curves cross once](nodes/proofs/price-cross.md)
+  as $c=Er$ grows. At half rate the crossing lies between
+  64.99554532 and 64.99554533. At or above the critical floor,
+  held is cheaper at every finite $c$. A [fixed-probability
+  comparison](nodes/proofs/fixed-rate.md) and [finite bounds](nodes/proofs/sharp-fixed.md)
+  cover other regimes.
+* [Giving only the queue policy a true idle](nodes/hybrid/idle.md)
+  moves the many-redraw cost boundary to about 83.256%. This
+  asymmetric diagnostic shows why the menu matters. The graph
+  comparison above gives **both** classes the option to idle.
+* For **delivery** instead of price, with two age-one reports,
+  the scaled crossing drops from 0.185318 to 0.172201 when the
+  third report reaches [age two](nodes/proofs/slow-short.md).
+  It stays there for all larger sublinear ages, then falls with
+  [proportional delay](nodes/proofs/slow-limit.md) until it reaches
+  the no-report plateau near 0.099667.
 
-**3. What the mean hides.** At fixed ages and $r=c/E$ both loss fractions converge to the same [random fraction of time all exits are down](nodes/proofs/rare-law.md). Subtract those common losses and a difference of order one remains. At ages $(1,2,3)$ the [joint limiting distribution](nodes/proofs/stability.md) is the same for every held policy within a vanishing total expected loss of optimality, compared with the specified local rule, for $0\le c\le1/4$. At ages $(1,1,1)$ even two exact held optimizers with identical individual loss distributions can win different fractions of paired runs.
-
-## Scope
-
-These are results for a finite-buffer model motivated by backpressure routing. They concern total missed offers, including setup and tail drops. Telemetry has no airtime charge, each occupied relay gets an exit attempt after each offer and a final drain delivers all residents. Local queue feedback is available only to the local sender. A controller allowed to [delegate current local decisions](nodes/proofs/programs-feedback.md) belongs to a different class.
-
-The numerical constants depend on the three-relay data topology and joint mask law. Field comparisons of BCP and CTP require measurements from those implementations. The [earlier cycle](cycle-four.md) separately compares tail drops and data attempts per delivery under faster interference. Whether an optimal controller can minimize both attempts per delivery and losses at a required delivery fraction is the [next question](FRONTIER.md).
-
-## Verification and reuse
+## Reproduce and inspect
 
 From `research/routing` with Python 3.12 and Lean 4.19.0 run
 
 ```sh
-python3 scripts/experiments/rare_crossing.py
-python3 scripts/experiments/stability.py
-python3 scripts/verify.py --clean
+python3 scripts/experiments/rate_frontier.py --epochs 2 --copy 1/2 --floor 1/2
+python3 scripts/experiments/queue_rate.py --scale 65 --floor 1/2
+python3 scripts/experiments/aged_graph.py
+uv run python scripts/verify.py --clean
 ```
 
-[Lean](lean/Causeway/Rare.lean) checks packet examples, recurrences and supporting inequalities. The [endpoint arithmetic](lean/Hybrid/RareBracket.lean) and [report-weighted error propagation](lean/Sea/RareReports.lean) have separate formal checks. Exact Python calculations cover action enumeration and rational enclosures. The real limits, policy interpretation and probability couplings use written proofs. The clean run checked 1,402 public Lean results and 47 replay commands. See the [audit](nodes/oracles/rare-audit.md) and [verification receipt](.rising-sea/verification.json).
+The [finite optimizer](nodes/proofs/rate-frontier.md) returns
+feasibility, the minimum pooled price and the attaining program keys and
+mixing probabilities. The [independent replay](nodes/oracles/rate-audit.md)
+and [verification receipt](.rising-sea/verification.json) distinguish
+Lean-checked implications and packet proofs, exact numerical checks
+and written proofs of the stochastic and limiting arguments.
 
-The [reusable research workflow](skills/rising-sea-research-engine/SKILL.md), [checkpoint](.rising-sea/state.json) and [general results](HOOKS.md) support a new cycle. Earlier work covers [three metrics](cycle-four.md), [controller information](cycle-three.md), [admission on graphs](cycle-two.md) and [initial routing comparisons](cycle-one.md).
+These are controlled routing models. A packet lost to setup, a full
+buffer rejection and a failed exit are different events. A higher
+delivery rate need not mean fewer tail drops alone. Queue-only
+matching here allows coordination. It does not establish a universal
+ordering of BCP, CTP and centralized deployments.
+
+[Reusable results](HOOKS.md) · [Research workflow](skills/rising-sea-research-engine/SKILL.md) · [Checkpoint](.rising-sea/state.json) · [Previous delay results](cycle-five.md) · [Three metrics](cycle-four.md) · [Controller information](cycle-three.md) · [Admission on graphs](cycle-two.md) · [Initial routing comparisons](cycle-one.md)

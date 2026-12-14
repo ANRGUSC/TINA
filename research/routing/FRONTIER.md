@@ -2,6 +2,142 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
 
+## Cycle seven · What does a spare relay cost when sources compete?
+
+Scores add unification, blocker removal and falsifiability, then
+subtract redundancy. Every component ranges from 1 to 5. The admission
+threshold is 11. The budget counts revisions to the abstraction.
+
+| Rank | Question | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | On a complete graph with one spare relay, is there a sharp epoch length above which waiting breaks the straight cost boundary? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | At what report age do queue observations become cheaper while both senders can still serve the required rate? | 5+5+4−1 = 13 | S1 | 3 |
+| 3 | Which correlations within a redraw change the lowest cost on a graph, even when every exit works half the time? | 5+4+5−1 = 13 | S1 | 3 |
+| 4 | With a finite expected number of redraws, which first-slot waits still save attempts? | 5+5+4−2 = 12 | S1 | 2 |
+| 5 | How much can the held sender save by giving up one expected delivery from its maximum? | 5+4+5−2 = 12 | SD | 2 |
+| 6 | Can a third report too old to affect optimal drops still reduce attempts per delivery? | 5+5+4−2 = 12 | S1 | 2 |
+| 7 | At fixed persistence, does the limiting queue cost above half rate have a single linear segment in attempts per offer? | 5+4+4−2 = 11 | SD | 2 |
+
+### Decisive tests
+
+1. **The first theorem to try.** Use the [queue matching model](nodes/proofs/matching-queue.md)
+   on $K_{m,m+1}$ with independent exit availability $s$, no setup,
+   $b\ge2$ slots per epoch, $r\to0$ and $Er\to\infty$. Counts here
+   are per slot across all sources. Write $y$ for deliveries, $t$ for
+   attempts, $f=t-2y$ and $C=2+(1-s)/s$. The conjecture is that the
+   straight line joining the cheapest full matching at $y=sm$ to
+   full search is optimal throughout this interval exactly when
+   $b\le 1+s^{-(m+1)}$. Test the conjecture against **every** causal
+   matching, including empty and partial matchings.
+
+   On $K_{2,3}$ with $s=1/2$ this predicts
+   $t=3y+(2/7)(y-1)$ for $1\le y\le11/8$ through $b=9$.
+   At $y=5/4$ the target ratio is $3+2/35$. At $b=10$ test the
+   following deviation. Search for two successes, keeping every
+   failed resident. On a settled epoch with one resident, leave one
+   source idle in the first slot. Then use the exits just seen to
+   work and resume the search until two work or all have been tried.
+
+   The benchmark calculation is small. On a fresh mask, testing at
+   most two labels initially and then searching gives settled failed
+   counts $0,1,2,3$ with weights $(2,2,3,1)/8$. Testing three at
+   once gives $(1,3,3,1)/8$. Full search uses the first row from
+   count zero alone, giving $(y,f)=(11/8,83/56)$. The deviation
+   also uses it from count one, predicting
+   $(11/8-5/(16b),23/16)$. At ten slots this saves $1/224$ in $f$
+   against the line. Certify the rows from queue observations
+   without announcing redraws. For the converse try a potential
+   indexed by failed residents and tested successes, allowing
+   early stopping after every probe. Test the same argument on
+   two sources with neighborhoods $\{A,B\}$ and $\{B,C\}$.
+
+2. **Delay at a common feasible rate.** Keep $K_{2,3}$, $b=3$ and
+   the floor $5/4$. Give the [held matching](nodes/proofs/matching-held.md)
+   a common report age $a$ with $ar\to\alpha$. The
+   [capacity calculation](nodes/proofs/aged-graph.md) gives
+   $1+3e^{-\alpha}/8$, so compare costs inside
+   $0<\alpha<\log(3/2)$. The lower premium
+   $(1-e^{-\alpha})/(1+e^{-\alpha})$ reaches the proposed queue
+   premium $2/35$ at $\log(37/33)$. Determine whether the actual
+   crossing occurs earlier. Price residents left retrying after a
+   route is abandoned. The [simultaneous comparison](nodes/proofs/joint-graph.md)
+   already gives strict queue superiority for
+   $\log(6/5)<\alpha<\log(3/2)$. Close the intervening interval
+   and establish whether the price crossing is unique.
+
+3. **Correlated failures.** On the same graph interpolate the
+   independent fair law with the [three-relay law](nodes/proofs/queue-rate.md)
+   of mask weights $(1,5,5,5,5,5,5,1)/32$. Also test a redraw
+   making all exits simultaneously live or dead with equal chances.
+   In the queue cost identity replace the probability of success
+   on each untested label by its conditional value. Can deliberate
+   omissions bias that correction enough to beat three attempts at
+   a strictly positive floor? Test $1/2$ and $1$ per slot. Rule out
+   changes explained solely by the maximum feasible matching size.
+
+4. **Waiting through a finite run.** Return to the original three
+   relays and $r=c/E$, but allow the local sender to decline one
+   offer in place. Keep the held menu fixed. The [many-redraw
+   calculation](nodes/hybrid/idle.md) predicts a different dividing
+   floor from the [original price crossing](nodes/proofs/price-cross.md).
+   Solve the time-dependent action inequalities for $c=1,10,100$ at
+   floors $1/2,3/4,9/10$. Test whether the sets of resident counts
+   triggering a first-slot wait shrink monotonically as time runs
+   out, and whether each floor still has at most one crossing.
+
+5. **Near maximum delivery.** For the [held sender](nodes/proofs/held-rate.md)
+   at ages $(1,2,3)$, set the required mean count to
+   $\max_\pi\mathbb E Y_\pi-\Delta$ for fixed
+   $\Delta\in\{0,1/32,1/2,1\}$. Apply the [finite supporting
+   prices](nodes/proofs/rate-frontier.md) at $c=1/8,1$. Determine
+   the least constant slack that restores the interior optimum.
+   Track how delaying fills on a dead stretch affects both future
+   deliveries and the duration of retries. The [general region
+   estimate](nodes/sea/rate-general.md) alone does not settle
+   this boundary.
+
+6. **An old third bit.** Keep the original held commands at ages
+   $(1,1,d_E)$ with $r=c/E$ and $d_E/E\to\gamma$. At $c=1/8$
+   compare $\gamma=1,32,\infty$ with no third report. The
+   [drop comparison](nodes/proofs/slow-limit.md) loses the value
+   of the third bit when $c\gamma\ge(16/3)\log(5/3)$ in this
+   range of $c$. Test the price of a $3/4$ floor on both sides.
+   Track occupancy at C after the fast pair recovers. Check the
+   small-delay endpoint against the [age-two result](nodes/proofs/slow-short.md)
+   separately for drops and attempts.
+
+7. **Fixed copying probability.** With the original queue menu
+   test $p=1/2,17/20,63/64$ at floors above $1/2$ inside the
+   feasible range. Compare the [sharp bounds](nodes/proofs/sharp-fixed.md)
+   with mixtures of the [one-lane policy](nodes/proofs/fixed-rate.md)
+   and the cheapest delivery maximizer. A third schedule strictly
+   below their chord with a certified endpoint bound refutes the
+   two-policy description. Use [short history trees](nodes/oracles/rate.md)
+   to find candidates, then require a strict gap surviving arbitrarily
+   long horizons.
+
+## What the sixth cycle resolved
+
+* [An exact price oracle](nodes/proofs/rate-frontier.md) recovers optimal
+  policies and initial coins for finite delivery floors.
+  [One crossing](nodes/proofs/price-cross.md) becomes a critical
+  fraction for rare redraws. [Genuine waiting](nodes/hybrid/idle.md)
+  changes it. An [independent certificate](nodes/proofs/sharp-fixed.md)
+  gives explicit finite errors.
+* [Graph prices](nodes/proofs/matching-held.md), [weighted source
+  rates](nodes/proofs/matching-queue.md) and [mixed-age
+  throughput](nodes/proofs/aged-graph.md) imply [strict advantages
+  on both metrics](nodes/proofs/joint-graph.md) at high enough ages.
+* [A general limit](nodes/sea/rate-general.md) covers finite information
+  states. [The third report](nodes/proofs/slow-short.md) can have
+  an age-two discontinuity in a different scaling where only a
+  bounded number of redraws is expected.
+
+## Archived priorities
+
+<details>
+<summary>Sixth-cycle shortlist and earlier research queues</summary>
+
 ## Cycle six · Which policies buy the required delivery fraction at least pooled cost?
 
 Score unification, blocker removal and falsifiability from 1 to 5, then
@@ -640,6 +776,8 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+</details>
 
 </details>
 

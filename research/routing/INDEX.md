@@ -50,6 +50,7 @@
 - [Sharp delay thresholds with arbitrary later feedback](nodes/proofs/feedback.md)
 - [Every prescribed order gets at least half the adaptive optimum](nodes/proofs/fixed-order.md)
 - [A causal switch can chase yesterday’s good link](nodes/proofs/flips.md)
+- [How many offers make a frozen report useful?](nodes/proofs/frozen.md)
 - [The flip threshold survives every finite buffer size](nodes/proofs/general-order.md)
 - [From distances to exact multi-source deliveries](nodes/proofs/geometry.md)
 - [Five explicit graph instances verified in Lean](nodes/proofs/graph-cases.md)
@@ -85,8 +86,10 @@
 - [When long holds favor queue observations on parallel relays](nodes/sea/lanes.md)
 - [Legal transfers and equilibrium bounds](nodes/sea/pressure.md)
 - [What can a sender know about the next relay?](nodes/sea/relays.md)
+- [What a fixed set of redraw dates guarantees](nodes/sea/renewal-flags.md)
 - [One copy inequality and one redraw inequality control every horizon](nodes/sea/renewal.md)
 - [Which measurements can influence this command?](nodes/sea/telemetry.md)
+- [How much a held controller loses when a mask is redrawn](nodes/sea/three.md)
 
 ## Refuted
 

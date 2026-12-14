@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-epochs"]
-enables: ["sea-lanes"]
+enables: ["sea-lanes", "sea-renewal-flags", "sea-three"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Renewal.lean", "theorems": ["Routing.Renewal.Process.branch_const", "Routing.Renewal.Process.branch_add", "Routing.Renewal.Process.branch_scale", "Routing.Renewal.Process.branch_le", "Routing.Renewal.Certificate.one", "Routing.Renewal.Certificate.joinCosts", "Routing.Renewal.Certificate.tail_bound", "Routing.Renewal.Certificate.bound", "Routing.Renewal.Certificate.strict", "Routing.Renewal.Process.tree_const", "Routing.Renewal.Process.traces_mass", "Routing.Renewal.Process.tree_add", "Routing.Renewal.Process.play_stat", "Routing.Renewal.Process.finish_stat", "Routing.Renewal.Faithful.tail_paths", "Routing.Renewal.Faithful.total_paths", "Routing.Renewal.Faithful.total_stat", "Routing.Renewal.Certificate.mixture", "Routing.Renewal.Certificate.mixture_strict"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -32,4 +32,6 @@ The formal totals use denominator $W[W(c+r)]^n$. With positive mass and $nr\delt
 
 - Uses [What survives a third relay epoch?](../../anchors/epochs.md)
 - Enables [When long holds favor queue observations on parallel relays](lanes.md)
+- Enables [What a fixed set of redraw dates guarantees](renewal-flags.md)
+- Enables [How much a held controller loses when a mask is redrawn](three.md)
 - [Research index](../../INDEX.md)

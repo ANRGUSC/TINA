@@ -1,0 +1,25 @@
+{
+  "experiments": {
+    "anchors/scripts/anchors.py": "bc8872f534852856ff8f917170919e61fe295b77cc81c7d9d937786a18a2def0",
+    "scripts/experiments/endpoints.py": "7fe1048ae01da104c72fb8c1187fea7590091b4400588f8c9da48b8d83e3175e",
+    "scripts/experiments/estimator.py": "742927aeb1951aa667ec4751ab04826ac45354c4b6239555ce56464d7d4dc91f",
+    "scripts/experiments/falsify.py": "99d94651ff840478c62831219197bc6abbfb97fd6f947c3a6728cd3167e3c717",
+    "scripts/experiments/network.py --check": "28158b1fdde4d5eb690549454692d157343e0c2d0a72fba32859006414424264",
+    "scripts/experiments/tandem.py": "5ed960aa1a0dc13107a18649ab856227d4ba232546e44c1c6bf616f9d5210406"
+  },
+  "graph": {
+    "dependencies": 49,
+    "nodes": 22
+  },
+  "lean": {
+    "audited": 199,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "placeholders": 0,
+    "version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)"
+  },
+  "status": "pass"
+}

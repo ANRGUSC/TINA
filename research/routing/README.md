@@ -1,47 +1,58 @@
-# How long can old link reports beat live queues?
+# How much interference makes local routing pay?
 
-**An optimal routing controller can win in a stable network and lose on every one of three measures when interference changes often.** In this model a single local rule delivers more packets, loses fewer packets to full relay queues and spends fewer data transmissions per delivered packet. The result survives giving the held controller the entire past, including the true queues and every previous link state.
+**A held route can win more than twice as many runs and still deliver fewer packets overall.** The local sender sometimes pays an extra switch to find a working relay. When interference changes without warning, staying on a failing route can cost the remote sender several packets before the first report arrives.
 
-[Start with the model and proofs](causeways/epochs.md) · [Run a comparison](nodes/proofs/compare.md) · [Research index](INDEX.md) · [Open questions](FRONTIER.md)
+[Start with the experiment and proof](causeways/rare.md) · [Earlier three-metric result](cycle-four.md) · [Index](INDEX.md) · [Next questions](FRONTIER.md)
 
-## A concrete comparison
+## The comparison
 
-Three relays each have one buffer place. An epoch is three offers under one pattern of working exits. The remote controller chooses one route per epoch. The local sender can act on the queue vector before each offer. **Both lose one offer on every route change.** The exit pattern is copied with probability $p$, otherwise independently redrawn from the same joint distribution. Each individual exit works half the time throughout the family. This changes predictability while holding marginal availability fixed.
+Three relays have one buffer place each. A controller receives every dated exit report and chooses one relay for three consecutive packet offers. Its decisions can use the full history and the known model, including the remaining horizon. The local sender sees only queue occupancy and its own actions, and can react before each offer. Both lose one offer per route change.
 
-For 96 offers, $p=1/2$ and link reports aged one, two and three epochs, the [exact calculation](nodes/proofs/compare.md) gives the following expectations. The last column gives the best held result separately for each objective.
+The set of working exits is constant during each three-offer epoch. It is redrawn independently with probability $r$, otherwise copied. Every link works half the time. Redraws include repeats. This changes predictability while keeping marginal availability fixed.
 
-| Measure | One local rule | Best held result |
+For report ages of one, two and three epochs, let $E$ grow with $Er=1/8$. Using the **same** realizations for the two senders gives these [limiting outcomes](nodes/proofs/stability.md).
+
+| Result of one run | Probability | Mean additional deliveries for the winner |
 |---|---:|---:|
-| Packets delivered | **85.05** | 67.79 |
-| Relay tail drops | **1.96** | 14.57 |
-| Data attempts per delivery | **3.182** | 3.515 |
+| Held route wins | 14.24% | 1.008 |
+| Tie | 79.28% | 0 |
+| Local queues win | 6.48% | 2.419 |
 
-Attempts per delivery is the ratio of mean attempts to mean deliveries. The local rule spends more transmissions in total and delivers more. It does not observe the link mask. It stays when its installed relay is empty. When that relay is full it prefers an empty one most recently seen working. The [precise update](nodes/proofs/queue-epochs.md) needs only a list of three labels.
+The local rule delivers **0.01337 more packets per run** on average. This is a small difference in total deliveries even on long runs. The probability of winning and the size of the win answer different questions. Here local priority starts A, B, C. Changing that order can change win probabilities without changing the mean.
 
-## Three results that go beyond the example
+![How the chance of winning and the size of the wins change with the expected number of redraws](rare.svg)
 
-**1. Simultaneous advantage.** The [same rule wins all three measures](nodes/proofs/efficiency.md) at every horizon for $p\le1/4$, and from 32 epochs on for $p\le1/2$. Those are sufficient ranges against any held policy blind to a new draw. For the three specified report ages and $p=1/2$, the exact answer is **four epochs or more**. At shorter horizons, a held policy can spend fewer attempts per delivery.
+## Three results about delay
 
-**2. An exact change of winner.** Optimize delivery in both classes. With any fixed positive integer report ages and $E\ge2$ epochs, [exactly one copy probability](nodes/proofs/segments.md) ties the optima. For fixed ages the critical redraw probability is of order $1/E$. Slow interference can eventually favor local control if the run is long enough. At $p=1$ the reported network is frozen and the held controller wins. The chart uses the **redraw** probability $1-p$.
+**1. A sharp threshold.** For [any fixed positive report ages](nodes/proofs/rare-general.md), the unique redraw probability $r_E$ that ties the optimal expected losses satisfies $Er_E\to c_*$. At ages $(1,2,3)$ the [certified bracket](nodes/hybrid/bracket.md) is
 
-![Expected losses cross once at each horizon. The critical redraw rate falls from 5.409 percent to 0.115 percent in the plotted cases.](epochs.svg)
+$$
+ 0.11517031396631258842<c_*<0.11517031396631258843,\qquad
+ \left|r_E-\frac{c_*}E\right|<\frac{3}{8E^2}\quad(E\ge4).
+$$
 
-**3. Which information matters.** On a [directed control graph](nodes/proofs/visibility.md), a reversal with raw delayed reports requires an initial bit for the installed relay and one for either alternative. If a single dated message is encoded, three possible values can suffice and two cannot. A [finite summary of earlier reports](nodes/proofs/epoch-memory.md) can be optimal even when no fixed window of recent reports is enough.
+Below $r_E$ the held route wins in expectation. Above it the local class wins. The limit comes from [comparing all 1,470 actions across 490 states](nodes/hybrid/rare.md). A [second derivation](nodes/proofs/rare-held.md) explains the response to a single redraw in 28 settled states. [Independent finite calculations](nodes/oracles/rare.md) go through 1,600 epochs.
 
-For [any number of parallel relays](nodes/sea/lanes.md), arbitrary dependence among exits and holds of length $L\ge2$, the optimal loss gap per offer is within $m/L$ of the minimum expected fraction of commands that choose a blocked relay while another works. Here $m$ is the relay count. This estimate quantifies the cost of committing to a path when fresh information is unavailable.
+**2. A delay law.** With [equal ages](nodes/proofs/equal.md), each additional epoch of report age adds exactly $45c/32$ expected losses to the limiting gap at $r=c/E$. If the common age $d$ grows with $E$, the [critical probability](nodes/proofs/growing.md) is asymptotic to $1/(9Ed)$, even when $d$ exceeds the traffic horizon. When the installed route and one other have age $d$ but the third report is much older than $Ed$, the answer becomes $1/(15Ed)$. The [general formula for growing delays](nodes/proofs/slow.md) accounts for which relay starts installed and what the sender knew before traffic.
 
-## Scope and verification
+**3. What the mean hides.** At fixed ages and $r=c/E$ both loss fractions converge to the same [random fraction of time all exits are down](nodes/proofs/rare-law.md). Subtract those common losses and a difference of order one remains. At ages $(1,2,3)$ the [joint limiting distribution](nodes/proofs/stability.md) is the same for every held policy within a vanishing total expected loss of optimality, compared with the specified local rule, for $0\le c\le1/4$. At ages $(1,1,1)$ even two exact held optimizers with identical individual loss distributions can win different fractions of paired runs.
 
-These are finite-buffer models motivated by backpressure routing. The numerical thresholds use a specific interference law, parallel exits, no charge for telemetry and a reliable final drain. The arguments do not identify a universal winner across networks, reproduce field measurements or verify a deployed BCP or CTP implementation. A remote controller allowed to [delegate current local decisions](nodes/proofs/programs-feedback.md) belongs to a different class.
+## Scope
 
-From the `research/routing` directory use Python 3.12 and Lean 4.19.0 with Lake. The experiments use the Python standard library.
+These are results for a finite-buffer model motivated by backpressure routing. They concern total missed offers, including setup and tail drops. Telemetry has no airtime charge, each occupied relay gets an exit attempt after each offer and a final drain delivers all residents. Local queue feedback is available only to the local sender. A controller allowed to [delegate current local decisions](nodes/proofs/programs-feedback.md) belongs to a different class.
+
+The numerical constants depend on the three-relay data topology and joint mask law. Field comparisons of BCP and CTP require measurements from those implementations. The [earlier cycle](cycle-four.md) separately compares tail drops and data attempts per delivery under faster interference. Whether an optimal controller can minimize both attempts per delivery and losses at a required delivery fraction is the [next question](FRONTIER.md).
+
+## Verification and reuse
+
+From `research/routing` with Python 3.12 and Lean 4.19.0 run
 
 ```sh
-python3 scripts/experiments/compare_epochs.py --epochs 32 --copy 1/2
-python3 scripts/experiments/horizon.py 3 10 32
+python3 scripts/experiments/rare_crossing.py
+python3 scripts/experiments/stability.py
 python3 scripts/verify.py --clean
 ```
 
-The [formal entry](lean/Causeway/Epochs.lean) proves the comparison for individual redraw schedules and the rational odds step for optimized programs. The [joint guarantee](nodes/proofs/efficiency.md) uses exact integer computations for finite tables with a Lean proof of their propagation. The end-to-end theorems also use paper arguments, including the interpretation of queue observations and the coupling of old reports. See [the audit](nodes/oracles/epochs-audit.md) and [verification receipt](.rising-sea/verification.json) for 1,293 public Lean declarations and 35 replay commands.
+[Lean](lean/Causeway/Rare.lean) checks packet examples, recurrences and supporting inequalities. The [endpoint arithmetic](lean/Hybrid/RareBracket.lean) and [report-weighted error propagation](lean/Sea/RareReports.lean) have separate formal checks. Exact Python calculations cover action enumeration and rational enclosures. The real limits, policy interpretation and probability couplings use written proofs. The clean run checked 1,402 public Lean results and 47 replay commands. See the [audit](nodes/oracles/rare-audit.md) and [verification receipt](.rising-sea/verification.json).
 
-[Previous controller results and background](cycle-three.md) · [Storage and admission on graphs](cycle-two.md) · [First routing comparisons](cycle-one.md) · [Reusable results](HOOKS.md)
+The [reusable research workflow](skills/rising-sea-research-engine/SKILL.md), [checkpoint](.rising-sea/state.json) and [general results](HOOKS.md) support a new cycle. Earlier work covers [three metrics](cycle-four.md), [controller information](cycle-three.md), [admission on graphs](cycle-two.md) and [initial routing comparisons](cycle-one.md).

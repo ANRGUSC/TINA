@@ -2,6 +2,132 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
 
+## Cycle six · How many attempts buy a useful delivery rate?
+
+Scores add unification, blocker removal and falsifiability, then subtract
+redundancy. Each component ranges from 1 to 5. Admission starts at 11.
+Budgets count revisions to the abstraction.
+
+| Rank | Question | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | With $1-p=c/E$ and a positive delivery fraction required, what is the least pooled attempt cost in each class? Can the same policy also minimize drops? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | If A and B report at age one but C takes a fixed fraction of the horizon, what is the limiting crossing? | 5+5+5−1 = 14 | S1 | 3 |
+| 3 | Does a fourth relay preserve queue optimality, a unique crossing and the scale of that crossing? | 5+5+5−1 = 14 | S1 | 3 |
+| 4 | At ages $(1,2,3)$ is there a second term in the scaled crossing, and is the approach eventually monotone? | 5+4+5−1 = 13 | S1 | 2 |
+| 5 | Among all policies tied for minimum expected drops, what are the largest and smallest probabilities of beating recency on the same masks? | 5+4+5−1 = 13 | SD | 2 |
+| 6 | Can a proof checker derive the limiting action inequalities directly from slot transitions and the dates of revealed bits? | 5+4+5−1 = 13 | S1 | 2 |
+| 7 | If reports consume data slots, can an adaptive calendar retain the held advantage near the crossing? | 5+4+5−2 = 12 | SD | 2 |
+
+### Decisive tests
+
+1. **Attempts at a delivery floor.** Set $H=3E$ and require
+   $\mathbb E Y\ge\rho H$ including final recovery. Count every failed
+   exit attempt, even during setup. Begin with ages $(1,2,3)$,
+   $\rho\in\{1/2,3/4,9/10\}$ and $c\in\{0,1/8,1\}$, checking
+   feasibility before comparing ratios. At fixed $E$ expose the lower
+   convex hull of $(\mathbb E Y,\mathbb E T)$ by minimizing
+   $\mathbb E(T-\theta Y)$. Retain the attaining policies and the
+   initial mixing coin at a binding floor. Compare the minimum ratio
+   with the minimum among delivery maximizers. The
+   [unconstrained bound](nodes/proofs/floor.md) is attained by a rule
+   delivering one packet.
+
+   Here are two attainable benchmarks at $c=0$, $H\ge6$. Test their
+   optimality separately. The held sender uses A when it works, otherwise
+   a live exit if one exists, and stays on A if all fail. The queue
+   sender tries A, B, C until success, then stays. If all three fill,
+   it switches every subsequent slot.
+
+   | Frozen policy | $32\mathbb E Y$ | $32\mathbb E T$ |
+   |---|---:|---:|
+   | Held | $31H-14$ | $64H-29$ |
+   | Queue | $31H-17$ | $85H-50$ |
+
+   For the held counts, A works, only an alternative works, or the
+   mask is dead with weights 16, 15 and 1. These branches deliver
+   $H,H-1,1$ at costs $2H,2H-2,2H+1$. The queue branches with first
+   success on A, B, C or none have weights 16, 10, 5 and 1. They
+   deliver $H,H-1,H-2,3$ at costs $2H,3H-2,4H-6,3H$. At $c>0$ a
+   resident created by one wrong choice can keep retrying for a
+   positive fraction of the horizon. Retain the time each failed
+   relay stays occupied when passing from the finite hull to a limit.
+
+2. **Two fast bits, one slow bit.** Give A and B age one and C age
+   $d=\lceil\gamma E\rceil$ with fixed $\gamma>0$. Test $1-p=c/E$.
+   The [growing-age calculation](nodes/proofs/slow.md) handles a diverging
+   second age but its short-window error need not vanish here. On the
+   initial empty fast pair compute the probability that C is down
+   from its latest complete report and all later fast bits. Update
+   that probability as the delayed C stream reveals older changes.
+   The decision to fill extra buffers can now affect several later
+   redraws. Test $\gamma\in\{1/2,1,2\}$ against the age-one system and
+   an otherwise identical system with no C reports. Establish which
+   posterior and occupancy information an attaining policy must keep.
+
+3. **Four parallel relays.** Give the empty and full masks weight 1
+   and each of the other 14 masks weight 5. Keep three-slot holds,
+   unit buffers, one setup loss and common age one. First compare the
+   recency choice with every one-step deviation followed by recency,
+   grouping histories by actual queue observations. A negative margin
+   on a reachable history would refute optimality there. A global
+   crossing claim still needs the optimized queue values. Test the
+   [constant-mask potential](nodes/sea/lanes.md) against the exact
+   conditional redraw rows before attempting a proof for more relays.
+
+4. **A correction for finite horizons.** Write $c_E=E(1-p_E)$ and
+   $c_*=\lim c_E$. Test convergence of $E(c_E-c_*)$ against the
+   certified brackets at $E=200,400,800,1600$. Keep close pairs of
+   redraws, monitoring flags and the final few traffic epochs in the
+   first correction. At a tie in the leading action costs minimize
+   the next coefficient over the tied actions. A proof of eventual
+   monotonicity needs control of adjacent differences, since a
+   remainder $o(1/E)$ alone can still oscillate.
+
+5. **Optimizing the chance of winning.** Start at common age one and
+   fix the queue priority A, B, C. At each held history retain every
+   action attaining the expected-loss minimum. Inside that restricted
+   tree propagate the conditional joint law of the recency state and
+   cumulative loss difference. Optimize the probability of a strict
+   held win in both directions, using only the reports available for
+   each decision. Compute ties separately. Then test whether the
+   extremal probabilities converge on the rare-redraw scale.
+
+6. **From packets to a certified interval.** Have the checker generate
+   the hidden queue tables, the report classes after each action and
+   the current charges. Check one upper witness per class and all lower
+   bounds over the remaining-time interval. Include zero-probability
+   classes of the frozen law by cancelling their leading powers before
+   division or by propagating unnormalized weights. The checker must
+   reject a hidden-mask-dependent choice, a reinstated empty buffer
+   on return to a blocked relay, and an omitted service during setup.
+
+7. **Paid reports.** Compare fixed periodic reports with updates sent
+   only on a change. Give the channel one binary use per occupied
+   slot, charge its displaced offer and keep relay service active.
+   Specify who observes silence and which reports survive collisions.
+   Test whether a sender that learns the initial mask for free can
+   afford subsequent updates at $1-p=c/E$. Then charge the initial
+   transcript too. For both tests count only schedules that can
+   actually deliver each decision by its stated deadline.
+
+## What the fifth cycle resolved
+
+* [Fixed ages](nodes/proofs/rare-general.md) give a limiting scaled crossing.
+  For ages $(1,2,3)$ there is a [certified constant and rate](nodes/hybrid/bracket.md).
+  [Direct finite brackets](nodes/oracles/rare.md) independently test the result.
+* [Equal ages](nodes/proofs/equal.md) give a four-row model. Increasing
+  delays reveal a [dependence on the initial route](nodes/proofs/growing.md)
+  and a [threshold for filling buffers](nodes/proofs/slow.md) when one report is much older.
+* [Loss fractions](nodes/proofs/rare-law.md) share a random limit.
+  [Comparing the two policies on the same traces](nodes/proofs/stability.md)
+  separates the chance of winning from expected delivery. A [constant
+  price per redraw](nodes/direct/redraw-price.md) fails.
+
+## Archived priorities
+
+<details>
+<summary>Fifth-cycle shortlist and earlier research queues</summary>
+
 ## Fifth cycle · Shortlist
 
 Scores add unification, blocker removal and falsifiability, then subtract
@@ -499,6 +625,8 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+</details>
 
 </details>
 

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-epochs", "proof-segments", "proof-horizon", "proof-queue-epochs"]
-enables: ["sea-rare-residual", "proof-rare-local", "proof-rare-general", "proof-equal"]
+enables: ["sea-rare-residual", "proof-rare-local", "proof-rare-general", "proof-equal", "proof-rare-held", "proof-rare-special"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/rare_anchors.py", "command": "python anchors/scripts/rare_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -116,4 +116,6 @@ points. Two finite signs do not determine the limiting threshold.
 - Enables [Exact queue loss and its limit under rare redraws](../nodes/proofs/rare-local.md)
 - Enables [A limiting crossover for every fixed vector of positive report ages](../nodes/proofs/rare-general.md)
 - Enables [Four occupancy counts when all report ages agree](../nodes/proofs/equal.md)
+- Enables [An optimal response to isolated redraws at ages one, two and three](../nodes/proofs/rare-held.md)
+- Enables [How the five redraw checks connect to packet transitions](../nodes/proofs/special.md)
 - [Research index](../INDEX.md)

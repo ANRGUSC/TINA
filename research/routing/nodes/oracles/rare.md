@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "proof-queue-epochs", "proof-epoch-memory", "proof-equal", "direct-redraw-price"]
-enables: []
+enables: ["hybrid-standby"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rare_oracle.py", "command": "python scripts/experiments/rare_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -154,4 +154,5 @@ the expected number of draws.
 - Uses [A finite controller can need arbitrarily old reports](../proofs/epoch-memory.md)
 - Uses [Four occupancy counts when all report ages agree](../proofs/equal.md)
 - Uses [The cost of the first redraw repeats unchanged](../direct/redraw-price.md)
+- Enables [Why waiting on C minimizes the mean cost of leaving a dead mask](../hybrid/standby.md)
 - [Research index](../../INDEX.md)

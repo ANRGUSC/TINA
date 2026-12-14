@@ -2,7 +2,64 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
 
-## Next cycle · Does the three-relay crossing persist over longer runs?
+## Cycle four · Sharpening the first question
+
+Scores add unification, blocker removal and falsifiability, then subtract
+redundancy. Each component is in 1 through 5. Budgets count abstraction
+revisions. These are ordered by the earliest decisive result.
+
+| Rank | Sharpening | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | Does a blind choice at each redraw force a positive long-run gap, and must every optimal crossing lie within a constant times $1/E$ of full persistence? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | Can conditioning on the number of redraws prove one crossing for all horizons even when the optimal causal policy changes? | 5+5+5−1 = 14 | S1 | 3 |
+| 3 | Can the full held history and queue-only information sets be reduced enough to certify an adaptive optimum over an interval? | 5+5+5−1 = 14 | S1 | 3 |
+| 4 | Which part of the result survives altered graph distances, a longer hold, or individual capacity changes? | 5+4+5−1 = 13 | S1 | 2 |
+| 5 | Can two changes of ordering occur when reporting age, review calendar and mask dwell are varied independently? | 5+4+5−1 = 13 | SD | 2 |
+| 6 | Which simultaneous reports cross a common bottleneck in time to remove a forced drop after accounting for displaced data? | 5+4+5−2 = 12 | SD | 2 |
+
+### Decisive tests
+
+1. Compare each controller to three drops per all-dead epoch. Charge
+   the queue rule one unit of potential for an installed bad exit, even
+   before that route carries a packet. Credit the held controller for
+   available storage on a dead mask. Test every incoming queue and route
+   under copy and redraw by a packet ledger. A delayed complete-mask
+   witness gives the opposite bound. The [packet examples](anchors/epochs.md) fix the slot order.
+2. Condition on $k$ redraws over all $E+2$ flags. Divide both losses by
+   $p^{E+2}$ and use $x=(1-p)/p$. Positive coefficients for $k\ge1$
+   prove monotonicity of the minimum of the held polynomials against
+   the fixed queue rule. The unresolved step is bounding the slope of
+   the advantage of an optimal queue policy over that rule, allowing
+   the queue policy to change with $p$. A promising test compares a
+   policy optimal at the left endpoint with the frozen-mask cost and
+   its expected losses on the first two redraw layers.
+3. A full mask, the next two A and B reports and the latest A report
+   summarize the external information in a 64-way window. Carry the
+   reconstructible queues after the fully reported epoch and the last
+   two choices. A held switch into a previously full bad relay costs
+   all three offers. Dropping that queue state fails on A, B, A with
+   every exit bad. For the queue-only side, enumerate posterior classes
+   after each candidate action, including exit services during setup.
+   Check Bellman lower bounds on all legal actions, then a realizing
+   policy on each interval.
+4. The lower drift bound requires an action blind to the new mask and
+   a three-slot hold. The opposite witness needs a finite delay for a
+   complete mask. Test a single zero-delay path separately from longer
+   positive delays. With a different review calendar keep the physical
+   mask dwell fixed. Recompute the drift on the common period before
+   comparing additional probe rights or larger queues.
+5. Find three exact rational optimal signs in alternating order. Search
+   near the boundary layer in $E(1-p)$, then outside it only after the
+   schedule change invalidates the earlier bounds. Recheck each
+   apparent reversal with exact causal action tables and rational
+   interval certificates.
+6. Give the cut just one fixed binary use before two independent binary
+   decisions are due. Test whether all four joint decisions can be
+   separated under common timing and silence conventions. Then count
+   changes, lost first-hop offers, relay rejections and residents in the
+   same replay. A missed deadline alone does not certify overflow.
+
+## Prior ranking · Does the three-relay crossing persist over longer runs?
 
 The [three-relay experiment](scripts/experiments/relay_hold.py) gives [a unique loss crossing](nodes/proofs/persistence.md) for two traffic epochs and three different report ages. A useful next theorem would say when its change in ordering survives a longer run, with the installed route and occupied buffers carried forward.
 

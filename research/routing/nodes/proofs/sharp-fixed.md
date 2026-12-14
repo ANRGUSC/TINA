@@ -62,6 +62,8 @@ Add a state in which one lane is full, $j$ is live and $i$ is
 $$
   \Pr(\{i,j\})=\frac{32p+5r}{32p+10r},\qquad\Pr(\{j\})=\frac{5r}{32p+10r}.
 $$
+Use an untested stationary prior just before traffic. Its first update
+still has the stationary law. The initial tags are all untested.
 The three possible installations give three new states.
 The following message rule closes the 21 states under every
 three-slot decision tree.
@@ -144,9 +146,7 @@ $$
  =r^2(G_R+RB-G_C-B\circ C)
  \le r^2\,28427/11616.
 $$
-Use an untested stationary prior just before traffic. Its first update
-still has the stationary law and the initial information state is
-`000`. The same checks give $V\ge0$ throughout and initial mean at
+The same checks give $V\ge0$ throughout and initial mean at
 most $2056/605$. Summing proves the asserted upper error for
 the total charge. This rule delivers at least
 $H[31/32-19(r+p/E)/96]$ in expectation by the loss bound.

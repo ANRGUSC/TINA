@@ -14,7 +14,10 @@ from validate_graph import lean_source, validate
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
-SCRIPTS = ["scripts/experiments/idle.py",
+SCRIPTS = ["scripts/experiments/aged_graph.py",
+           "scripts/experiments/matching_held.py",
+           "scripts/experiments/matching_queue.py",
+           "scripts/experiments/idle.py",
            "scripts/experiments/sharp_fixed.py",
            "scripts/experiments/rate_frontier.py",
            "scripts/experiments/queue_rate.py",

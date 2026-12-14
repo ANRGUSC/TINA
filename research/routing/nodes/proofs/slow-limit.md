@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-equal", "proof-slow", "proof-segments", "proof-visibility"]
-enables: ["proof-slow-short"]
+enables: ["proof-slow-short", "proof-aged-graph"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SlowLimit.lean", "theorems": ["Routing.SlowLimit.dated", "Routing.SlowLimit.ordinary", "Routing.SlowLimit.startup"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/slow_limit.py", "command": "python scripts/experiments/slow_limit.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -518,4 +518,5 @@ opposite certified signs.
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
 - Uses [Which reports are enough to reverse the ranking?](visibility.md)
 - Enables [Why a third report of age two already moves the crossing](slow-short.md)
+- Enables [A graph scaling law for stale reports](aged-graph.md)
 - [Research index](../../INDEX.md)

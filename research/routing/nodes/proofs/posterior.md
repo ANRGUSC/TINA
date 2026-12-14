@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-decisions", "proof-walks", "oracle-age"]
-enables: ["proof-controller-cases"]
+enables: ["proof-controller-cases", "causeway-controller"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/DecisionPaths.lean", "theorems": ["Routing.Decision.Law.path_value", "Routing.Decision.Law.shortest_iff", "Routing.Decision.Dual.certificate", "Routing.Decision.Law.path_regret", "Routing.Decision.Law.common_walk_iff", "Routing.Decision.Law.cut_bound", "Routing.Decision.Law.strict_iff_cut", "Routing.Decision.Law.common_refined_walk_iff", "Routing.Decision.Law.refined_path_regret"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/DecisionTime.lean", "theorems": ["Routing.Decision.Law.timed_score", "Routing.Decision.Law.timed_shortest_iff", "Routing.Decision.Detour.reversal", "Routing.Decision.Detour.values"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -56,4 +56,5 @@ At departure both routes would see blockage probability $1/4$ if they used the e
 - Uses [Two directed walks certify the storage at a vertex](walks.md)
 - Uses [Common walks, discarded samples and correlated exits](../oracles/age.md)
 - Enables [Five controller examples on a directed graph](controller-cases.md)
+- Enables [What can an optimal controller recover from old reports?](../../causeways/controller.md)
 - [Research index](../../INDEX.md)

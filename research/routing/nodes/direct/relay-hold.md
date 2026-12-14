@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-probe", "proof-disruption", "sea-decisions"]
-enables: []
+enables: ["proof-persistence", "proof-polynomial"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/relay_hold.py", "command": "python scripts/experiments/relay_hold.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -125,4 +125,6 @@ and reporting delays in physical slots. These are finite experiments.
 - Uses [How many delayed exit bits prevent an overflow?](../proofs/probe.md)
 - Uses [When reconfiguration consumes a service slot](../proofs/disruption.md)
 - Uses [What is a complete transcript worth?](../sea/decisions.md)
+- Enables [Three sharp crossings on the same three-relay graph](../proofs/persistence.md)
+- Enables [Certifying a policy comparison on a whole interval](../proofs/polynomial.md)
 - [Research index](../../INDEX.md)

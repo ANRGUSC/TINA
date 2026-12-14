@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-locked", "proof-commitment", "oracle-burst", "proof-controller-cases"]
-enables: ["proof-delegation"]
+enables: ["proof-delegation", "causeway-controller"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Schedule.lean", "theorems": ["Remote.worlds_tree", "Remote.worlds_length", "Remote.active_misses"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Remote.lean", "theorems": ["Remote.any_misses", "Remote.expected_misses", "Remote.no_free_wait", "Remote.drop_floor", "Remote.compare", "Remote.decode_correct"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/RemoteCut.lean", "theorems": ["ControllerExamples.Cut.from_graph", "ControllerExamples.Cut.delays_and_errors", "ControllerExamples.Cut.mixed_win", "ControllerExamples.Cut.held_marker"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -35,4 +35,5 @@ For $q=1/4$, $K=2$, the minimum prefix errors are $45/16$ for the remote and $7/
 - Uses [Independent replay of optimal delayed service](../oracles/burst.md)
 - Uses [Five controller examples on a directed graph](controller-cases.md)
 - Enables [What can one installed program do with an ACK?](programs-feedback.md)
+- Enables [What can an optimal controller recover from old reports?](../../causeways/controller.md)
 - [Research index](../../INDEX.md)

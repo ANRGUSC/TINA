@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-reconfigure", "proof-control"]
-enables: ["oracle-calendar"]
+enables: ["oracle-calendar", "direct-review", "causeway-controller"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Review.lean", "theorems": ["Review.lower", "Review.attain", "Review.value_gap", "Review.recursion", "Review.switch_iff", "Review.stay_iff", "Review.switch_cuts", "Review.calendar_switch", "Review.calendar_stay", "Review.partition_invariance", "Review.periodic_switch", "Review.stay_forever", "Review.eventually_switch", "Review.five_minutes", "Review.frequency_value", "Review.fresher_next"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/ReviewLink.lean", "theorems": ["Review.physical_transition", "Review.physical_gain", "Review.physical_price", "Review.physical_charge"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -75,4 +75,6 @@ If switching instead disables service temporarily, lost opportunities depend on 
 - Uses [Is it worth changing routes for a single hold?](reconfigure.md)
 - Uses [When a control graph forces a strict queue penalty](control.md)
 - Enables [Independent checks of holds, charges and forecast reversals](../oracles/calendar.md)
+- Enables [Calculate optimal switching with several reporting clocks](../direct/review.md)
+- Enables [What can an optimal controller recover from old reports?](../../causeways/controller.md)
 - [Research index](../../INDEX.md)

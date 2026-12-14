@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-age-schedule", "proof-ack"]
-enables: ["proof-disruption"]
+enables: ["proof-disruption", "causeway-controller"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Delegation.lean", "theorems": ["Delegation.recover", "Delegation.simulation", "Delegation.local_trace", "Delegation.metrics"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -29,4 +29,5 @@ The proof requires exactly one live port, unambiguous ACKs, no idle steps, and f
 - Uses [A mixed-age guarantee on actual packet schedules](ages.md)
 - Uses [Three sharp limits on optimal service with a finite buffer](ack.md)
 - Enables [When reconfiguration consumes a service slot](disruption.md)
+- Enables [What can an optimal controller recover from old reports?](../../causeways/controller.md)
 - [Research index](../../INDEX.md)

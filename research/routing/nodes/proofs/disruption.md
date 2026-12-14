@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-locked", "proof-delegation"]
-enables: ["direct-relay-hold"]
+enables: ["direct-relay-hold", "causeway-controller"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Disruption.lean", "theorems": ["Forecast.Disruption.drops_strict", "Forecast.Disruption.rule", "Forecast.Disruption.lower", "Forecast.Disruption.realizes", "Forecast.Disruption.optimum", "Forecast.Disruption.fixed_mass", "Forecast.Disruption.fixed_iff", "Forecast.Disruption.example_totals"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -51,4 +51,5 @@ The last rule loses more packets than free ACK yet uses fewer attempts per deliv
 - Uses [Exactly when delays and fixed updates force a loss](locked.md)
 - Uses [What can one installed program do with an ACK?](programs-feedback.md)
 - Enables [A change in the ranking on three relay paths](../direct/relay-hold.md)
+- Enables [What can an optimal controller recover from old reports?](../../causeways/controller.md)
 - [Research index](../../INDEX.md)

@@ -4,6 +4,7 @@
 
 ## Verified
 
+- **Start here** · [What can an optimal controller recover from old reports?](causeways/controller.md)
 - **Start here** · [How much traffic fits during an outage?](causeways/graphs.md)
 - **Start here** · [When does backpressure win on both metrics?](causeways/routing.md)
 - [Five paired traces](anchors/ANCHORS.md)
@@ -14,6 +15,7 @@
 - [Compute the optimum without enumerating source subsets](nodes/direct/flow.md)
 - [Plan a burst on your own graph](nodes/direct/plan.md)
 - [A change in the ranking on three relay paths](nodes/direct/relay-hold.md)
+- [Calculate optimal switching with several reporting clocks](nodes/direct/review.md)
 - [Deriving a reaction lag from live link feedback](nodes/hybrid/estimator.md)
 - [A paired diamond simulation with feedback on both sides](nodes/hybrid/network.md)
 - [Which assumptions make the single-path gap disappear?](nodes/hybrid/path-checks.md)
@@ -55,6 +57,8 @@
 - [Exactly when delays and fixed updates force a loss](nodes/proofs/locked.md)
 - [Two exact delay thresholds with arbitrary correlated outages](nodes/proofs/many-relays.md)
 - [Waiting alone cannot lower losses in a single queue](nodes/proofs/one-queue.md)
+- [Three sharp crossings on the same three-relay graph](nodes/proofs/persistence.md)
+- [Certifying a policy comparison on a whole interval](nodes/proofs/polynomial.md)
 - [A second threshold for transmission efficiency](nodes/proofs/pooled.md)
 - [When every possible route pays for missing information](nodes/proofs/posterior.md)
 - [One finite batch is optimal at every priority threshold](nodes/proofs/priority.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "hybrid-standby", "anchor-rare"]
-enables: []
+enables: ["hybrid-bracket", "hybrid-rare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rare_held.py", "command": "python scripts/experiments/rare_held.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -332,4 +332,6 @@ alternating sums through orders $n,n+1$ for each exponential.
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
 - Uses [Why waiting on C minimizes the mean cost of leaving a dead mask](../hybrid/standby.md)
 - Uses [What one rare redraw can cost](../../anchors/rare.md)
+- Enables [A certified interval for the scaled crossing](../hybrid/bracket.md)
+- Enables [A finite error bound from all 1,470 action comparisons](../hybrid/rare.md)
 - [Research index](../../INDEX.md)

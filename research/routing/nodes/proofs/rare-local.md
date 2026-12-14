@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rare", "proof-queue-epochs"]
-enables: ["proof-rare-special"]
+enables: ["proof-rare-special", "hybrid-bracket"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RareLocal.lean", "theorems": ["Routing.RareLocal.offset_advance", "Routing.RareLocal.offset_scaled", "Routing.RareLocal.offset_next", "Routing.RareLocal.reduced", "Routing.RareLocal.loss_next", "Routing.RareLocal.U_next", "Routing.RareLocal.W_next", "Routing.RareLocal.Z_next", "Routing.RareLocal.H_next", "Routing.RareLocal.initial", "Routing.RareLocal.triangular", "Routing.RareLocal.transformed", "Routing.RareLocal.closed_form"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/rare_local.py", "command": "python scripts/experiments/rare_local.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -226,4 +226,5 @@ $(D_0+F_0/4)(\alpha/4)^{19}/19!<10^{-15}$.
 - Uses [What one rare redraw can cost](../../anchors/rare.md)
 - Uses [When remembering the last exit test is optimal](queue-epochs.md)
 - Enables [How the five redraw checks connect to packet transitions](special.md)
+- Enables [A certified interval for the scaled crossing](../hybrid/bracket.md)
 - [Research index](../../INDEX.md)

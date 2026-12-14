@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-rare-general", "sea-rare-residual"]
-enables: []
+enables: ["hybrid-rare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RareClock.lean", "theorems": ["Routing.RareClock.deficit", "Routing.RareClock.jensen", "Routing.RareClock.harmonic", "Routing.RareClock.axes", "Routing.RareClock.grid", "Routing.RareClock.matched"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/general.py", "command": "python scripts/experiments/general.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -61,4 +61,5 @@ vanishes uniformly for bounded $c=Er$.
 
 - Uses [A limiting crossover for every fixed vector of positive report ages](../proofs/rare-general.md)
 - Uses [From Bellman residuals to a uniform horizon error](../sea/rare-residual.md)
+- Enables [A finite error bound from all 1,470 action comparisons](../hybrid/rare.md)
 - [Research index](../../INDEX.md)

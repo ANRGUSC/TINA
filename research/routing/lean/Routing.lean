@@ -83,6 +83,7 @@ import Sea.Timing
 import Sea.Waiting
 import Hybrid.Accounting
 import Hybrid.Estimator
+import Hybrid.RareBracket
 import Hybrid.RareStandby
 import Hybrid.Recovery
 import Causeway.Burst

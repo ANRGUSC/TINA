@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "proof-queue-epochs", "proof-epoch-memory", "proof-equal", "direct-redraw-price"]
-enables: ["hybrid-standby"]
+enables: ["hybrid-standby", "hybrid-bracket", "hybrid-rare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rare_oracle.py", "command": "python scripts/experiments/rare_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -155,4 +155,6 @@ the expected number of draws.
 - Uses [Four occupancy counts when all report ages agree](../proofs/equal.md)
 - Uses [The cost of the first redraw repeats unchanged](../direct/redraw-price.md)
 - Enables [Why waiting on C minimizes the mean cost of leaving a dead mask](../hybrid/standby.md)
+- Enables [A certified interval for the scaled crossing](../hybrid/bracket.md)
+- Enables [A finite error bound from all 1,470 action comparisons](../hybrid/rare.md)
 - [Research index](../../INDEX.md)

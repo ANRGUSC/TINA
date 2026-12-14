@@ -111,3 +111,11 @@ For this cycle, the main question is which routing bounds hold independently of 
 | Work accounting with cycles, detours and arbitrary graph distances | 5+4+5−2 = 12 | S1 | 2 |
 
 Keep the original models and the complete drain as special benchmarks. Separate a capacity guard at the receiver from sending into a full relay and losing the packet after an acknowledgment.
+
+### Graph consequences selected after the saturation proof
+
+| Candidate | Score | Route | Budget |
+|---|---|---|---:|
+| Recover every stable input from two extremal probes, even for an arbitrary sequence of sources and exit sets | 5+5+5−1 = 14 | S1 | 2 |
+| Express service in terms of shortest distances, including the marginal value of another slot per node | 5+5+5−1 = 14 | S1 | 3 |
+| Determine whether a single added slot can unblock an unbounded amount of service and prove monotonicity | 5+4+5−1 = 13 | SD | 2 |

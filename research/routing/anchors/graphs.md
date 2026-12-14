@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-storage", "hybrid-recovery"]
-enables: []
+enables: ["oracle-graphs", "sea-pressure"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/graph_anchors.py", "command": "python anchors/scripts/graph_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -41,4 +41,6 @@ different endpoint from the earlier reliable flush.
 
 - Uses [How much storage can backpressure actually use?](../nodes/proofs/storage.md)
 - Uses [What wakes a held queue after interference clears?](../nodes/hybrid/recovery.md)
+- Enables [Independent enumeration of directed graphs and outage sets](../nodes/oracles/graph-checks.md)
+- Enables [Legal transfers and equilibrium bounds](../nodes/sea/pressure.md)
 - [Research index](../INDEX.md)

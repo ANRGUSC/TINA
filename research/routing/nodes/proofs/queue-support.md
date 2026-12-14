@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-rate-dual", "oracle-rate", "sea-epoch"]
-enables: []
+enables: ["proof-rate-frontier"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/queue_support.py", "command": "python scripts/experiments/queue_support.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -152,4 +152,5 @@ uniform bound on the number of posteriors.
 - Uses [One supporting line certifies a delivery floor](../sea/rate-dual.md)
 - Uses [Raising the delivery floor can reverse the cost ranking](../oracles/rate.md)
 - Uses [What one held relay command costs](../sea/epoch.md)
+- Enables [An exact finite optimizer for a required delivery rate](rate-frontier.md)
 - [Research index](../../INDEX.md)

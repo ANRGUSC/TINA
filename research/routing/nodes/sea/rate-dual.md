@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rate"]
-enables: ["proof-queue-support", "friction-rate", "proof-queue-rate"]
+enables: ["proof-queue-support", "friction-rate", "proof-queue-rate", "proof-rate-frontier", "proof-rate-special"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RateDual.lean", "theorems": ["Routing.RateDual.mix", "Routing.RateDual.mix_tight", "Routing.RateDual.infeasible", "Routing.RateDual.lower", "Routing.RateDual.pooled", "Routing.RateDual.equality", "Routing.RateDual.optimal", "Routing.RateDual.coin_mass", "Routing.RateDual.coin_floor", "Routing.RateDual.two_point"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -87,4 +87,6 @@ deterministic program remain specific to the routing problem.
 - Enables [How to price queue histories using the full mask posterior](../proofs/queue-support.md)
 - Enables [Can one lost admission pay for a skipped test?](../friction/rate.md)
 - Enables [The optimal queue sender has three operating regimes](../proofs/queue-rate.md)
+- Enables [An exact finite optimizer for a required delivery rate](../proofs/rate-frontier.md)
+- Enables [From packet transitions to two optimal private coins](../proofs/rate-special.md)
 - [Research index](../../INDEX.md)

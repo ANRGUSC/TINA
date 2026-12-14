@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-frozen", "sea-epoch"]
-enables: ["proof-efficiency", "anchor-rate", "proof-rate-frozen", "proof-fixed-rate", "proof-price-cross"]
+enables: ["proof-efficiency", "anchor-rate", "proof-rate-frozen", "proof-fixed-rate", "proof-price-cross", "proof-rate-special"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RatioFloor.lean", "theorems": ["Routing.RatioFloor.half", "Routing.RatioFloor.segment", "Routing.RatioFloor.failure_bound", "Routing.RatioFloor.ledger_total", "Routing.RatioFloor.pooled_floor", "Routing.RatioFloor.attained"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -73,4 +73,5 @@ The recency rule stays on the initially empty A, so it pays strictly more than $
 - Enables [Exact attempt costs at every frozen delivery floor](rate-frozen.md)
 - Enables [A higher delivery floor can reverse the winner at fixed persistence](fixed-rate.md)
 - Enables [A single price crossing below a critical delivery fraction](price-cross.md)
+- Enables [From packet transitions to two optimal private coins](rate-special.md)
 - [Research index](../../INDEX.md)

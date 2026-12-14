@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rate", "proof-epoch-memory", "sea-epoch", "proof-epoch-compare"]
-enables: []
+enables: ["proof-rate-frontier"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/held_support.py", "command": "python scripts/experiments/held_support.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -117,4 +117,5 @@ prefix alone. Omit the price for the cheapest delivery maximizer.
 - Uses [A finite controller can need arbitrarily old reports](../proofs/epoch-memory.md)
 - Uses [What one held relay command costs](../sea/epoch.md)
 - Uses [For these report ages, the fourth epoch changes the cost ranking](../proofs/compare.md)
+- Enables [An exact finite optimizer for a required delivery rate](../proofs/rate-frontier.md)
 - [Research index](../../INDEX.md)

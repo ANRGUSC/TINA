@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rate", "proof-segments", "proof-pooled-floor", "sea-epoch"]
-enables: ["oracle-rate"]
+enables: ["oracle-rate", "proof-rate-special"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rate_frozen.py", "command": "python scripts/experiments/rate_frozen.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -238,4 +238,5 @@ checks short horizons without assuming any frozen-policy structure.
 - Uses [Five halves is sharp only with at most one delivery](floor.md)
 - Uses [What one held relay command costs](../sea/epoch.md)
 - Enables [Raising the delivery floor can reverse the cost ranking](../oracles/rate.md)
+- Enables [From packet transitions to two optimal private coins](rate-special.md)
 - [Research index](../../INDEX.md)

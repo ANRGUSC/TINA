@@ -7,6 +7,7 @@
 - **Start here** · [How much traffic fits during an outage?](causeways/graphs.md)
 - **Start here** · [When does backpressure win on both metrics?](causeways/routing.md)
 - [Five paired traces](anchors/ANCHORS.md)
+- [Five mixed-age routing examples](anchors/controller.md)
 - [Five finite queue graphs](anchors/graphs.md)
 - [A route change has to beat the next admission](nodes/direct/first-hit.md)
 - [Compute the optimum without enumerating source subsets](nodes/direct/flow.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["sea-relays", "proof-feedback"]
-enables: ["oracle-search"]
+enables: ["oracle-search", "proof-many"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Relays.lean", "theorems": ["Relay.fresh_ratio", "Relay.lottery_bounds", "Relay.joint_cost", "Relay.joint_ratio", "Relay.lottery_joint_ratio", "Relay.fresh_lt_lottery_of_gt_capacity", "Relay.sharp_fair_ratio", "Relay.matches_fresh"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -45,4 +45,5 @@ successful deliveries in expectation while the expected failures are equal.
 - Uses [What can a sender know about the next relay?](../sea/relays.md)
 - Uses [Sharp delay thresholds with arbitrary later feedback](feedback.md)
 - Enables [Independent search over schedules and information sets](../oracles/search.md)
+- Enables [Two exact delay thresholds with arbitrary correlated outages](many-relays.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-saturation", "hybrid-recovery"]
-enables: ["refuted-early"]
+enables: ["refuted-early", "proof-programs"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Cycles.lean", "theorems": ["Pressure.episode_exists", "Pressure.Episode.endpoints", "Pressure.Episode.cold", "Pressure.Episode.warm", "Pressure.History.warm"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "anchors/scripts/graph_anchors.py", "command": "python anchors/scripts/graph_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -51,4 +51,5 @@ It treats penalties as fixed and requires each recovery to finish.
 - Uses [Exact storage before the first loss on a directed graph](saturation.md)
 - Uses [What wakes a held queue after interference clears?](../hybrid/recovery.md)
 - Enables [Arbitrary partial bursts and changing graphs always settle uniquely](../oracles/early.md)
+- Enables [Two runs determine every stable starting state](programs.md)
 - [Research index](../../INDEX.md)

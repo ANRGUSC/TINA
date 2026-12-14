@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["sea-relays"]
-enables: ["oracle-search", "proof-pooled", "causeway-routing", "hybrid-network", "open-attribution", "oracle-graphs"]
+enables: ["oracle-search", "proof-pooled", "causeway-routing", "hybrid-network", "open-attribution", "oracle-graphs", "proof-many"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/Delay.lean", "theorems": ["Relay.Delay.prefix_bound", "Relay.Delay.reveal_exact", "Relay.Delay.floor_attained", "Relay.Delay.retry_bound", "Relay.Delay.strict_of_drop", "Relay.Delay.both_iff", "Relay.Delay.pinned_iff", "Relay.Delay.five_then_reveal"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -55,4 +55,5 @@ These proofs do not impose a lower bound on CTP's $m$.
 - Enables [A paired diamond simulation with feedback on both sides](../hybrid/network.md)
 - Enables [Which mechanism explains the field advantage?](../friction/attribution.md)
 - Enables [Independent enumeration of directed graphs and outage sets](../oracles/graph-checks.md)
+- Enables [Two exact delay thresholds with arbitrary correlated outages](many-relays.md)
 - [Research index](../../INDEX.md)

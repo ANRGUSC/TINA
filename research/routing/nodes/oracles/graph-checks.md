@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["anchor-graphs", "sea-pressure", "proof-feedback"]
-enables: ["refuted-early"]
+enables: ["refuted-early", "proof-many", "proof-programs"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/graph_oracle.py", "command": "python scripts/experiments/graph_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -98,4 +98,6 @@ or time-varying outages can change the loss at fixed marginals.
 - Uses [Legal transfers and equilibrium bounds](../sea/pressure.md)
 - Uses [Sharp delay thresholds with arbitrary later feedback](../proofs/feedback.md)
 - Enables [Arbitrary partial bursts and changing graphs always settle uniquely](early.md)
+- Enables [Two exact delay thresholds with arbitrary correlated outages](../proofs/many-relays.md)
+- Enables [Two runs determine every stable starting state](../proofs/programs.md)
 - [Research index](../../INDEX.md)

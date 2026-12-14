@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["sea-pressure"]
-enables: ["proof-cycles"]
+enables: ["proof-cycles", "proof-walks"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Saturation.lean", "theorems": ["Pressure.Fill.mass_eq", "Pressure.burst_exists", "Pressure.peak_exists", "Pressure.base_exists", "Pressure.Peak.unique", "Pressure.Base.unique", "Pressure.Peak.saturated", "Pressure.Peak.burst", "Pressure.Peak.overflow", "Pressure.Base.recovery"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -56,4 +56,5 @@ The main results in [Saturation.lean](../../lean/Sea/Saturation.lean) are
 
 - Uses [Legal transfers and equilibrium bounds](../sea/pressure.md)
 - Enables [Every warm burst has the same service limit](cycles.md)
+- Enables [Two directed walks certify the storage at a vertex](walks.md)
 - [Research index](../../INDEX.md)

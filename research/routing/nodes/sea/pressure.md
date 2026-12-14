@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["anchor-graphs"]
-enables: ["oracle-graphs", "proof-saturation"]
+enables: ["oracle-graphs", "proof-saturation", "proof-ledger"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/OrderBounds.lean", "theorems": ["Pressure.stable_iff", "Pressure.Stable.joined", "Pressure.Stable.met", "Pressure.Step.upper", "Pressure.Step.lower", "Pressure.Run.upper", "Pressure.Run.lower"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Energy.lean", "theorems": ["Pressure.step_energy", "Pressure.walk_energy", "Pressure.settle_exists", "Pressure.run_mass", "Pressure.closed_count"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -53,4 +53,5 @@ oscillate. An arbitrary unstable start need not have a unique endpoint.
 - Uses [Five finite queue graphs](../../anchors/graphs.md)
 - Enables [Independent enumeration of directed graphs and outage sets](../oracles/graph-checks.md)
 - Enables [Exact storage before the first loss on a directed graph](../proofs/saturation.md)
+- Enables [Account for every attempt on arbitrary directed walks](../proofs/ledger.md)
 - [Research index](../../INDEX.md)

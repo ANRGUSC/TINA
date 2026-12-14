@@ -119,3 +119,11 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover every stable input from two extremal probes, even for an arbitrary sequence of sources and exit sets | 5+5+5−1 = 14 | S1 | 2 |
 | Express service in terms of shortest distances, including the marginal value of another slot per node | 5+5+5−1 = 14 | S1 | 3 |
 | Determine whether a single added slot can unblock an unbounded amount of service and prove monotonicity | 5+4+5−1 = 13 | SD | 2 |
+
+### Multi-source extension after the endpoint theorem
+
+| Candidate | Score | Route | Budget |
+|---|---|---|---:|
+| Every subset of sources obeys a common saturation bound. Test submodularity and greedy priority schedules. | 5+5+5−1 = 14 | S1 | 3 |
+| Generalize the original BCP gradient example to arbitrary timed offers and temporary service restrictions | 5+5+5−1 = 14 | S1 | 2 |
+| Exact feasible integer demands under adversarial transfer order, with adaptive selection of the next source | 5+5+5−1 = 14 | S1 | 3 |

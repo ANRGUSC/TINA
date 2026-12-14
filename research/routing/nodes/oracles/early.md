@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["oracle-graphs", "proof-cycles"]
-enables: []
+enables: ["proof-programs"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/graph_oracle.py", "command": "python scripts/experiments/graph_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -34,4 +34,5 @@ of graph enables a previously unavailable transfer.
 
 - Uses [Independent enumeration of directed graphs and outage sets](graph-checks.md)
 - Uses [Every warm burst has the same service limit](../proofs/cycles.md)
+- Enables [Two runs determine every stable starting state](../proofs/programs.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["hybrid-network", "hybrid-recovery"]
-enables: ["open-attribution", "oracle-cold"]
+enables: ["open-attribution", "oracle-cold", "proof-ledger"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/Accounting.lean", "theorems": ["Diamond.balance", "Diamond.window", "Diamond.flush", "Diamond.budget"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/endpoints.py", "command": "python scripts/experiments/endpoints.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -64,4 +64,5 @@ exits at block 64 and age zero, pressure versus zero-margin tree saves
 - Uses [What wakes a held queue after interference clears?](../hybrid/recovery.md)
 - Enables [Which mechanism explains the field advantage?](../friction/attribution.md)
 - Enables [Independent build and reader review](../oracles/cold-read.md)
+- Enables [Account for every attempt on arbitrary directed walks](ledger.md)
 - [Research index](../../INDEX.md)

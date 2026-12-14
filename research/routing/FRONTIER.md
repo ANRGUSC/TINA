@@ -204,3 +204,22 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+## Cycle 3 selections for general controllers
+
+A remote node can optimize over every path and exploit the known
+interference law. The question is what it can infer before its decisions
+take effect. The next tests extend earlier items 1, 4 and 6 and the
+[observation comparison](nodes/sea/information.md) to unequal timestamps.
+The priorities below use the same four-component rubric.
+
+| Test | Score | Route | Budget |
+|---|---|---|---:|
+| Timestamped telemetry, control distances and the last usable sample | 5+5+5−1 = 14 | S1 | 3 |
+| Finite observation classes, universal routing cost and strict value of local information | 5+5+5−1 = 14 | S1 | 3 |
+| Exact hidden-state prediction error at each age, including fresh correlated measurements | 5+5+5−1 = 14 | S1 | 3 |
+| Transfer the error floor to finite drops and attempts on a congested cut | 5+5+5−1 = 14 | S1 | 3 |
+| Optimal packet decisions and exact state enumeration against a local ACK rule | 5+5+4−1 = 13 | SD | 2 |
+| Posterior path prices, delayed edge use and geometry of competing paths | 5+4+5−1 = 13 | SD + S1 | 2 |
+| How much can a few returning acknowledgments reveal under joint shocks? | 5+4+5−1 = 13 | SD | 2 |
+| Attack scalar age rules, hidden-state leakage and universal dominance claims | 5+4+5−1 = 13 | S3 | 2 |

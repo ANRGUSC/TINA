@@ -80,6 +80,7 @@
 - [Two runs determine every stable starting state](nodes/proofs/programs.md)
 - [When remembering the last exit test is optimal](nodes/proofs/queue-epochs.md)
 - [Usable storage is a coverage function of the sources](nodes/proofs/rank.md)
+- [Exact queue loss and its limit under rare redraws](nodes/proofs/rare-local.md)
 - [Is it worth changing routes for a single hold?](nodes/proofs/reconfigure.md)
 - [Measure the cost of refusing before queues settle](nodes/proofs/residual.md)
 - [Which future reviews change the decision now?](nodes/proofs/review.md)

@@ -97,3 +97,17 @@ as a regression test.
 | History under independent fair interference | 14 | 2 | [Equal laws](nodes/sea/information.md) |
 | Arbitrary capacities and Markov flips | 13 | 2 | [Complete ordering](nodes/proofs/general-order.md) |
 | Held packets and recovery probes | 13 | 2 | [Recovery](nodes/hybrid/recovery.md) |
+
+## Cycle 2 admissions for graph generalization
+
+For this cycle, the main question is which routing bounds hold independently of topology or policy. Scores add unification, blocker removal and falsifiability, then subtract redundancy. Each component is 1 to 5. The admission threshold is 11.
+
+| Candidate | Score | Route | Budget |
+|---|---|---|---:|
+| Saturation, recovery and repeated service on any finite directed graph | 5+5+5−1 = 14 | S1 | 3 |
+| Delayed choices with arbitrary correlated outages and heterogeneous capacities | 5+5+5−1 = 14 | S1 | 3 |
+| A family with an unbounded gap on both metrics | 5+4+5−1 = 13 | SD | 2 |
+| Remove the time separation and admission guarantees | 4+5+5−1 = 13 | SD | 2 |
+| Work accounting with cycles, detours and arbitrary graph distances | 5+4+5−2 = 12 | S1 | 2 |
+
+Keep the original models and the complete drain as special benchmarks. Separate a capacity guard at the receiver from sending into a full relay and losing the packet after an acknowledgment.

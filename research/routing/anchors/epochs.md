@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-persistence"]
-enables: []
+enables: ["sea-epoch", "sea-renewal"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/epoch_anchors.py", "command": "python anchors/scripts/epoch_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -119,4 +119,6 @@ Run [epoch_anchors.py](scripts/epoch_anchors.py) with Python 3. It emits exact J
 ## Connected nodes
 
 - Uses [Three sharp crossings on the same three-relay graph](../nodes/proofs/persistence.md)
+- Enables [What one held relay command costs](../nodes/sea/epoch.md)
+- Enables [One copy inequality and one redraw inequality control every horizon](../nodes/sea/renewal.md)
 - [Research index](../INDEX.md)

@@ -78,10 +78,12 @@
 - [Two directed walks certify the storage at a vertex](nodes/proofs/walks.md)
 - [How a missed slot becomes a loss](nodes/sea/capacity.md)
 - [What is a complete transcript worth?](nodes/sea/decisions.md)
+- [What one held relay command costs](nodes/sea/epoch.md)
 - [Prediction at the age of actual use](nodes/sea/forecast.md)
 - [Two limits on information advantages](nodes/sea/information.md)
 - [Legal transfers and equilibrium bounds](nodes/sea/pressure.md)
 - [What can a sender know about the next relay?](nodes/sea/relays.md)
+- [One copy inequality and one redraw inequality control every horizon](nodes/sea/renewal.md)
 - [Which measurements can influence this command?](nodes/sea/telemetry.md)
 
 ## Refuted

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-queue-epochs", "proof-frozen", "sea-renewal-flags", "sea-odds"]
-enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency", "anchor-rare", "proof-rare-general", "oracle-rare", "proof-equal", "proof-rare-held", "proof-rare-law", "proof-growing", "hybrid-bracket", "proof-slow"]
+enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency", "anchor-rare", "proof-rare-general", "oracle-rare", "proof-equal", "proof-rare-held", "proof-rare-law", "proof-growing", "hybrid-bracket", "proof-slow", "proof-held-rate"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/segments.py", "command": "python scripts/experiments/segments.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -488,4 +488,5 @@ distribution and any bounded one-step expected cost.
 - Enables [How the crossing moves when reporting delays grow with the horizon](growing.md)
 - Enables [A certified interval for the scaled crossing](../hybrid/bracket.md)
 - Enables [An old third report can move the limiting crossing](slow.md)
+- Enables [The least pooled cost of a held route at a delivery floor](held-rate.md)
 - [Research index](../../INDEX.md)

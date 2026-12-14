@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-epoch", "sea-renewal"]
-enables: ["proof-frozen", "proof-queue-epochs", "hybrid-standby"]
+enables: ["proof-frozen", "proof-queue-epochs", "hybrid-standby", "sea-price-probe"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Three.lean", "theorems": ["Routing.Three.eta", "Routing.Three.mass", "Routing.Three.repeat_bound", "Routing.Three.draw_bound", "Routing.Three.miss_total", "Routing.Three.first_total", "Routing.Three.held_bounds", "Routing.Three.held_first", "Routing.Three.Sender.faithful", "Routing.Three.Sender.copy", "Routing.Three.Sender.fresh", "Routing.Three.Sender.blind", "Routing.Three.Sender.certificate", "Routing.Three.fixed_checked"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -31,4 +31,5 @@ The fixed A, B, C priority sender satisfies these conditions by `fixed_checked`.
 - Enables [How many offers make a frozen report useful?](../proofs/frozen.md)
 - Enables [When remembering the last exit test is optimal](../proofs/queue-epochs.md)
 - Enables [Why waiting on C minimizes the mean cost of leaving a dead mask](../hybrid/standby.md)
+- Enables [What the next queue test does to a price bound](price-probe.md)
 - [Research index](../../INDEX.md)

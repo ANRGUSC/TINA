@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["direct-relay-hold", "proof-pooled-floor", "sea-epoch"]
-enables: ["direct-held-support", "sea-rate-general"]
+enables: ["direct-held-support", "sea-rate-general", "proof-held-rate", "sea-rate-dual"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/rate_anchors.py", "command": "python anchors/scripts/rate_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -129,4 +129,6 @@ $y$ suffices. These finite tests make no assumption about later horizons.
 - Uses [What one held relay command costs](../nodes/sea/epoch.md)
 - Enables [How much an extra held delivery costs](../nodes/direct/held-support.md)
 - Enables [A limiting delivery and transmission region on finite networks](../nodes/sea/rate-general.md)
+- Enables [The least pooled cost of a held route at a delivery floor](../nodes/proofs/held-rate.md)
+- Enables [One supporting line certifies a delivery floor](../nodes/sea/rate-dual.md)
 - [Research index](../INDEX.md)

@@ -27,6 +27,7 @@ import Sea.Frozen
 import Sea.Geometry
 import Sea.Graded
 import Sea.Greedy
+import Sea.HeldRate
 import Sea.Information
 import Sea.Interruptions
 import Sea.Lanes
@@ -59,7 +60,9 @@ import Sea.RareLaw
 import Sea.RareLocal
 import Sea.RareReports
 import Sea.RareResidual
+import Sea.RateDual
 import Sea.RateGeneral
+import Sea.RateProbe
 import Sea.RatioFloor
 import Sea.Recency
 import Sea.Reconfigure

@@ -1,19 +1,21 @@
 {
-  "cycle": 1,
+  "cycle": 2,
   "state": "S9",
   "as_of": "2026-12-14",
   "repository": "ANRGUSC/TINA",
-  "base": "fb39d6f615e823e8fa8d620932bdaad3f6a18ab7",
+  "base": "d6c0bee283e0f62cb78d18c188b11077a98eeb00",
   "branch": "research/finite-queue-routing",
-  "reviewed_commit": "7fe472338d8aed36c941f1b750570202fa889d7b",
-  "causeway": "causeways/routing.md",
+  "reviewed_commit": "aa5d59f8cff5e9217653b74d698f36482be6b153",
+  "reviewed_tree": "40307f213bdb8a32ddc81c7df3369ea9338f1412",
+  "causeway": "causeways/graphs.md",
+  "prior_causeway": "causeways/routing.md",
   "verification": ".rising-sea/verification.json",
   "replay": "python3 scripts/verify.py --clean",
   "open_proof_gaps": [],
   "active_branches": [],
   "paused_at_cycle_boundary": true,
   "resume_at": "S0",
-  "resume_with": "recovery-across-outages",
+  "resume_with": "service-before-deadline",
   "rubric": [
     "unification",
     "blocker_removal",
@@ -24,7 +26,7 @@
   "frontier": [
     {
       "rank": 1,
-      "id": "recovery-across-outages",
+      "id": "service-before-deadline",
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "components": [
@@ -35,16 +37,21 @@
       ],
       "score": 14,
       "depends_on": [
+        "proof-residual",
+        "proof-timing",
+        "proof-line",
+        "proof-ledger",
+        "hybrid-paths",
         "hybrid-recovery",
-        "proof-storage",
-        "proof-work"
+        "hybrid-network",
+        "open-attribution"
       ],
       "status": "open"
     },
     {
       "rank": 2,
-      "id": "effective-information-delay",
-      "next_state": "SD",
+      "id": "precommitted-order",
+      "next_state": "SD + S1",
       "branch_budget_remaining": 2,
       "components": [
         5,
@@ -54,51 +61,90 @@
       ],
       "score": 13,
       "depends_on": [
-        "proof-feedback",
-        "hybrid-estimator"
+        "proof-fixed",
+        "proof-bipartite",
+        "refuted-word"
       ],
       "status": "open"
     },
     {
       "rank": 3,
-      "id": "shared-airtime",
+      "id": "flow-refinement",
       "next_state": "S1",
-      "branch_budget_remaining": 3,
+      "branch_budget_remaining": 2,
       "components": [
         5,
-        5,
         4,
+        5,
         1
       ],
       "score": 13,
       "depends_on": [
-        "proof-one-queue",
-        "proof-work"
+        "direct-flow",
+        "proof-admission",
+        "proof-deficit"
       ],
       "status": "open"
     },
     {
       "rank": 4,
-      "id": "protocol-fidelity",
+      "id": "correlated-ack-policies",
       "next_state": "SD",
       "branch_budget_remaining": 2,
       "components": [
         5,
-        5,
-        3,
+        4,
+        4,
         1
       ],
       "score": 12,
       "depends_on": [
-        "open-attribution",
-        "hybrid-network"
+        "proof-many",
+        "proof-feedback"
       ],
       "status": "open"
     },
     {
       "rank": 5,
-      "id": "asymmetric-delayed-cost",
+      "id": "online-priority",
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "components": [
+        5,
+        4,
+        4,
+        1
+      ],
+      "score": 12,
+      "depends_on": [
+        "proof-priority",
+        "oracle-priority"
+      ],
+      "status": "open"
+    },
+    {
+      "rank": 6,
+      "id": "stale-guarded-transfers",
       "next_state": "S1",
+      "branch_budget_remaining": 3,
+      "components": [
+        4,
+        4,
+        5,
+        2
+      ],
+      "score": 11,
+      "depends_on": [
+        "proof-interruptions",
+        "sea-pressure",
+        "hybrid-estimator"
+      ],
+      "status": "open"
+    },
+    {
+      "rank": 7,
+      "id": "asymmetric-delayed-cost",
+      "next_state": "SD",
       "branch_budget_remaining": 2,
       "components": [
         4,
@@ -109,7 +155,8 @@
       "score": 11,
       "depends_on": [
         "proof-pooled",
-        "proof-feedback"
+        "proof-feedback",
+        "proof-many"
       ],
       "status": "open"
     }
@@ -119,6 +166,16 @@
       "path": "anchors/ANCHORS.md",
       "status": "verified",
       "branch_budget_remaining": 2
+    },
+    "anchor-graphs": {
+      "path": "anchors/graphs.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "causeway-graphs": {
+      "path": "causeways/graphs.md",
+      "status": "verified",
+      "branch_budget_remaining": null
     },
     "causeway-routing": {
       "path": "causeways/routing.md",
@@ -130,6 +187,16 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "direct-flow": {
+      "path": "nodes/direct/flow.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "direct-plan": {
+      "path": "nodes/direct/plan.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "hybrid-estimator": {
       "path": "nodes/hybrid/estimator.md",
       "status": "verified",
@@ -137,6 +204,11 @@
     },
     "hybrid-network": {
       "path": "nodes/hybrid/network.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "hybrid-paths": {
+      "path": "nodes/hybrid/path-checks.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },
@@ -155,6 +227,36 @@
       "status": "verified",
       "branch_budget_remaining": null
     },
+    "oracle-distance": {
+      "path": "nodes/oracles/geometry.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "oracle-fixed": {
+      "path": "nodes/oracles/fixed.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "oracle-graph-review": {
+      "path": "nodes/oracles/graph-audit.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
+    "oracle-graphs": {
+      "path": "nodes/oracles/graph-checks.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "oracle-multi": {
+      "path": "nodes/oracles/multi.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "oracle-priority": {
+      "path": "nodes/oracles/priority.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "oracle-recovery": {
       "path": "nodes/oracles/recovery.md",
       "status": "verified",
@@ -165,8 +267,43 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "proof-admission": {
+      "path": "nodes/proofs/admission.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-bipartite": {
+      "path": "nodes/proofs/hall.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-capacity-jump": {
+      "path": "nodes/proofs/bottleneck.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-cycles": {
+      "path": "nodes/proofs/cycles.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-deficit": {
+      "path": "nodes/proofs/deficit.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-distance": {
+      "path": "nodes/proofs/distance.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "proof-feedback": {
       "path": "nodes/proofs/feedback.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-fixed": {
+      "path": "nodes/proofs/fixed-order.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },
@@ -174,6 +311,36 @@
       "path": "nodes/proofs/flips.md",
       "status": "verified",
       "branch_budget_remaining": 2
+    },
+    "proof-geometry": {
+      "path": "nodes/proofs/geometry.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-graph-cases": {
+      "path": "nodes/proofs/graph-cases.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-interruptions": {
+      "path": "nodes/proofs/interruptions.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-ledger": {
+      "path": "nodes/proofs/ledger.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-line": {
+      "path": "nodes/proofs/line.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-many": {
+      "path": "nodes/proofs/many-relays.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
     },
     "proof-one-queue": {
       "path": "nodes/proofs/one-queue.md",
@@ -190,8 +357,43 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "proof-priority": {
+      "path": "nodes/proofs/priority.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-programs": {
+      "path": "nodes/proofs/programs.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-rank": {
+      "path": "nodes/proofs/rank.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-residual": {
+      "path": "nodes/proofs/residual.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-saturation": {
+      "path": "nodes/proofs/saturation.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
     "proof-storage": {
       "path": "nodes/proofs/storage.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-timing": {
+      "path": "nodes/proofs/timing.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-walks": {
+      "path": "nodes/proofs/walks.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },
@@ -205,8 +407,18 @@
       "status": "refuted",
       "branch_budget_remaining": 2
     },
+    "refuted-early": {
+      "path": "nodes/oracles/early.md",
+      "status": "refuted",
+      "branch_budget_remaining": 2
+    },
     "refuted-volatility": {
       "path": "nodes/oracles/volatility.md",
+      "status": "refuted",
+      "branch_budget_remaining": 2
+    },
+    "refuted-word": {
+      "path": "nodes/friction/fixed.md",
       "status": "refuted",
       "branch_budget_remaining": 2
     },
@@ -219,6 +431,11 @@
       "path": "nodes/sea/information.md",
       "status": "verified",
       "branch_budget_remaining": 2
+    },
+    "sea-pressure": {
+      "path": "nodes/sea/pressure.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
     },
     "sea-relays": {
       "path": "nodes/sea/relays.md",

@@ -34,6 +34,13 @@ the cold and warm triangle, the two tandem endpoints and the frozen
 line comparator. The review checks the correspondence of the guide to
 these models. It does not validate radio traces or a TinyOS implementation.
 
+For the main interfaces see [Geometry](../../lean/Sea/Geometry.lean),
+[Residual](../../lean/Sea/Residual.lean) and
+[Separation](../../lean/Causeway/Separation.lean). Reproduce the
+[examples](../../anchors/scripts/graph_anchors.py),
+[50-source calculation](../../scripts/flowplan.py) and
+[FIFO replay](../../scripts/experiments/paths.py) independently.
+
 ## Connected nodes
 
 - Uses [How much traffic fits during an outage?](../../causeways/graphs.md)

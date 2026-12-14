@@ -1,16 +1,81 @@
 # Next research questions
 
-[Main result](README.md) · [Research index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
+[Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
 
-**The next test should carry queued packets and estimates through two outages.**
-The complete drain in the finite burst proofs is an explicit assumption.
-A pressure rule may never send the last few packets by itself. This matters
-most at low load, when no arrival will trigger another transmission.
+**How much useful transmission time is enough to keep the advantage?**
+On a line, the delivery gap is unbounded with a full recovery period,
+yet it vanishes in the short-window controls. On arbitrary graphs the
+[retry correction](nodes/proofs/residual.md) measures how much reachable
+space a fast burst left unused. The next step is to predict this term
+before observing the endpoint.
 
-Each score adds unification, blocker removal and falsifiability, then
-subtracts redundancy. Each component ranges from 1 to 5. The admission
-threshold is 11. Budget counts permitted revisions of an abstraction.
-All five questions are open. No checked theorem has outstanding proof gaps.
+## Ranked next experiments
+
+Score adds unification, blocker removal and falsifiability, then subtracts
+redundancy. Each ranges from 1 to 5. The admission threshold is 11.
+Budget counts allowed revisions to the abstraction. All seven items below
+are open. No checked result has a pending proof obligation.
+
+| Rank | Test and starting point | Score | Next route | Budget |
+|---:|---|---|---|---:|
+| 1 | Derive a service or deadline bound for early refusals. Compare two outages on a shared channel, carrying residents, deadlines and link estimates. Charge probes and retries. [H11–H12, H16, H21, H23–H24](HOOKS.md) | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | Can the best source order chosen in advance always guarantee a fraction $1/2+\epsilon$ of the adaptive optimum for some fixed $\epsilon>0$? [Fixed order](nodes/proofs/fixed-order.md) | 5+5+4−1 = 13 | SD + S1 | 2 each |
+| 3 | Prove that the [flow planner](nodes/direct/flow.md) selects a safe source without enumerating tight groups. Connect a verified residual-network certificate to the admission theorem. | 5+4+5−1 = 13 | S1 | 2 |
+| 4 | Replace a certified live relay with actual ACK observations. Do equal marginal outage probabilities still give equal optimal losses? [Multiple relays](nodes/proofs/many-relays.md) | 5+4+4−1 = 12 | SD | 2 |
+| 5 | Bound priority loss when future demand is unknown, and distinguish admitted value from delivered value under FIFO and LIFO. [Finite priorities](nodes/proofs/priority.md) | 5+4+4−1 = 12 | SD | 2 |
+| 6 | Do disjoint simultaneous transfers preserve the serial bounds under stale reports with a margin for estimation error? [Interruptions](nodes/proofs/interruptions.md) | 4+4+5−2 = 11 | S1 | 3 |
+| 7 | What is the optimal delayed pooled cost for each asymmetric two-relay prior? [Earlier lower bound](nodes/proofs/pooled.md) | 4+4+5−2 = 11 | SD | 2 |
+
+### What could overturn a candidate result?
+
+1. Change only the live-frame budget on the [line](nodes/hybrid/path-checks.md)
+   and [diamond](nodes/hybrid/network.md). Compare cumulative departures
+   with current-batch IDs. Try to reverse delivery and attempt rankings
+   independently. Compare local-only readiness on the delayed fork with
+   downstream progress. A full source can have no legal outgoing move
+   while its receiver still has work.
+2. On [incidence graphs](nodes/proofs/hall.md) minimize over relaxation
+   outcomes for each word, then maximize over words. A family approaching
+   half even after that maximization defeats any uniform improvement.
+   The [triangle](nodes/friction/fixed.md) only rules out a guarantee of one.
+3. Search for an unmarked source whose residual neighborhood reaches a
+   tight group excluding it. Replay any witness using [the subset planner](nodes/direct/plan.md).
+   The Python search already scales beyond subset enumeration. The open
+   task is to prove its algorithmic refinement in Lean.
+4. Pair correlated laws with identical marginals on three or four relays.
+   Enumerate causal policies after each ACK. Compare losses and pooled
+   cost after the first try to identify the value of the next bit.
+5. Give two sources access to just one shared slot. Hide a later
+   high-value request until a low-value one is admitted. Test priorities
+   with and without packet replacement.
+6. On the fork and cycle, seek a guarded move that violates the pressure
+   condition on current queues or a permanent stall after reports refresh.
+7. Enumerate the first-cycle candidate policies below. A better interior
+   mixture than both endpoints would refute the cost conjecture.
+
+## What the second cycle resolved
+
+The [graph guide](causeways/graphs.md) covers exact saturation, gated
+recovery, topology, optimal admission, fixed-order and early refusal
+bounds. The [two-run law](nodes/proofs/programs.md) handles arbitrary
+saturated programs with fixed internal constraints. The [ledger](nodes/proofs/ledger.md)
+accounts for detours and the [line](nodes/proofs/line.md) separates
+both metrics. The [planner](nodes/direct/flow.md) implements the
+subset calculation with a grouped flow. The Lean results stop at the
+mathematical admission and selection statements.
+
+Complete recovery with a fixed pressure gate is settled at the level
+of queue counts. Active estimator evolution and bounded airtime remain
+open. The [new relay thresholds](nodes/proofs/many-relays.md) settle when
+strict improvement is inevitable in that model. The exact best delayed
+cost for every asymmetric instance is a more detailed question.
+
+## Earlier candidate tests and scores
+
+The following first-cycle entries are retained as the original research
+record. Rows 1–4 now feed the service, observation and stale-report
+questions above. Row 5 remains a separate refinement at its original
+score.
 
 | Rank | Question | Score | Route | Budget |
 |---:|---|---|---|---:|
@@ -20,7 +85,7 @@ All five questions are open. No checked theorem has outstanding proof gaps.
 | 4 | Which modeled decisions match the packet-level implementations? | 5+5+3−1 = 12 | SD | 2 |
 | 5 | What is the optimal pooled cost with asymmetric priors and delayed feedback? | 4+4+5−2 = 11 | S1 | 2 |
 
-## Tests that could change the answer
+### Original tests for those five questions
 
 1. **Recovery.** Compose two outages using [H1 and H7–H8](HOOKS.md).
    Preserve data, virtual backlog and estimator state between episodes.
@@ -57,7 +122,7 @@ throughout the revealed suffix. Check the two endpoint plans $y=0,h$
 by enumeration, then try to prove that the smaller pooled cost is
 optimal even with private randomization. This is a conjecture.
 
-## Paired test design for questions 2–4
+### First-cycle paired test design for questions 2–4
 
 Freeze two predictions from the [archive](scripts/experiments/network-results.json)
 before collecting held-out data. At block size one and zero report age

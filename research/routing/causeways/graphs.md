@@ -36,7 +36,8 @@ The [earlier tandem replay](../scripts/experiments/tandem.py) uses
 an ungated final drain and counts all 20 residents as deliveries.
 Here the ordinary pressure gates stay active.
 
-Run `python3 anchors/scripts/graph_anchors.py` from `research/routing`.
+Run the [five examples](../anchors/scripts/graph_anchors.py) with
+`python3 anchors/scripts/graph_anchors.py` from `research/routing`.
 [GraphCases.lean](../lean/Causeway/GraphCases.lean) proves the profiles,
 counts and repeatability for this tandem (`tandem_counts`), a diamond,
 a directed cycle and two networks differing by one queue slot.
@@ -140,7 +141,8 @@ why the information suffices.
 [Admission.lean](../lean/Sea/Admission.lean) proves the adaptive step,
 [Deficit.lean](../lean/Sea/Deficit.lean) proves sharpness, and
 [Geometry.lean](../lean/Sea/Geometry.lean) joins admission to recovery
-in `warm_optimum`. Run `python3 scripts/plan.py` and then add `--reverse`.
+in `warm_optimum`. Run the [small planner](../scripts/plan.py) with
+`python3 scripts/plan.py` and then add `--reverse`.
 The warm triangle admits two per source in both runs with different
 source orders. The [cold triangle](../scripts/experiments/multisource.py)
 starts empty with three requests per source. None of its 1,680 fixed
@@ -225,7 +227,7 @@ feedback or usable service, with losses classified by where they occur.
 ## Reproduce
 
 Use Python 3.12 and Lean 4.19.0 from `research/routing`.
-Run `python3 scripts/verify.py --clean`. For the proof checks alone,
+Run the [full check](../scripts/verify.py) with `python3 scripts/verify.py --clean`. For the proof checks alone,
 run `lake build` and `lake env lean -DwarningAsError=true Audit/All.lean`
 from `lean`.
 

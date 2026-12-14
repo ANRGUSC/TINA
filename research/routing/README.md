@@ -50,8 +50,8 @@ can attain maximum count and maximum admitted value together.
   requests, while adaptive order does.
 * **Fast arrivals.** Without time for transfers, [one source can admit one
   instead of arbitrarily many](nodes/proofs/timing.md). If $A$ requests
-  were accepted and $r$ rejected requests could fit on a single retry
-  each after settling, [the optimum is at most $2A+r$](nodes/proofs/residual.md).
+  were accepted and $r$ is the maximum number of rejected requests that
+  fit on one retry each in adaptive order after settling, [the optimum is at most $2A+r$](nodes/proofs/residual.md).
 * **Intermittent service.** From $B$, [arbitrary pauses and temporary
   restrictions](nodes/proofs/interruptions.md) preserve the return to $B$
   and the count of accepted arrivals over complete recovery, even when

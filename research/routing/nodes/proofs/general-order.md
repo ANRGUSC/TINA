@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-flips", "oracle-search"]
-enables: ["sea-information"]
+enables: ["sea-information", "causeway-routing", "hybrid-network"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Order.lean", "theorems": ["Routing.Markov.excess_order", "Routing.Markov.capacity_crossover", "Routing.Markov.capacity_pooled_order", "Routing.Markov.capacity_no_drops", "Routing.Markov.two_slot_drops_eq", "Routing.Markov.one_slot_eq"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -50,4 +50,6 @@ policy follows from a comparison of these two controllers.
 - Uses [A causal switch can chase yesterday’s good link](flips.md)
 - Uses [Independent search over schedules and information sets](../oracles/search.md)
 - Enables [Two limits on information advantages](../sea/information.md)
+- Enables [When does backpressure win on both metrics?](../../causeways/routing.md)
+- Enables [A paired diamond simulation with feedback on both sides](../hybrid/network.md)
 - [Research index](../../INDEX.md)

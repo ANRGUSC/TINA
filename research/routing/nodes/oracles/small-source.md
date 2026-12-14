@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-storage"]
-enables: []
+enables: ["causeway-routing"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/Storage.lean", "theorems": ["Tandem.small_source"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tandem.py", "command": "python scripts/experiments/tandem.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -33,4 +33,5 @@ loss. This verifies the numerical boundary and preserves the counterexample.
 ## Connected nodes
 
 - Uses [How much storage can backpressure actually use?](../proofs/storage.md)
+- Enables [When does backpressure win on both metrics?](../../causeways/routing.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["direct-bypass"]
-enables: ["hybrid-recovery"]
+enables: ["hybrid-recovery", "hybrid-network"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/Estimator.lean", "theorems": ["Routing.Estimator.consistent", "Routing.Estimator.pressure_trace", "Routing.Estimator.tree_trace", "Routing.Estimator.live_feedback", "Routing.Estimator.remove_margin"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -55,4 +55,5 @@ or timer sequence has been inferred from those parameters.
 
 - Uses [A route change has to beat the next admission](../direct/first-hit.md)
 - Enables [What wakes a held queue after interference clears?](recovery.md)
+- Enables [A paired diamond simulation with feedback on both sides](network.md)
 - [Research index](../../INDEX.md)

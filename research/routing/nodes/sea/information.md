@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["sea-capacity", "proof-order"]
-enables: ["hybrid-recovery"]
+enables: ["hybrid-recovery", "causeway-routing"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Information.lean", "theorems": ["Routing.Information.distribution", "Routing.Information.normalizer", "Routing.Information.no_history_advantage", "Routing.Information.metrics_tie", "Observation.simulation", "Observation.retain_live"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -54,4 +54,5 @@ cost charged for gathering the additional information matters.
 - Uses [How a missed slot becomes a loss](capacity.md)
 - Uses [The flip threshold survives every finite buffer size](../proofs/general-order.md)
 - Enables [What wakes a held queue after interference clears?](../hybrid/recovery.md)
+- Enables [When does backpressure win on both metrics?](../../causeways/routing.md)
 - [Research index](../../INDEX.md)

@@ -4,9 +4,11 @@
 
 ## Verified
 
+- **Start here** · [When does backpressure win on both metrics?](causeways/routing.md)
 - [Five paired traces](anchors/ANCHORS.md)
 - [A route change has to beat the next admission](nodes/direct/first-hit.md)
 - [Deriving a reaction lag from live link feedback](nodes/hybrid/estimator.md)
+- [A paired diamond simulation with feedback on both sides](nodes/hybrid/network.md)
 - [What wakes a held queue after interference clears?](nodes/hybrid/recovery.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)

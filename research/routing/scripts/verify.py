@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Clean build, axiom audit, independent experiments and graph validation."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+from validate_graph import lean_source, validate
+
+ROOT = Path(__file__).resolve().parents[1]
+LEAN = ROOT / "lean"
+ALLOW = {"propext", "Classical.choice", "Quot.sound"}
+SCRIPTS = ["anchors/scripts/anchors.py", "scripts/experiments/falsify.py",
+           "scripts/experiments/tandem.py", "scripts/experiments/estimator.py",
+           "scripts/experiments/network.py --check"]
+
+
+def run(args, cwd=ROOT):
+    print("+", *args, file=sys.stderr, flush=True)
+    result = subprocess.run(args, cwd=cwd, text=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if result.returncode:
+        raise SystemExit(result.stdout)
+    return result.stdout
+
+
+def check_proofs(clean):
+    if clean:
+        run(["lake", "clean"], LEAN)
+    version = run(["lake", "env", "lean", "--version"], LEAN).strip()
+    expected = (LEAN / "lean-toolchain").read_text().strip().split(":v")[-1]
+    if f"version {expected}," not in version:
+        raise SystemExit("Unexpected toolchain " + version)
+    result = run(["lake", "build"], LEAN)
+    if "warning:" in result.lower():
+        raise SystemExit(result)
+    code = [p for p in LEAN.rglob("*.lean") if ".lake" not in p.parts]
+    for path in code:
+        if re.search(r"\b(sorry|admit|axiom|native_decide|sorryAx)\b", lean_source(path)):
+            raise SystemExit(f"Unchecked declaration or tactic in {path}")
+    audit = LEAN / "Audit" / "All.lean"
+    targets = re.findall(r"^#print axioms (\S+)", audit.read_text(), re.M)
+    count = sum(len(re.findall(r"^(?:@\[.*?\] )?(?:theorem|lemma)\s",
+                               lean_source(p), re.M)) for p in code)
+    if not count or len(targets) != count or len(set(targets)) != count:
+        raise SystemExit("Audit list must cover all public theorem declarations")
+    output = run(["lake", "env", "lean", "-DwarningAsError=true", "Audit/All.lean"], LEAN)
+    used = set()
+    for name in targets:
+        match = re.search("'" + re.escape(name) +
+                          r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",
+                          output)
+        if not match:
+            raise SystemExit("Missing audit for " + name)
+        axioms = {x.strip() for x in (match[1] or "").split(",")} - {""}
+        if axioms - ALLOW:
+            raise SystemExit(f"{name} has unexpected axioms {axioms - ALLOW}")
+        used |= axioms
+    return dict(version=version, audited=count, axioms=sorted(used), placeholders=0)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--clean", action="store_true", help="remove local Lake build cache first")
+    args = parser.parse_args()
+    if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
+        raise SystemExit("Enable Python assertions")
+    report = {"lean": check_proofs(args.clean), "experiments": {}}
+    for entry in SCRIPTS:
+        output = run([sys.executable, *entry.split()])
+        if "--check" in entry:
+            if "PASS:" not in output:
+                raise SystemExit(output)
+            evidence = (ROOT / "scripts/experiments/network-results.json").read_bytes()
+        else:
+            evidence = json.dumps(json.loads(output), sort_keys=True).encode()
+        report["experiments"][entry] = hashlib.sha256(evidence).hexdigest()
+    report["graph"] = validate()
+    report["status"] = "pass"
+    print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

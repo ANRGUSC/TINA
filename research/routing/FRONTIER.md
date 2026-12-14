@@ -2,7 +2,22 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
 
-## Cycle six · How many attempts buy a useful delivery rate?
+## Cycle six · Which policies buy the required delivery fraction at least pooled cost?
+
+Score unification, blocker removal and falsifiability from 1 to 5, then
+subtract redundancy on the same scale. Admit scores of at least 11.
+The budget counts revisions to the proposed abstraction.
+
+| Rank | Question and decisive test | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | At $1-p=c/E$, what is the least transmission cost per delivery subject to a positive mean delivery fraction? Test both classes at $c=0,1/8,1$ and floors $1/2,3/4,9/10$, including the cost of maximizing deliveries. | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | Which finite policies and initial mixing coin attain each floor? Compare the supported hull against a dual lower bound, including binding, slack and infeasible floors. | 5+5+5−1 = 14 | S1 | 2 |
+| 3 | Which frozen policies attain the optimum, and when do attainable delivery and transmission pairs converge on other networks? Test a boundary floor and a graph with several recurrent classes. | 5+5+4−1 = 13 | S1 | 3 |
+| 4 | How does one report delayed by a fixed fraction of the horizon change the crossing? Compare two fast bits and one slow bit with immediate and absent third reports. | 5+5+5−2 = 13 | S1 | 3 |
+| 5 | Can a threshold separate fast from slow changes uniformly, or does a robust reversal survive? Require a certified interval or a strict counterexample away from an endpoint. | 5+4+5−2 = 12 | SD | 2 |
+| 6 | How can the queue sender optimize a finite changing run without seeing redraws? Compare a legal history recursion with independent short policy trees, including cost ties. | 5+4+4−2 = 11 | S1 | 2 |
+
+## Prior ranking · How many attempts buy a useful delivery rate?
 
 Scores add unification, blocker removal and falsifiability, then subtract
 redundancy. Each component ranges from 1 to 5. Admission starts at 11.

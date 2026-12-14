@@ -10,7 +10,7 @@ updated: "2026-12-15"
 depends_on: ["sea-epoch", "sea-renewal"]
 enables: []
 refuted_by: []
-artifacts: {"lean": [{"path": "lean/Sea/Lanes.lean", "theorems": ["Routing.Epoch.g_stay", "Routing.Epoch.g_empty", "Routing.Epoch.g_loss", "Routing.Epoch.slot_compatible", "Routing.Epoch.Compatible.pop_bound", "Routing.Epoch.pop_eq_zero_iff", "Routing.Epoch.potential_le", "Routing.Epoch.flag_le_potential", "Routing.Epoch.potential_start", "Routing.Epoch.slot_spends", "Routing.Epoch.walk_trace", "Routing.Epoch.walk_add", "Routing.Epoch.walk_compatible", "Routing.Epoch.walk_limits", "Routing.Epoch.walk_first", "Routing.Epoch.walk_spends", "Routing.Epoch.walk_dead", "Routing.Epoch.walk_redraw_flag", "Routing.Epoch.walk_redraw", "Routing.Epoch.walk_loss", "Routing.Epoch.walk_start"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/LanesRenewal.lean", "theorems": ["Routing.Lanes.faithful", "Routing.Lanes.flag_le_account", "Routing.Lanes.copy", "Routing.Lanes.onset", "Routing.Lanes.redraw", "Routing.Lanes.first", "Routing.Lanes.certificate", "Routing.Lanes.sender_play", "Routing.Lanes.total_sender", "Routing.Lanes.total_controller", "Routing.Lanes.strict", "Routing.Lanes.strict_test", "Routing.Lanes.miss_pos", "Routing.Lanes.strict_full_support", "Routing.Lanes.strict_long"], "sorry_count": 0, "axioms_checked": true}], "python": []}
+artifacts: {"lean": [{"path": "lean/Sea/Lanes.lean", "theorems": ["Routing.Epoch.g_stay", "Routing.Epoch.g_empty", "Routing.Epoch.g_loss", "Routing.Epoch.slot_compatible", "Routing.Epoch.Compatible.pop_bound", "Routing.Epoch.pop_eq_zero_iff", "Routing.Epoch.potential_le", "Routing.Epoch.flag_le_potential", "Routing.Epoch.potential_start", "Routing.Epoch.slot_spends", "Routing.Epoch.walk_trace", "Routing.Epoch.walk_add", "Routing.Epoch.walk_compatible", "Routing.Epoch.walk_limits", "Routing.Epoch.walk_first", "Routing.Epoch.walk_spends", "Routing.Epoch.walk_dead", "Routing.Epoch.walk_redraw_flag", "Routing.Epoch.walk_redraw", "Routing.Epoch.walk_loss", "Routing.Epoch.walk_start"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/LanesRenewal.lean", "theorems": ["Routing.Lanes.faithful", "Routing.Lanes.flag_le_account", "Routing.Lanes.copy", "Routing.Lanes.onset", "Routing.Lanes.redraw", "Routing.Lanes.first", "Routing.Lanes.certificate", "Routing.Lanes.sender_play", "Routing.Lanes.total_sender", "Routing.Lanes.total_controller", "Routing.Lanes.strict", "Routing.Lanes.strict_test", "Routing.Lanes.miss_pos", "Routing.Lanes.strict_full_support", "Routing.Lanes.strict_long"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/LanesLimit.lean", "theorems": ["Routing.Lanes.stage_lower", "Routing.Lanes.outage_stage", "Routing.Lanes.outage_path", "Routing.Lanes.stage_upper", "Routing.Lanes.loss_window", "Routing.Lanes.risk_le", "Routing.Lanes.miss_fresh", "Routing.Lanes.stationary", "Routing.Lanes.miss_optimum", "Routing.Lanes.optimum_window", "Routing.Lanes.choice_floor", "Routing.Lanes.tape_replay", "Routing.Lanes.queue_loss", "Routing.Lanes.limit_estimate", "Routing.Lanes.rule_estimate", "Routing.Lanes.class_estimate", "Routing.Lanes.common_risk", "Routing.Lanes.risk_pos_iff", "Routing.Lanes.restricted_window", "Routing.Lanes.misses_invariant"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
 ---
 
@@ -118,6 +118,132 @@ the weighted costs to cumulative slot-level drops on the same masks.
 The generic renewal certificate extends the bound to independent mixtures.
 The controller can see the first mask even if actual reports arrive later.
 No attempt-cost or queue-policy optimality claim is needed.
+
+## The exact leading term for long holds
+
+Now optimize over held controllers that see the **current first mask**
+and the **complete past** at every later decision. Let $R^*$ be their
+minimum expected drops. Let $Y$ be the expected drops of $g$, or the
+minimum over any class of slotwise rules containing $g$. With
+$p=c/(c+r)$ put
+
+$$
+\rho=\sum_X \frac{w_X}{W}
+ \min_a\left[p\,u_a(X)+(1-p)\frac{M_a}{W}\right].
+$$
+
+For every $E\ge1$ and $L\ge2$ the finite estimate is
+
+$$
+\boxed{\left|\frac{R^*-Y}{LE}-\frac{E-1}{E}\rho\right|
+       \le \frac{m}{L}.}
+$$
+
+This identifies the gap per offer as $L$ grows, uniformly in the
+horizon and persistence. If the horizon also grows, the gap tends to
+$\rho$ at fixed persistence. For a controller that sees fewer or older
+reports, the lower bound on the gap survives. The upper bound uses
+the extra information.
+
+### The number of misses determines the leading term
+
+Call $u_a(X)=1$ a miss. A controller can avoid a miss on the first mask.
+At a later boundary, given previous mask $X$, the expression inside the
+minimum is the conditional probability of a miss. The action has no
+effect on future mask laws. Choosing a minimizer at each boundary
+attains the least possible total expected count. Since the first law is
+stationary, that count is $(E-1)\rho$. The minimizing choice need not
+minimize finite-$L$ packet loss.
+
+For a fixed held policy let $U$ be its expected number of misses, $D$
+its expected drops, and $G$ the expected drops under $g$. Let $F$ be
+the expected sum of $(L-m)_+$ over all-dead epochs. Any local action
+sequence costs at least $F$, since only $m$ packets can fit on a total
+outage. Thus $F\le Y\le G$. The following two inequalities hold for
+every held policy.
+
+$$
+G+LU\le D+mE,\qquad D\le F+LU+mE.
+$$
+
+For the first, use the one-epoch redraw bound on every mask, including
+copies. Replace $(L-1)u_a(X)$ by $Lu_a(X)$ at the cost of one extra
+unit on misses. This works because $(m-|X|)+u_a(X)\le m$. Sum using
+$f\le V$ after the first epoch. For the second, a held live selection
+loses at most one, a miss loses at most $L$, and a total outage loses
+at most $(L-m)_++m$. Apply the first inequality to a loss optimizer
+and the second to a miss optimizer. Both inequalities survive independent
+mixtures. No uniqueness or eventual stability of either optimizer is
+required.
+
+### Which laws give a positive limiting gap?
+
+For $E\ge2$ the coefficient is strictly positive **if and only if**
+$p<1$ and $M_a>0$ for every lane. If some lane has $M_a=0$, installing
+it at every epoch avoids all misses with probability one. If $p=1$,
+one can always match the known mask. Conversely, a positive redraw
+rate gives every action conditional miss probability at least
+$(1-p)\min_a M_a/W$.
+
+When all $M_a$ are equal to $M$, pick a lane live on the previous mask
+whenever one exists. Then $\rho=(1-p)M/W$ exactly. In the original
+three-lane law the gap per offer is within $3/L$ of
+$\frac{E-1}{E}(1-p)\frac{15}{32}$.
+
+### Formal statement and normalization
+
+[LanesLimit.lean](../../lean/Sea/LanesLimit.lean) uses namespace **Routing.Lanes**.
+The theorems `outage_path` and `choice_floor` allow arbitrary slot
+choices, even depending on the whole future mask sequence.
+`tape_replay` and `queue_loss` realize $g$ in the same space.
+`loss_window` compares drops and misses.
+`stationary` and `miss_optimum` give the exact minimum miss total.
+`optimum_window`, `limit_estimate`, `rule_estimate` and `class_estimate`
+give the finite two-sided bound, including for any class whose best
+member performs at least as well as $g$. The theorem does not require
+formalizing a particular queue policy class.
+`risk_pos_iff` and `common_risk` give the support and symmetry results.
+
+For $t=E-1$, put $Q=W(c+r)$ and
+$J=\sum_X w_X\min_a(cW u_a(X)+rM_a)$.
+The integer form uses mask mass $WQ^t$, miss term $tQ^{t-1}J$ (zero
+when $t=0$) and allowance $WQ^t Em$. Divide the two physical bounds by
+$WQ^t LE$ and use $\rho=J/(WQ)$.
+
+## Restricted held information
+
+Choose any nonempty family $\mathcal H$ of admissible held plans. Let
+$R_{\mathcal H}$ be their minimum expected drops and $U_{\mathcal H}$
+their minimum expected number of misses. The two minimizing plans may
+differ. Applying the two physical bounds to these plans gives
+
+$$
+\left|\frac{R_{\mathcal H}-Y}{LE}-\frac{U_{\mathcal H}}E\right|
+\le \frac{m}{L}.
+$$
+
+This finite statement also covers restricted observation rules and
+families varying with $L$. For a fixed family of maps from mask and
+action histories to actions, with no additional physical inputs and
+report delays fixed in epochs, the misses are independent of $L$.
+Then $U_{\mathcal H}/E$ is the exact limiting gap per offer.
+[LanesLimit.lean](../../lean/Sea/LanesLimit.lean) proves these claims in
+`Routing.Lanes.restricted_window` and `Routing.Lanes.misses_invariant`.
+
+For example, when the allowed plans comprise all maps of exogenous
+report histories, let $Z_e$ include all reports available before the
+decision in epoch $e$. Assume reports do not depend on actions. An
+elementary way to compute this leading term is
+$$
+U_{\mathcal H}=\sum_{e=1}^E\sum_z
+    \min_a\Pr(Z_e=z,\ X_e\ne\varnothing,\ a\notin X_e).
+$$
+For each possible report history choose the minimizing action. This
+does not affect any future report law, so the choices attain every
+cell minimum together. This last cell formula is a paper corollary.
+It does not require giving the controller the first mask. If monitoring
+precedes traffic, include the monitoring randomness in the joint law
+when forming each cell.
 
 ## Connected nodes
 

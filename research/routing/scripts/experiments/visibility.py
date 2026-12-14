@@ -4,6 +4,7 @@ Run with python scripts/experiments/visibility.py from the research directory.
 Every expectation printed or compared is multiplied by 32.
 No external files or libraries are needed.
 """
+import json
 from collections import Counter
 from functools import cache
 from itertools import product
@@ -14,6 +15,13 @@ W = (1, 5, 5, 5, 5, 5, 5, 1)
 ALL = tuple(MASKS)
 SINGLETONS = tuple((z,) for z in MASKS)
 LABEL = ("none", "A", "B", "AB", "C", "AC", "BC", "ABC")
+
+
+DETAILS = []
+
+
+def record(*fields):
+    DETAILS.append(fields)
 
 
 def live(z, j):
@@ -186,7 +194,7 @@ def check_raw():
     # (nonempty mass cost with disclosure at t=1, no-later slope, intercept)
     expected = ((45, 48, -16), (25, 18, 4), (31, 18, 10), (15, 3, 14),
                 (31, 18, 10), (15, 3, 14), (26, 3, 25), (15, 3, 12))
-    print("raw labels | full at t=1 minus H-m | no later at E=2 | slope, intercept E>=3")
+    record("raw labels | full at t=1 minus H-m | no later at E=2 | slope, intercept E>=3")
     for S in range(8):
         partition = raw(S)
         sufficient = bool(S & 1 and S & 6)
@@ -204,7 +212,7 @@ def check_raw():
             assert v[0] == immediate + 3 * E - min(3, E)
             assert v[-1] == a * E + b + ((S == 7) and E == 2)
             assert all((x < 3 * E + 17) == sufficient and x != 3 * E + 17 for x in v)
-        print(LABEL[S], immediate, at_two, (a, b))
+        record(LABEL[S], immediate, at_two, (a, b))
 
 
 def check_all_partitions():
@@ -240,10 +248,10 @@ def check_all_partitions():
                     cost = sum(delayed_full(g, E, delay) for g in partition)
                     assert (cost == Q) == (E >= 3 and ((0,) in partition or delay <= E-2))
     assert sum(seen.values()) == 4140
-    print("initial transcript partitions by number of messages 1..8")
+    record("initial transcript partitions by number of messages 1..8")
     for kind in ("cross", "boundary", "strict queue"):
         vals = [seen[kind, i] for i in range(1, 9)]
-        print(kind, sum(vals), vals)
+        record(kind, sum(vals), vals)
 
 
 def check_boundary_example():
@@ -275,7 +283,7 @@ def check_raw_calendars():
                     earlier = dates[:j] + (dates[j] - 1,) + dates[j+1:]
                     assert values[earlier] <= result
             checked += 1
-    print("raw first-receipt calendars through E=6", checked)
+    record("raw first-receipt calendars through E=6", checked)
 
 
 def check_one_later_bit():
@@ -295,7 +303,7 @@ def check_one_later_bit():
             dead_group = next(g for g in partition if 0 in g)
             assert (cost == 26) == (set(dead_group).intersection(zero) == {0})
             assert cost >= 26
-    print("boundary partitions with one extra bit at t=1", 128 * len(borderline))
+    record("boundary partitions with one extra bit at t=1", 128 * len(borderline))
 
 
 if __name__ == "__main__":
@@ -307,4 +315,5 @@ if __name__ == "__main__":
     check_boundary_example()
     check_raw_calendars()
     check_one_later_bit()
-    print("All checks passed.")
+    record("All checks passed.")
+    print(json.dumps(dict(status="pass", details=DETAILS), indent=2))

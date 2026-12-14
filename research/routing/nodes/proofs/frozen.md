@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-three"]
-enables: ["proof-segments", "proof-visibility"]
+enables: ["proof-segments", "proof-visibility", "proof-epoch-entry", "proof-pooled-floor"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Frozen.lean", "theorems": ["Routing.Frozen.held_value", "Routing.Frozen.held_optimum", "Routing.Frozen.queue_lower", "Routing.Frozen.greedy_tail", "Routing.Frozen.greedy_value", "Routing.Frozen.queue_optimum", "Routing.Frozen.frozen_gap", "Routing.Frozen.frozen_ranking"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -58,4 +58,6 @@ Stay on the installed lane when empty. Otherwise take the first empty buffer in 
 - Uses [How much a held controller loses when a mask is redrawn](../sea/three.md)
 - Enables [One crossing at every horizon of at least two epochs](segments.md)
 - Enables [Which reports are enough to reverse the ranking?](visibility.md)
+- Enables [From relay actions to a strict comparison of optimized losses](epoch-entry.md)
+- Enables [Five halves is sharp only with at most one delivery](floor.md)
 - [Research index](../../INDEX.md)

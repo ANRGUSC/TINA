@@ -3,6 +3,7 @@
 Python 3.11+ standard library. No repository imports or generated data.
 Bits 0, 1, 2 are A, B, C. A 1 in a mask denotes a working exit.
 """
+import json
 from collections import Counter
 from dataclasses import dataclass
 from fractions import Fraction
@@ -13,6 +14,13 @@ ROUTES = range(3)
 MASKS = range(8)
 WEIGHT = (1, 5, 5, 5, 5, 5, 5, 1)
 assert sum(WEIGHT) == 32
+
+
+DETAILS = []
+
+
+def record(*fields):
+    DETAILS.append(fields)
 
 
 def bit(x, i):
@@ -129,11 +137,11 @@ def check_greedy():
     assert transient == {(4, 1, 3), (4, 0, 3), (2, 0, 5), (4, 1, 1)}
     state, d = epoch(START, 0)
     assert d == 1 and state.queue.bit_count() == 2 and epoch(state, 0)[1] == 2
-    print("g poststates including mask", len(post))
-    print("g transient triples (mask, route, queue)", sorted(transient))
-    print("g fresh numerator of drops + W, columns q=0..7")
+    record("g poststates including mask", len(post))
+    record("g transient triples (mask, route, queue)", sorted(transient))
+    record("g fresh numerator of drops + W, columns q=0..7")
     for i in ROUTES:
-        print("ABC"[i], [fresh[State(q, i)] for q in MASKS])
+        record("ABC"[i], [fresh[State(q, i)] for q in MASKS])
     return fresh
 
 
@@ -216,8 +224,8 @@ def check_recency():
     assert d == 1 and s.queue.bit_count() == 2
     assert recency_epoch(s, order, 0)[2] == 2
     assert len(unstable) == 6
-    print("recency poststates incl. order and mask", len(post))
-    print("recency fresh numerators by full count, installed full", table)
+    record("recency poststates incl. order and mask", len(post))
+    record("recency fresh numerators by full count, installed full", sorted(table.items()))
 
 
 def check_held():
@@ -253,10 +261,10 @@ def check_held():
                                       h(epoch(START, z, i)[0], z, lam)
                                       for i in ROUTES) for z in MASKS)
         assert oracle == 15
-    print("held poststates including mask", len(post))
-    print("held fresh minima for installed empty/full and lambda=0,1")
+    record("held poststates including mask", len(post))
+    record("held fresh minima for installed empty/full and lambda=0,1")
     for b in (0, 1):
-        print(b, [min(v[lam] for (s, _), v in redraw.items() if bit(s.queue, s.route) == b)
+        record(b, [min(v[lam] for (s, _), v in redraw.items() if bit(s.queue, s.route) == b)
                   for lam in (0, 1)])
 
 
@@ -303,7 +311,7 @@ def check_frozen():
             losses["g", t] += WEIGHT[z] * dg
     assert [losses["r", t] for t in range(4)] == [17, 2, 2, 3]
     assert [losses["g", t] for t in range(4)] == [16, 7, 3, 3]
-    print("frozen losses over 32 per epoch, R and g",
+    record("frozen losses over 32 per epoch, R and g",
           [[losses[row, t] for t in range(4)] for row in ("r", "g")])
 
 
@@ -346,5 +354,6 @@ if __name__ == "__main__":
     check_held()
     check_frozen()
     check_arithmetic()
-    print("Verified all 768 one-epoch packet replays and copy invariants.")
-    print("Verified 1152 recency packet replays for all six priority orders.")
+    record("Verified all 768 one-epoch packet replays and copy invariants.")
+    record("Verified 1152 recency packet replays for all six priority orders.")
+    print(json.dumps(dict(status="pass", details=DETAILS), indent=2))

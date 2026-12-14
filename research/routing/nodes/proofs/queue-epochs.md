@@ -8,9 +8,9 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-three", "oracle-epochs"]
-enables: ["proof-segments"]
+enables: ["proof-epoch-entry", "proof-segments"]
 refuted_by: []
-artifacts: {"lean": [{"path": "lean/Sea/Recency.lean", "theorems": ["Routing.Recency.stable", "Routing.Recency.fee_loss", "Routing.Recency.sample", "Routing.Recency.drop_bound", "Routing.Recency.checked"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/queue_epochs.py", "command": "python scripts/experiments/queue_epochs.py", "last_exit_code": 0}]}
+artifacts: {"lean": [{"path": "lean/Sea/Recency.lean", "theorems": ["Routing.Recency.stable", "Routing.Recency.fee_loss", "Routing.Recency.sample", "Routing.Recency.drop_bound", "Routing.Recency.checked"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/QueueBounds.lean", "theorems": ["Routing.QueueBounds.denominator", "Routing.QueueBounds.positive", "Routing.QueueBounds.first", "Routing.QueueBounds.offsets", "Routing.QueueBounds.redraw_identity", "Routing.QueueBounds.reduced_x", "Routing.QueueBounds.reduced_g", "Routing.QueueBounds.recurrence", "Routing.QueueBounds.mix", "Routing.QueueBounds.redraw_bounds", "Routing.QueueBounds.advance_box", "Routing.QueueBounds.invariant", "Routing.QueueBounds.cubic_nonnegative", "Routing.QueueBounds.elevate", "Routing.QueueBounds.row_iff", "Routing.QueueBounds.worst_prefix", "Routing.QueueBounds.worst_value", "Routing.QueueBounds.square_iff", "Routing.QueueBounds.residual_iff", "Routing.QueueBounds.threshold_iff", "Routing.QueueBounds.four_gain", "Routing.QueueBounds.sign_iff", "Routing.QueueBounds.exceptional_cubics", "Routing.QueueBounds.bracket", "Routing.QueueBounds.repair_iff", "Routing.QueueBounds.witness_iff"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/queue_epochs.py", "command": "python scripts/experiments/queue_epochs.py", "last_exit_code": 0}]}
 extension_hooks: []
 ---
 
@@ -231,6 +231,26 @@ prefix length is zero. This history has positive probability for every
 $p<\zeta$. Staying for one slot and resuming recency then improves on
 switching to C. This proves the converse.
 
+## Integer proof and the size of the improvement
+
+[QueueBounds.lean](../../lean/Sea/QueueBounds.lean) starts with the five redraw rows needed at complete-epoch destinations. For copy and redraw weights $a,b$ with $a+b>0$, it multiplies all continuation values by $[32(a+b)]^n$. Theorems `offsets`, `recurrence` and `invariant` derive the two-coordinate update and prove the rectangle bound for every $n$. The finite checks generating the rows and testing the observation classes remain in [queue_epochs.py](../../scripts/experiments/queue_epochs.py).
+
+For $E\ge3$, `exceptional_cubics` and `threshold_iff` reduce the exceptional rows to
+$$
+3b^2\le256a(a+b)
+\quad\Longleftrightarrow\quad
+[131(a+b)-3a]^2\le67[16(a+b)]^2.
+$$
+Taking $p=a/(a+b)$ gives the stated threshold, strictly between $1/88$ and $1/87$.
+
+The history used for sharpness also gives a quantitative bound. Change only the decision described above after $k=E-3$ successful epochs on A, followed by the epoch where A and B fail. The signed change in expected drops is
+$$
+\frac{5120p-60(1-p)^2}{32^3}\,F_k,
+\qquad F_0=1,\qquad
+F_k=\frac{1-p}{2}\left(\frac{1+p}{2}\right)^{k-1}\quad(k\ge1).
+$$
+The first success on A has probability $1/2$. Each further successful epoch has conditional probability $(1+p)/2$. A subsequent failure requires a redraw, contributing $1-p$. Throughout the successes the queues stay empty and the priority order stays unchanged, so this redraw restores the three-epoch calculation. The factor includes only the extra prefix and its required redraw. The three-epoch residual already counts both failures. Theorem `witness_iff` proves the change is strictly negative exactly when the exceptional test fails. Below the threshold its magnitude is a lower bound on $C_E-Q_E$.
+
 ## A small independent optimization
 
 For three epochs there is an exact formula even below the threshold.
@@ -289,5 +309,6 @@ cases. The all-horizon argument above concerns drops only.
 
 - Uses [How much a held controller loses when a mask is redrawn](../sea/three.md)
 - Uses [Nine-offer checks of report memory and queue rules](../oracles/epoch-oracle.md)
+- Enables [From relay actions to a strict comparison of optimized losses](epoch-entry.md)
 - Enables [One crossing at every horizon of at least two epochs](segments.md)
 - [Research index](../../INDEX.md)

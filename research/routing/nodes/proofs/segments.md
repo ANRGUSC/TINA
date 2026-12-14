@@ -7,8 +7,8 @@ status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
-depends_on: ["proof-queue-epochs", "proof-frozen", "sea-renewal-flags"]
-enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility"]
+depends_on: ["proof-queue-epochs", "proof-frozen", "sea-renewal-flags", "sea-odds"]
+enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/segments.py", "command": "python scripts/experiments/segments.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -342,6 +342,8 @@ Thus the same crossing and the same strict signs hold for the two
 optimal classes. The argument does not assume that coefficientwise
 minimizers are realized by one policy.
 
+The [normalized comparison in Lean](../sea/odds.md) proves the rational coefficient and minimization steps. [Epochs.lean](../../lean/Causeway/Epochs.lean) instantiates them with the recency sender, arbitrary programs and a fixed monitoring seed law. The simulation between monitoring laws, real continuity and the limiting arguments are proved in this note.
+
 ## How the crossing moves when report ages change
 
 Suppose the second age vector is componentwise at least the first.
@@ -472,7 +474,9 @@ distribution and any bounded one-step expected cost.
 - Uses [When remembering the last exit test is optimal](queue-epochs.md)
 - Uses [How many offers make a frozen report useful?](frozen.md)
 - Uses [What a fixed set of redraw dates guarantees](../sea/renewal-flags.md)
+- Uses [When the optimized loss gap can cross zero only once](../sea/odds.md)
 - Enables [Exact crossings with delayed reports and carried packets](horizon.md)
 - Enables [How often can the held policy catch up?](tail.md)
 - Enables [Which reports are enough to reverse the ranking?](visibility.md)
+- Enables [More deliveries with fewer attempts per delivery](efficiency.md)
 - [Research index](../../INDEX.md)

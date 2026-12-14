@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-renewal"]
-enables: ["proof-segments"]
+enables: ["proof-segments", "sea-odds"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RenewalFlags.lean", "theorems": ["Routing.Renewal.Certificate.flagTail_bound", "Routing.Renewal.Certificate.bonus_bound", "Routing.Renewal.Certificate.flags_bound", "Routing.Renewal.mixFlags.mass", "Routing.Renewal.mixFlags.add", "Routing.Renewal.mixFlags.scale", "Routing.Renewal.mixFlags.swap", "Routing.Renewal.mixFlags.constant_cost", "Routing.Renewal.Process.mix_tail", "Routing.Renewal.Process.mix_total", "Routing.Renewal.Process.flagTree_const", "Routing.Renewal.Process.flagTraces_mass", "Routing.Renewal.Process.flagTree_add", "Routing.Renewal.Faithful.flagTail_paths", "Routing.Renewal.Faithful.flags_paths", "Routing.Renewal.Faithful.flags_stat", "Routing.Renewal.Certificate.enter_bound", "Routing.Renewal.Certificate.enter_strict", "Routing.Renewal.mixFlags.mono", "Routing.Renewal.mixFlags.congr", "Routing.Renewal.mixFlags.expand", "Routing.Renewal.slice.strict", "Routing.Renewal.slice.cons", "Routing.Renewal.slice.no_redraw", "Routing.Renewal.slice.first", "Routing.Renewal.placements_zero", "Routing.Renewal.placements_succ", "Routing.Renewal.placements_scale", "Routing.Renewal.slice.later", "Routing.Renewal.placements_pos", "Routing.Renewal.slice.add", "Routing.Renewal.slice.scale", "Routing.Renewal.slice.constant", "Routing.Renewal.slice.mono", "Routing.Renewal.slice.compare", "Routing.Renewal.slice.compare_strict"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -59,4 +59,5 @@ Under uniform weighting of the placements at fixed $K$, the mean credit before p
 
 - Uses [One copy inequality and one redraw inequality control every horizon](renewal.md)
 - Enables [One crossing at every horizon of at least two epochs](../proofs/segments.md)
+- Enables [When the optimized loss gap can cross zero only once](odds.md)
 - [Research index](../../INDEX.md)

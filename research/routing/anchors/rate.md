@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["direct-relay-hold", "proof-pooled-floor", "sea-epoch"]
-enables: ["direct-held-support", "sea-rate-general", "proof-held-rate", "sea-rate-dual"]
+enables: ["direct-held-support", "sea-rate-general", "proof-held-rate", "sea-rate-dual", "direct-rate-memory", "oracle-rate", "proof-rate-frozen"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/rate_anchors.py", "command": "python anchors/scripts/rate_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -131,4 +131,7 @@ $y$ suffices. These finite tests make no assumption about later horizons.
 - Enables [A limiting delivery and transmission region on finite networks](../nodes/sea/rate-general.md)
 - Enables [The least pooled cost of a held route at a delivery floor](../nodes/proofs/held-rate.md)
 - Enables [One supporting line certifies a delivery floor](../nodes/sea/rate-dual.md)
+- Enables [Are latest queue tests sufficient at every transmission price?](../nodes/direct/rate-memory.md)
+- Enables [Raising the delivery floor can reverse the cost ranking](../nodes/oracles/rate.md)
+- Enables [Exact attempt costs at every frozen delivery floor](../nodes/proofs/rate-frozen.md)
 - [Research index](../INDEX.md)

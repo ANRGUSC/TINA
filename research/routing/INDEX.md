@@ -45,6 +45,7 @@
 - [Direct checks of priorities and the retry correction](nodes/oracles/priority.md)
 - [Independent replay and proof boundaries for the fifth cycle](nodes/oracles/rare-audit.md)
 - [Finite brackets through 1,600 epochs and a hidden-date test](nodes/oracles/rare.md)
+- [Raising the delivery floor can reverse the cost ranking](nodes/oracles/rate.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)
 - [Three sharp limits on optimal service with a finite buffer](nodes/proofs/ack.md)
@@ -96,6 +97,7 @@
 - [An optimal response to isolated redraws at ages one, two and three](nodes/proofs/rare-held.md)
 - [A common dead-time law and different chances of winning](nodes/proofs/rare-law.md)
 - [Exact queue loss and its limit under rare redraws](nodes/proofs/rare-local.md)
+- [Exact attempt costs at every frozen delivery floor](nodes/proofs/rate-frozen.md)
 - [Is it worth changing routes for a single hold?](nodes/proofs/reconfigure.md)
 - [Measure the cost of refusing before queues settle](nodes/proofs/residual.md)
 - [Which future reviews change the decision now?](nodes/proofs/review.md)
@@ -131,6 +133,7 @@
 
 ## Refuted
 
+- [Are latest queue tests sufficient at every transmission price?](nodes/direct/rate-memory.md)
 - [The cost of the first redraw repeats unchanged](nodes/direct/redraw-price.md)
 - [A fixed source order need not realize a feasible demand](nodes/friction/fixed.md)
 - [Arbitrary partial bursts and changing graphs always settle uniquely](nodes/oracles/early.md)

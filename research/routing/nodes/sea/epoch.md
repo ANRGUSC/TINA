@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-epochs"]
-enables: ["oracle-epochs", "sea-lanes", "sea-three", "proof-epoch-memory", "proof-efficiency", "proof-pooled-floor", "hybrid-standby", "anchor-rate", "direct-held-support", "sea-rate-general", "proof-held-rate", "sea-price-probe"]
+enables: ["oracle-epochs", "sea-lanes", "sea-three", "proof-epoch-memory", "proof-efficiency", "proof-pooled-floor", "hybrid-standby", "anchor-rate", "direct-held-support", "sea-rate-general", "proof-held-rate", "sea-price-probe", "proof-rate-frozen"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Epoch.lean", "theorems": ["Routing.Epoch.pop_le", "Routing.Epoch.pop_zero", "Routing.Epoch.pop_fill", "Routing.Epoch.charge_lower", "Routing.Epoch.charge_empty", "Routing.Epoch.slot_loss", "Routing.Epoch.slot_loss_le", "Routing.Epoch.pop_split", "Routing.Epoch.slot_balance", "Routing.Epoch.run_balance", "Routing.Epoch.recovered_counts", "Routing.Epoch.block_succ", "Routing.Epoch.block_eq_epoch", "Routing.Epoch.block_loss", "Routing.Epoch.epoch_loss", "Routing.Epoch.expand_length", "Routing.Epoch.run_expand", "Routing.Epoch.replay_counts", "Routing.Epoch.replay_loss", "Routing.Epoch.run_held_lower", "Routing.Epoch.weighted_lower", "Routing.Epoch.frozen_cons", "Routing.Epoch.frozen_empty", "Routing.Epoch.pop_pos", "Routing.Epoch.frozen_lower", "Routing.Epoch.frozen_attained"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -92,4 +92,5 @@ Stay on a live initial route or change to a live one and keep it. If the initial
 - Enables [A limiting delivery and transmission region on finite networks](rate-general.md)
 - Enables [The least pooled cost of a held route at a delivery floor](../proofs/held-rate.md)
 - Enables [What the next queue test does to a price bound](price-probe.md)
+- Enables [Exact attempt costs at every frozen delivery floor](../proofs/rate-frozen.md)
 - [Research index](../../INDEX.md)

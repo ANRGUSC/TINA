@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-frozen", "sea-epoch"]
-enables: ["proof-efficiency", "anchor-rate"]
+enables: ["proof-efficiency", "anchor-rate", "proof-rate-frozen"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RatioFloor.lean", "theorems": ["Routing.RatioFloor.half", "Routing.RatioFloor.segment", "Routing.RatioFloor.failure_bound", "Routing.RatioFloor.ledger_total", "Routing.RatioFloor.pooled_floor", "Routing.RatioFloor.attained"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -70,4 +70,5 @@ The recency rule stays on the initially empty A, so it pays strictly more than $
 - Uses [What one held relay command costs](../sea/epoch.md)
 - Enables [More deliveries with fewer attempts per delivery](efficiency.md)
 - Enables [When can a private coin save attempts?](../../anchors/rate.md)
+- Enables [Exact attempt costs at every frozen delivery floor](rate-frozen.md)
 - [Research index](../../INDEX.md)

@@ -99,6 +99,7 @@
 - [When long holds favor queue observations on parallel relays](nodes/sea/lanes.md)
 - [When the optimized loss gap can cross zero only once](nodes/sea/odds.md)
 - [Legal transfers and equilibrium bounds](nodes/sea/pressure.md)
+- [From Bellman residuals to a uniform horizon error](nodes/sea/rare-residual.md)
 - [What can a sender know about the next relay?](nodes/sea/relays.md)
 - [What a fixed set of redraw dates guarantees](nodes/sea/renewal-flags.md)
 - [One copy inequality and one redraw inequality control every horizon](nodes/sea/renewal.md)

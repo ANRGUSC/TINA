@@ -54,6 +54,7 @@ import Sea.Profiles
 import Sea.Program
 import Sea.QueueBounds
 import Sea.Rank
+import Sea.RareResidual
 import Sea.RatioFloor
 import Sea.Recency
 import Sea.Reconfigure

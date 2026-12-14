@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-epochs", "proof-segments", "proof-horizon", "proof-queue-epochs"]
-enables: []
+enables: ["sea-rare-residual"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/rare_anchors.py", "command": "python anchors/scripts/rare_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -112,4 +112,5 @@ points. Two finite signs do not determine the limiting threshold.
 - Uses [One crossing at every horizon of at least two epochs](../nodes/proofs/segments.md)
 - Uses [Exact crossings with delayed reports and carried packets](../nodes/proofs/horizon.md)
 - Uses [When remembering the last exit test is optimal](../nodes/proofs/queue-epochs.md)
+- Enables [From Bellman residuals to a uniform horizon error](../nodes/sea/rare-residual.md)
 - [Research index](../INDEX.md)

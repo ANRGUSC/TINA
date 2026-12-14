@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-pooled-floor", "proof-segments", "sea-epoch"]
-enables: ["causeway-epochs", "proof-epoch-compare"]
+enables: ["causeway-epochs", "proof-epoch-compare", "sea-rare-residual"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/TailDrops.lean", "theorems": ["Routing.TailDrops.only_full", "Routing.TailDrops.local_bound", "Routing.TailDrops.path_upper", "Routing.TailDrops.held_bound", "Routing.TailDrops.split", "Routing.TailDrops.dead_weight", "Routing.TailDrops.other_weight", "Routing.TailDrops.strict"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/BellmanDrift.lean", "theorems": ["Routing.BellmanDrift.score_bound", "Routing.BellmanDrift.Kernel.step", "Routing.BellmanDrift.Kernel.successive", "Routing.BellmanDrift.Kernel.propagate", "Routing.BellmanDrift.Kernel.initial"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/efficiency_epochs.py", "command": "python scripts/experiments/efficiency_epochs.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -208,4 +208,5 @@ comparisons against every held rule. The bound 32 is sufficient.
 - Uses [What one held relay command costs](../sea/epoch.md)
 - Enables [When does local routing beat the best held route?](../../causeways/epochs.md)
 - Enables [For these report ages, the fourth epoch changes the cost ranking](compare.md)
+- Enables [From Bellman residuals to a uniform horizon error](../sea/rare-residual.md)
 - [Research index](../../INDEX.md)

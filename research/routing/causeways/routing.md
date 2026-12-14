@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-storage", "refuted-buffer", "proof-feedback", "proof-order", "sea-information", "proof-one-queue", "hybrid-recovery", "oracle-recovery"]
-enables: []
+enables: ["oracle-cold"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/Storage.lean", "theorems": ["Tandem.both_iff", "Tandem.twenty_one", "Tandem.small_source"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/Delay.lean", "theorems": ["Relay.Delay.pinned_iff", "Relay.Delay.both_iff"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Order.lean", "theorems": ["Routing.Markov.capacity_crossover"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Information.lean", "theorems": ["Routing.Information.distribution", "Observation.retain_live"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tandem.py", "command": "python scripts/experiments/tandem.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -169,4 +169,5 @@ directory. The [anchors](../anchors/scripts/anchors.py),
 - Uses [Waiting alone cannot lower losses in a single queue](../nodes/proofs/one-queue.md)
 - Uses [What wakes a held queue after interference clears?](../nodes/hybrid/recovery.md)
 - Uses [Independent recovery of all five anchors](../nodes/oracles/recovery.md)
+- Enables [Independent build and reader review](../nodes/oracles/cold-read.md)
 - [Research index](../INDEX.md)

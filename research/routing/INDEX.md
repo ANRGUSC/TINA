@@ -10,6 +10,7 @@
 - [Deriving a reaction lag from live link feedback](nodes/hybrid/estimator.md)
 - [A paired diamond simulation with feedback on both sides](nodes/hybrid/network.md)
 - [What wakes a held queue after interference clears?](nodes/hybrid/recovery.md)
+- [Independent build and reader review](nodes/oracles/cold-read.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)
 - [Why a lower attempt ratio can coexist with more failures](nodes/proofs/attempts.md)
@@ -34,7 +35,7 @@ None in this cycle.
 
 ## Conjectural
 
-None in this cycle.
+- [Which mechanism explains the field advantage?](nodes/friction/attribution.md)
 
 ## Hook
 

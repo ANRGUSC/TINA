@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["anchor-five"]
-enables: ["proof-storage", "causeway-routing"]
+enables: ["proof-storage", "causeway-routing", "open-attribution"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Waiting.lean", "theorems": ["Waiting.queue_le", "Waiting.drops_exact", "Waiting.drops_le", "Waiting.drops_lt_iff", "Waiting.delivered_exact", "Waiting.drops_gap_le", "Waiting.onlyBad_paths", "Waiting.drained_delivered_exact", "Waiting.onlyBad_rate_lt_iff"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -47,4 +47,5 @@ the comparison.
 - Uses [Five paired traces](../../anchors/ANCHORS.md)
 - Enables [How much storage can backpressure actually use?](storage.md)
 - Enables [When does backpressure win on both metrics?](../../causeways/routing.md)
+- Enables [Which mechanism explains the field advantage?](../friction/attribution.md)
 - [Research index](../../INDEX.md)

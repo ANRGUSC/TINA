@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-persistence", "proof-delegation", "proof-age-schedule", "proof-disruption", "proof-review", "direct-review", "proof-posterior", "oracle-burst"]
-enables: []
+enables: ["audit-controller"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RemoteControl.lean", "theorems": ["Routing.Telemetry.joint_drops_iff", "Routing.Telemetry.joint_pooled_iff", "Routing.Telemetry.joint_win"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Calendar.lean", "theorems": ["Forecast.Calendar.optimum"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/DecisionPaths.lean", "theorems": ["Routing.Decision.Law.path_regret", "Routing.Decision.Law.strict_iff_cut"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Review.lean", "theorems": ["Review.partition_invariance", "Review.switch_cuts"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Disruption.lean", "theorems": ["Forecast.Disruption.fixed_iff"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Delegation.lean", "theorems": ["Delegation.local_trace"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/RemoteCut.lean", "theorems": ["ControllerExamples.Cut.mixed_win", "ControllerExamples.Cut.held_marker"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/persistence.py", "command": "python scripts/experiments/persistence.py", "last_exit_code": 0}, {"path": "scripts/review.py", "command": "python scripts/review.py --self-check", "last_exit_code": 0}]}
 extension_hooks: []
@@ -71,19 +71,19 @@ The controller can retain its full history and optimize any strategy. Assume it 
 
 The first condition forces both improvements against every active controller. The last slot cannot change admissions. It can still waste an attempt. If idling is free, waiting for the final drain can reduce the ratio to one at the expense of delivery.
 
-**Why one packet matters.** Drops equal the excess of misses in the first $T-1$ slots over $K-1$, truncated at zero. The ACK rule minimizes every increasing penalty on misses by assigning the more probable transition to the cheaper continuation. On a history of consecutive flips the rule alternates and keeps missing. A lock forces a deviation on that history. A missing bit forces a deviation on one of two histories, possibly after a hit. The latter needs one more offer for strict overflow. At $T=K+1$ a precomputed alternating sequence ties ACK on drops. If only $r$ choices are permitted in the first $K$ slots, including slot 1, the optimal active risk becomes $q^r(1-q)^{K-r}$.
+**Why one packet matters.** Each failure or idle slot counts as one miss. Drops equal the excess of misses in the first $T-1$ slots over $K-1$, truncated at zero. The ACK rule minimizes every increasing penalty on misses by assigning the more probable transition to the cheaper continuation. On a history of consecutive flips the rule alternates and keeps missing. A lock forces a deviation on that history. A missing bit forces a deviation on one of two histories, possibly after a hit. The latter needs one more offer for strict overflow. At $T=K+1$ a precomputed alternating sequence ties ACK on drops when changes are allowed before the final date. If only $r$ choices are permitted in the first $K$ slots, including slot 1, the optimal active risk becomes $q^r(1-q)^{K-r}$.
 
 [Graph and calendar proof](../nodes/proofs/locked.md) · [Lean joint theorem](../lean/Sea/RemoteControl.lean) · [Minimal instantiation](../lean/Causeway/RemoteCut.lean)
 
-For example, [two reporters](../nodes/proofs/ages.md) with different phases produce ages $1,2,3,4,4,2,3,4$. With $K=2$ and $q=1/4$, local ACK loses $0.8835$ packets on average over eight offers. The best delayed controller loses $1.8742$. Minimum pooled attempts per delivery are approximately $1.2810$ and $1.5420$, respectively. [Different remote policies attain the two minima](../nodes/oracles/burst.md).
+For example, [two reporters](../nodes/proofs/ages.md) with different phases produce ages $1,2,3,4,4,2,3,4$. With $K=2$ and $q=1/4$, local ACK loses $0.8835$ packets on average over eight offers. The best delayed controller loses $1.8742$. Among always-active policies the minimum pooled attempts per delivery are approximately $1.2810$ and $1.5420$, respectively. [Different remote policies attain the two minima](../nodes/oracles/burst.md).
 
 ## A five-minute decision
 
-Suppose instead that a switch has an **additive** cost $c$ in missed-service units. Hold the selected port until the next review. With $\rho=1-2q$, a sufficient observation of constant age $d$ and $H$ slots left, switch on disagreement precisely when
+Suppose instead that a switch has an **additive** cost $c$ in missed-service units. Hold the selected port until the next review. Minimize expected misses plus this same fee per change, under an exogenous report schedule with no terminal route charge. With $\rho=1-2q$, a sufficient observation of constant age $d$ and $H$ slots left, switching on disagreement is optimal precisely when
 
 $$c\le\sum_{i=0}^{H-1}\rho^{d+i}.$$
 
-Equality allows staying. The first decision is invariant to the partition of those remaining slots into review intervals. More frequent reviews can still lower total cost. With one opportunity per minute, age two minutes and price one, the five-minute benefit is $2.151424$ at $q=0.1$ and only $0.484375$ at $q=0.25$. In the latter case **even an arbitrarily long hold cannot justify switching**. If a fresher report is due soon, the first-action invariance can fail. These rates are illustrations.
+Equality allows staying. The first decision is invariant to the partition of those remaining slots into review intervals. More frequent reviews can still lower total cost. With one opportunity per minute, age two minutes and price one, the break-even fee for a switch with five minutes left is $2.151424$ at $q=0.1$ and only $0.484375$ at $q=0.25$. In the latter case **even an arbitrarily long hold cannot justify switching**. If a fresher report is due soon, the first-action invariance can fail. These rates are illustrations.
 
 A **physical blackout** gives a different threshold. Choose the initial port freely. Switching consumes one service slot. Before each request the controller knows the preceding true sign even after setup. Then at $T=K+1$ keeping the initial route minimizes drops exactly when $K\le2$ or $q\ge1/3$, for $0<q\le1/2$. A lower transmission ratio can accompany higher losses because setup suppresses attempts.
 
@@ -105,4 +105,5 @@ From `research/routing` run `python3 scripts/verify.py --clean` with Python 3.12
 - Uses [Calculate optimal switching with several reporting clocks](../nodes/direct/review.md)
 - Uses [When every possible route pays for missing information](../nodes/proofs/posterior.md)
 - Uses [Independent replay of optimal delayed service](../nodes/oracles/burst.md)
+- Enables [Independent checks of mixed reporting and reconfiguration](../nodes/oracles/controller-audit.md)
 - [Research index](../INDEX.md)

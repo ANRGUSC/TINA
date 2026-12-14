@@ -24,6 +24,7 @@
 - [Independent replay of optimal delayed service](nodes/oracles/burst.md)
 - [Independent checks of holds, charges and forecast reversals](nodes/oracles/calendar.md)
 - [Independent build and reader review](nodes/oracles/cold-read.md)
+- [Independent checks of mixed reporting and reconfiguration](nodes/oracles/controller-audit.md)
 - [Five million executions test the half guarantee and its limits](nodes/oracles/fixed.md)
 - [Independent distance and capacity checks](nodes/oracles/geometry.md)
 - [Independent build and reading of the graph results](nodes/oracles/graph-audit.md)

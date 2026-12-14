@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-decisions", "direct-relay-hold"]
-enables: ["proof-persistence"]
+enables: ["proof-persistence", "audit-controller"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/PolynomialDecision.lean", "theorems": ["Routing.Polynomial.Tree.minimizes", "Routing.Polynomial.Tree.coefficient_min", "Routing.Polynomial.Tree.evaluate", "Routing.Polynomial.Tree.attain", "Routing.Polynomial.Tree.bounds", "Routing.Polynomial.Tree.positive", "Routing.Polynomial.Tree.negative", "Routing.Polynomial.Tree.exact_row", "Routing.Polynomial.Tree.decreasing", "Routing.Polynomial.Tree.single_crossing", "Routing.Polynomial.Tree.bracket", "Routing.Polynomial.strictly_decreasing", "Routing.Polynomial.left_half", "Routing.Polynomial.right_half"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/Persistence.lean", "theorems": ["ControllerExamples.Persistence.fourth_power", "ControllerExamples.Persistence.drops_decreasing", "ControllerExamples.Persistence.ratio_floor_decreasing", "ControllerExamples.Persistence.ratio_rule_decreasing", "ControllerExamples.Persistence.fraction_iff", "ControllerExamples.Persistence.negative_after", "ControllerExamples.Persistence.single_zero", "ControllerExamples.Persistence.bracket_signs", "ControllerExamples.Persistence.bracket_zero", "ControllerExamples.Persistence.drops_bracket", "ControllerExamples.Persistence.ratio_floor_bracket", "ControllerExamples.Persistence.ratio_rule_bracket", "ControllerExamples.Persistence.decimal_brackets"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/persistence.py", "command": "python scripts/experiments/persistence.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -85,4 +85,5 @@ The integer proof takes the coefficients as inputs. The separate Python dynamic 
 - Uses [What is a complete transcript worth?](../sea/decisions.md)
 - Uses [A change in the ranking on three relay paths](../direct/relay-hold.md)
 - Enables [Three sharp crossings on the same three-relay graph](persistence.md)
+- Enables [Independent checks of mixed reporting and reconfiguration](../oracles/controller-audit.md)
 - [Research index](../../INDEX.md)

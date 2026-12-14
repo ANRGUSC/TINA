@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-review", "proof-locked"]
-enables: ["direct-review"]
+enables: ["direct-review", "audit-controller"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/calendar_oracle.py", "command": "python scripts/experiments/calendar_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -49,4 +49,5 @@ In the first row the new tie occurs at $C=1/3$, with both costs $13/12$, while t
 - Uses [Which future reviews change the decision now?](../proofs/review.md)
 - Uses [Exactly when delays and fixed updates force a loss](../proofs/locked.md)
 - Enables [Calculate optimal switching with several reporting clocks](../direct/review.md)
+- Enables [Independent checks of mixed reporting and reconfiguration](controller-audit.md)
 - [Research index](../../INDEX.md)

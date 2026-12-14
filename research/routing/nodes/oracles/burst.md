@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-ack", "proof-control"]
-enables: ["proof-controller-cases", "proof-age-schedule", "causeway-controller"]
+enables: ["proof-controller-cases", "proof-age-schedule", "causeway-controller", "audit-controller"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/burst_oracle.py", "command": "python scripts/experiments/burst_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -51,4 +51,5 @@ The best delivery count among active policies attaining the pooled minimum still
 - Enables [Five controller examples on a directed graph](../proofs/controller-cases.md)
 - Enables [A mixed-age guarantee on actual packet schedules](../proofs/ages.md)
 - Enables [What can an optimal controller recover from old reports?](../../causeways/controller.md)
+- Enables [Independent checks of mixed reporting and reconfiguration](controller-audit.md)
 - [Research index](../../INDEX.md)

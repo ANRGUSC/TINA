@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-decisions", "sea-forecast"]
-enables: ["refuted-younger", "proof-posterior", "proof-simulation"]
+enables: ["refuted-younger", "proof-posterior", "proof-simulation", "audit-controller"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/DecisionPaths.lean", "theorems": ["Routing.Decision.Law.path_regret", "Routing.Decision.Law.common_walk_iff", "Routing.Decision.Law.strict_iff_cut"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/age_oracle.py", "command": "python scripts/experiments/age_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -108,4 +108,5 @@ The graph calculations agree with [DecisionPaths.lean](../../lean/Sea/DecisionPa
 - Enables [Replacing every report by a younger one always helps](younger.md)
 - Enables [When every possible route pays for missing information](../proofs/posterior.md)
 - Enables [When can one report simulate another?](../proofs/simulation.md)
+- Enables [Independent checks of mixed reporting and reconfiguration](controller-audit.md)
 - [Research index](../../INDEX.md)

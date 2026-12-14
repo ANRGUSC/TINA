@@ -6,6 +6,7 @@
 
 - **Start here** · [When does backpressure win on both metrics?](causeways/routing.md)
 - [Five paired traces](anchors/ANCHORS.md)
+- [Five finite queue graphs](anchors/graphs.md)
 - [A route change has to beat the next admission](nodes/direct/first-hit.md)
 - [Deriving a reaction lag from live link feedback](nodes/hybrid/estimator.md)
 - [A paired diamond simulation with feedback on both sides](nodes/hybrid/network.md)

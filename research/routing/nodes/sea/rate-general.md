@@ -35,7 +35,9 @@ each epoch's payments in units of that number of offers. Assume the
 following conditions.
 
 * There are finite signal and action sets and a fixed finite set of
-  information states. The controller can compute its state from its
+  information states. Each state has a fixed action menu independent of the horizon
+  and redraw probability. The controller can compute its initial and
+  current state from its
   signals and remembered actions. At **every** history, including
   histories after deviations, its nonempty menu, the conditional mean
   payment pair $g_r(s,a)$ and the conditional next-state row $P_r(s,a)$

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rate"]
-enables: []
+enables: ["proof-queue-support"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RateDual.lean", "theorems": ["Routing.RateDual.mix", "Routing.RateDual.mix_tight", "Routing.RateDual.infeasible", "Routing.RateDual.lower", "Routing.RateDual.pooled", "Routing.RateDual.equality", "Routing.RateDual.optimal", "Routing.RateDual.coin_mass", "Routing.RateDual.coin_floor", "Routing.RateDual.two_point"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -84,4 +84,5 @@ deterministic program remain specific to the routing problem.
 ## Connected nodes
 
 - Uses [When can a private coin save attempts?](../../anchors/rate.md)
+- Enables [How to price queue histories using the full mask posterior](../proofs/queue-support.md)
 - [Research index](../../INDEX.md)

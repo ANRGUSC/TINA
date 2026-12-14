@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-growing", "proof-visibility", "proof-segments"]
-enables: ["causeway-rare", "oracle-rare-audit"]
+enables: ["causeway-rare", "oracle-rare-audit", "proof-slow-limit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/slow.py", "command": "python scripts/experiments/slow.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -230,4 +230,5 @@ $h$ in the table certifies $h/10^{12}<C(\alpha)<(h+1)/10^{12}$.
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
 - Enables [When can a local sender lose more often and still deliver more?](../../causeways/rare.md)
 - Enables [Independent replay and proof boundaries for the fifth cycle](../oracles/rare-audit.md)
+- Enables [A limiting crossing with two fast reports and one slow report](slow-limit.md)
 - [Research index](../../INDEX.md)

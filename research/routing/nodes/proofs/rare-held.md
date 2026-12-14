@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "hybrid-standby", "anchor-rare"]
-enables: ["hybrid-bracket", "hybrid-rare", "proof-stability", "causeway-rare", "oracle-rare-audit"]
+enables: ["hybrid-bracket", "hybrid-rare", "proof-stability", "causeway-rare", "oracle-rare-audit", "proof-slow-short"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rare_held.py", "command": "python scripts/experiments/rare_held.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -337,4 +337,5 @@ alternating sums through orders $n,n+1$ for each exponential.
 - Enables [The held route wins more often even when recency loses fewer offers](stability.md)
 - Enables [When can a local sender lose more often and still deliver more?](../../causeways/rare.md)
 - Enables [Independent replay and proof boundaries for the fifth cycle](../oracles/rare-audit.md)
+- Enables [Why a third report of age two already moves the crossing](slow-short.md)
 - [Research index](../../INDEX.md)

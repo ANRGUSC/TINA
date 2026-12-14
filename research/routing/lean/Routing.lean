@@ -21,6 +21,7 @@ import Sea.Distance
 import Sea.Energy
 import Sea.Epoch
 import Sea.FixedOrder
+import Sea.FixedRate
 import Sea.Forecast
 import Sea.ForecastExtra
 import Sea.Frozen
@@ -76,6 +77,7 @@ import Sea.Review
 import Sea.ReviewLink
 import Sea.Saturation
 import Sea.Schedule
+import Sea.SlowLimit
 import Sea.StrictForecast
 import Sea.Subset
 import Sea.SwitchBudget
@@ -88,6 +90,7 @@ import Sea.Timing
 import Sea.Waiting
 import Hybrid.Accounting
 import Hybrid.Estimator
+import Hybrid.PairPrice
 import Hybrid.RareBracket
 import Hybrid.RareStandby
 import Hybrid.Recovery
@@ -99,6 +102,7 @@ import Causeway.GraphCases
 import Causeway.ObservationCases
 import Causeway.Persistence
 import Causeway.Rare
+import Causeway.Rate
 import Causeway.Recovery
 import Causeway.RemoteCut
 import Causeway.Separation

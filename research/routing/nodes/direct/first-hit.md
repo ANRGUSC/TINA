@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["sea-capacity", "oracle-recovery"]
-enables: ["oracle-search"]
+enables: ["oracle-search", "hybrid-estimator"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/Burst.lean", "theorems": ["Routing.Burst.exact_threshold", "Routing.Burst.switched_counts", "Routing.Burst.stuck_counts"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -42,4 +42,5 @@ establish any protocol's reaction time.
 - Uses [How a missed slot becomes a loss](../sea/capacity.md)
 - Uses [Independent recovery of all five anchors](../oracles/recovery.md)
 - Enables [Independent search over schedules and information sets](../oracles/search.md)
+- Enables [Deriving a reaction lag from live link feedback](../hybrid/estimator.md)
 - [Research index](../../INDEX.md)

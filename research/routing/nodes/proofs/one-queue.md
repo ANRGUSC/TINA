@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["anchor-five"]
-enables: []
+enables: ["proof-storage"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Waiting.lean", "theorems": ["Waiting.queue_le", "Waiting.drops_exact", "Waiting.drops_le", "Waiting.drops_lt_iff", "Waiting.delivered_exact", "Waiting.drops_gap_le", "Waiting.onlyBad_paths", "Waiting.drained_delivered_exact", "Waiting.onlyBad_rate_lt_iff"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -45,4 +45,5 @@ the comparison.
 ## Connected nodes
 
 - Uses [Five paired traces](../../anchors/ANCHORS.md)
+- Enables [How much storage can backpressure actually use?](storage.md)
 - [Research index](../../INDEX.md)

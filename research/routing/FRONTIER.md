@@ -26,3 +26,11 @@ The initial traces motivate four tests with a direct counterexample or proof tar
 | Tandem buffers under differential forwarding | 5+5+5−1 = 14 | 2 |
 | Markov flips and a causal ACK rule | 5+5+5−1 = 14 | 2 |
 | Compute response delay from live link updates and a parent margin | 5+5+4−1 = 13 | 2 |
+
+## Boundary checks
+
+| Candidate | Score | Budget |
+|---|---|---:|
+| All histories under independent fair interference | 5+5+5−1 = 14 | 2 |
+| General queue capacities in the Markov comparison | 5+4+5−1 = 13 | 2 |
+| Held packets, stopped observations and recovery probes | 4+5+5−1 = 13 | 2 |

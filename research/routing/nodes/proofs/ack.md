@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-forecast", "proof-commitment"]
-enables: ["oracle-burst", "proof-control", "proof-locked"]
+enables: ["oracle-burst", "proof-control", "proof-locked", "proof-delegation"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Forecast.lean", "theorems": ["Forecast.horizon_floor", "Forecast.horizon_exact", "Forecast.observation_floor", "Forecast.lottery_exact"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/ForecastExtra.lean", "theorems": ["Forecast.universal_formula", "Forecast.optimal_horizon", "Forecast.lottery_drops", "Forecast.lottery_pooled"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/StrictForecast.lean", "theorems": ["Forecast.bellman_lower", "Forecast.drops_value", "Forecast.drops_boundary", "Forecast.profile_strict_iff", "Forecast.profile_pooled_iff"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/SwitchBudget.lean", "theorems": ["Forecast.flips_strict", "Forecast.calendar_drops_iff", "Forecast.calendar_pooled_iff", "Forecast.budget_drops_iff", "Forecast.budget_pooled_iff"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -55,4 +55,5 @@ For the information row, admissible policies may use the full prefix through eac
 - Enables [Independent replay of optimal delayed service](../oracles/burst.md)
 - Enables [When a control graph forces a strict queue penalty](control.md)
 - Enables [Exactly when delays and fixed updates force a loss](locked.md)
+- Enables [What can one installed program do with an ACK?](programs-feedback.md)
 - [Research index](../../INDEX.md)

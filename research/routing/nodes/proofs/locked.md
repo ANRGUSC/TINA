@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-control", "proof-ack"]
-enables: []
+enables: ["oracle-calendar", "proof-age-schedule", "proof-disruption", "proof-reconfigure"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RemoteControl.lean", "theorems": ["Routing.Telemetry.repeat_possible", "Routing.Telemetry.repeat_honors", "Routing.Telemetry.repeat_drops", "Routing.Telemetry.joint_drops_iff", "Routing.Telemetry.joint_pooled_iff", "Routing.Telemetry.joint_win"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/Calendar.lean", "theorems": ["Forecast.Calendar.closed", "Forecast.Calendar.lower", "Forecast.Calendar.legal", "Forecast.Calendar.realizes", "Forecast.Calendar.optimum", "Forecast.Calendar.two_choices"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -46,4 +46,8 @@ Multiplying by $((1-q)/q)$ for every locked date gives the ratio to the ACK mini
 
 - Uses [When a control graph forces a strict queue penalty](control.md)
 - Uses [Three sharp limits on optimal service with a finite buffer](ack.md)
+- Enables [Independent checks of holds, charges and forecast reversals](../oracles/calendar.md)
+- Enables [A mixed-age guarantee on actual packet schedules](ages.md)
+- Enables [When reconfiguration consumes a service slot](disruption.md)
+- Enables [Is it worth changing routes for a single hold?](reconfigure.md)
 - [Research index](../../INDEX.md)

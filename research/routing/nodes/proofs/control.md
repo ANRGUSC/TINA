@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-ack", "sea-telemetry"]
-enables: ["oracle-burst", "proof-locked"]
+enables: ["oracle-burst", "proof-locked", "proof-review"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/ControlCut.lean", "theorems": ["Routing.Telemetry.full_trace", "Routing.Telemetry.cut_sealed", "Routing.Telemetry.cut_blind", "Routing.Telemetry.graph_drops_iff", "Routing.Telemetry.graph_pooled_iff", "Routing.Telemetry.periodic_graph", "Routing.Telemetry.two_sensor_cut", "Routing.Telemetry.two_sensor_cost"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -60,4 +60,5 @@ The controller's miss probabilities are $1/4,1/4,3/8,3/8$. With capacity one, su
 - Uses [Which measurements can influence this command?](../sea/telemetry.md)
 - Enables [Independent replay of optimal delayed service](../oracles/burst.md)
 - Enables [Exactly when delays and fixed updates force a loss](locked.md)
+- Enables [Which future reviews change the decision now?](review.md)
 - [Research index](../../INDEX.md)

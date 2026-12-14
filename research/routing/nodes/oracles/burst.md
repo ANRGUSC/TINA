@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-ack", "proof-control"]
-enables: ["proof-controller-cases"]
+enables: ["proof-controller-cases", "proof-age-schedule"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/burst_oracle.py", "command": "python scripts/experiments/burst_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -49,4 +49,5 @@ The best delivery count among active policies attaining the pooled minimum still
 - Uses [Three sharp limits on optimal service with a finite buffer](../proofs/ack.md)
 - Uses [When a control graph forces a strict queue penalty](../proofs/control.md)
 - Enables [Five controller examples on a directed graph](../proofs/controller-cases.md)
+- Enables [A mixed-age guarantee on actual packet schedules](../proofs/ages.md)
 - [Research index](../../INDEX.md)

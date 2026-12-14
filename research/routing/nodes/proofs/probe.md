@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-many", "sea-decisions"]
-enables: ["direct-controller"]
+enables: ["direct-controller", "direct-relay-hold"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Probe.lean", "theorems": ["Relay.Markets.Probe.exit_ack", "Relay.Markets.Probe.queue_bit", "Relay.Markets.Probe.minimum_iff", "Relay.Markets.Probe.attained", "Relay.Markets.Probe.lottery_bound", "Relay.Markets.Probe.zero_iff", "Relay.Markets.Probe.both_iff", "Relay.Markets.Probe.Example.same_marginals", "Relay.Markets.Probe.Example.optimal_losses"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -55,4 +55,5 @@ Each lane works with probability $1/2$ in either row. In the first, if 0 fails, 
 - Uses [Two exact delay thresholds with arbitrary correlated outages](many-relays.md)
 - Uses [What is a complete transcript worth?](../sea/decisions.md)
 - Enables [One delayed observation can settle a routing decision](../direct/controller.md)
+- Enables [A change in the ranking on three relay paths](../direct/relay-hold.md)
 - [Research index](../../INDEX.md)

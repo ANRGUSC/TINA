@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-controller", "proof-posterior", "oracle-burst", "proof-simulation"]
-enables: []
+enables: ["proof-age-schedule"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/ObservationCases.lean", "theorems": ["ControllerExamples.graph_lag", "ControllerExamples.score_exact", "ControllerExamples.pair_values", "ControllerExamples.equal_means", "ControllerExamples.distinct_choices", "ControllerExamples.equal_age_case", "ControllerExamples.equal_age_order", "ControllerExamples.shared_posterior", "ControllerExamples.shared_reversal", "ControllerExamples.fifo_choices"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "anchors/scripts/mixed_anchors.py", "command": "python anchors/scripts/mixed_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -35,4 +35,5 @@ The [independent enumeration](../oracles/age.md) also checks phase changes in re
 - Uses [When every possible route pays for missing information](posterior.md)
 - Uses [Independent replay of optimal delayed service](../oracles/burst.md)
 - Uses [When can one report simulate another?](simulation.md)
+- Enables [A mixed-age guarantee on actual packet schedules](ages.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-capacity", "sea-forecast"]
-enables: ["proof-ack"]
+enables: ["proof-ack", "proof-age-schedule"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Commitment.lean", "theorems": ["Commitment.drop_bounds", "Commitment.sharp_win", "Commitment.split_win", "Commitment.strict_win"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/CommitmentSharp.lean", "theorems": ["Commitment.sharp_witness", "Commitment.sharp_iff"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/CommitmentIdle.lean", "theorems": ["Commitment.idle_bound", "Commitment.idle_exact", "Commitment.idle_compare", "Commitment.delayed_test", "Commitment.mixed_test"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -78,4 +78,5 @@ then every remote policy has **strictly more drops or a strictly higher pooled c
 - Uses [How a missed slot becomes a loss](../sea/capacity.md)
 - Uses [Prediction at the age of actual use](../sea/forecast.md)
 - Enables [Three sharp limits on optimal service with a finite buffer](ack.md)
+- Enables [A mixed-age guarantee on actual packet schedules](ages.md)
 - [Research index](../../INDEX.md)

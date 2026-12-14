@@ -122,7 +122,7 @@ Run [epoch_anchors.py](scripts/epoch_anchors.py) with Python 3. It emits exact J
 - Enables [What one held relay command costs](../nodes/sea/epoch.md)
 - Enables [One copy inequality and one redraw inequality control every horizon](../nodes/sea/renewal.md)
 - Enables [Nine-offer checks of report memory and queue rules](../nodes/oracles/epoch-oracle.md)
-- Enables [A fixed priority among vacant relays remains optimal](../nodes/oracles/fixed-priority.md)
+- Enables [The fixed A, B, C order among vacant relays remains optimal](../nodes/oracles/fixed-priority.md)
 - Enables [Latest reports plus previous commands always suffice](../nodes/oracles/short-memory.md)
 - Enables [From relay actions to a strict comparison of optimized losses](../nodes/proofs/epoch-entry.md)
 - [Research index](../INDEX.md)

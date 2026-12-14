@@ -29,7 +29,7 @@ The held controller receives every exit bit at its fixed positive
 integer age. Let $a$ be the largest of the three ages, originally 3.
 Monitoring starts at epoch $-a$ in stationarity. Bits are dated and
 arrive at the boundary in time for that epoch's action. No observation
-before installation exposes the current traffic innovation. The
+before installation exposes the current traffic innovation. The held controller sees only dated reports and its own actions, with no queue or sink feedback. The
 queue-only controller sees all queues before each slot, its own
 actions and the law. A first-hop success reveals no other link state.
 

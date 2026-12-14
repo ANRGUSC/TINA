@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-segments", "proof-epoch-memory"]
-enables: ["proof-tail-epochs", "causeway-epochs"]
+enables: ["proof-tail-epochs", "causeway-epochs", "proof-epoch-compare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/horizon.py", "command": "python scripts/experiments/horizon.py", "last_exit_code": 0}, {"path": "scripts/experiments/epochs_plot.py", "command": "python scripts/experiments/epochs_plot.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -67,4 +67,5 @@ The default run checks every bracket. Give the script a list of epoch counts to 
 - Uses [A finite controller can need arbitrarily old reports](epoch-memory.md)
 - Enables [How often can the held policy catch up?](tail.md)
 - Enables [When does local routing beat the best held route?](../../causeways/epochs.md)
+- Enables [For these report ages, the fourth epoch changes the cost ranking](compare.md)
 - [Research index](../../INDEX.md)

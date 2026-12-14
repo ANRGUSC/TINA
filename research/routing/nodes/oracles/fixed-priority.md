@@ -1,6 +1,6 @@
 ---
 id: "refuted-fixed-priority"
-title: "A fixed priority among vacant relays remains optimal"
+title: "The fixed A, B, C order among vacant relays remains optimal"
 state: "S3"
 track: "oracle"
 status: "refuted"
@@ -14,7 +14,7 @@ artifacts: {"lean": [], "python": [{"path": "scripts/experiments/epoch_oracle.py
 extension_hooks: []
 ---
 
-# A fixed priority among vacant relays remains optimal
+# The fixed A, B, C order among vacant relays remains optimal
 
 With three epochs and independent redraws, the queue-only sender can lower loss by $15/8192$ by waiting once on offer four. See the [trace and polynomial](../../anchors/epochs.md) and [independent exhaustive proof](epoch-oracle.md) of optimality of the revised rule at that parameter. The [calculation](../../scripts/experiments/epoch_oracle.py) minimizes over observation histories, including histories changed by the first deviation.
 

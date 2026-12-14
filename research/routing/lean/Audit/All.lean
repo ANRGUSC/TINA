@@ -779,6 +779,12 @@ import Routing
 #print axioms Pressure.rank_submodular
 #print axioms Pressure.rank_tight_iff
 #print axioms Pressure.rank_gain_pos
+#print axioms Routing.RareClock.deficit
+#print axioms Routing.RareClock.jensen
+#print axioms Routing.RareClock.harmonic
+#print axioms Routing.RareClock.axes
+#print axioms Routing.RareClock.grid
+#print axioms Routing.RareClock.matched
 #print axioms Routing.RareLocal.offset_advance
 #print axioms Routing.RareLocal.offset_scaled
 #print axioms Routing.RareLocal.offset_next

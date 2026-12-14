@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rare", "proof-efficiency"]
-enables: []
+enables: ["proof-rare-general"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RareResidual.lean", "theorems": ["Routing.RareResidual.Within.add", "Routing.RareResidual.Within.mono", "Routing.RareResidual.row_upper", "Routing.RareResidual.initial", "Routing.RareResidual.lower_minimum", "Routing.RareResidual.minimum_le_row", "Routing.RareResidual.certify", "Routing.RareResidual.backup_upper", "Routing.RareResidual.nonexpansive", "Routing.RareResidual.telescope", "Routing.RareResidual.from_rows", "Routing.RareResidual.total_constant", "Routing.RareResidual.uniform", "Routing.RareResidual.rare"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H49"]
@@ -119,4 +119,5 @@ model and passing to an analytic limit are separate arguments.
 
 - Uses [What one rare redraw can cost](../../anchors/rare.md)
 - Uses [More deliveries with fewer attempts per delivery](../proofs/efficiency.md)
+- Enables [A limiting crossover for every fixed vector of positive report ages](../proofs/rare-general.md)
 - [Research index](../../INDEX.md)

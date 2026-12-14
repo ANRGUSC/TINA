@@ -41,6 +41,7 @@
 - [Independent enumeration of directed graphs and outage sets](nodes/oracles/graph-checks.md)
 - [Independent enumeration of multi-source admissions](nodes/oracles/multi.md)
 - [Direct checks of priorities and the retry correction](nodes/oracles/priority.md)
+- [Independent replay and proof boundaries for the fifth cycle](nodes/oracles/rare-audit.md)
 - [Finite brackets through 1,600 epochs and a hidden-date test](nodes/oracles/rare.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)

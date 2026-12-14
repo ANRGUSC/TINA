@@ -40,7 +40,7 @@ def drawing():
            'width="1180" height="636" role="img" aria-labelledby="title desc">',
            '<title id="title">How often each controller wins and how much it saves</title>',
            '<desc id="desc">With report ages one, two and three the held controller wins '
-           'strictly more runs throughout. Above 0.11517 expected redraws the local '
+           'strictly more runs throughout. Above the crossover near 0.11517 expected redraws the local '
            'controller saves more packets on average. The curves are limiting values.</desc>',
            f'<rect width="1180" height="636" fill="{bg}"/>',
            '<g font-family="DejaVu Sans, sans-serif">']

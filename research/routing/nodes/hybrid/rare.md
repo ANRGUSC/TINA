@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-rare-reports", "friction-rare", "sea-rare-residual", "proof-epoch-memory", "proof-rare-held", "oracle-rare"]
-enables: ["hybrid-bracket", "proof-stability", "causeway-rare"]
+enables: ["hybrid-bracket", "proof-stability", "causeway-rare", "oracle-rare-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rare_certificate.py", "command": "python scripts/experiments/rare_certificate.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -206,4 +206,5 @@ mathematical arguments outside Lean.
 - Enables [A certified interval for the scaled crossing](bracket.md)
 - Enables [The held route wins more often even when recency loses fewer offers](../proofs/stability.md)
 - Enables [When can a local sender lose more often and still deliver more?](../../causeways/rare.md)
+- Enables [Independent replay and proof boundaries for the fifth cycle](../oracles/rare-audit.md)
 - [Research index](../../INDEX.md)

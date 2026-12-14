@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 636" width="1180" height="636" role="img" aria-labelledby="title desc">
 <title id="title">How often each controller wins and how much it saves</title>
-<desc id="desc">With report ages one, two and three the held controller wins strictly more runs throughout. Above 0.11517 expected redraws the local controller saves more packets on average. The curves are limiting values.</desc>
+<desc id="desc">With report ages one, two and three the held controller wins strictly more runs throughout. Above the crossover near 0.11517 expected redraws the local controller saves more packets on average. The curves are limiting values.</desc>
 <rect width="1180" height="636" fill="#fafbf8"/>
 <g font-family="DejaVu Sans, sans-serif">
 <text x="40" y="50" text-anchor="start" fill="#122f38" font-weight="700" font-size="30">The local sender wins less often, but its wins can be larger</text>

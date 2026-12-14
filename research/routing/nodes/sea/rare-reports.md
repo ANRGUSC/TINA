@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["friction-rare", "proof-epoch-memory"]
-enables: ["hybrid-rare"]
+enables: ["hybrid-rare", "oracle-rare-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RareReports.lean", "theorems": ["Routing.RareReports.dot_add", "Routing.RareReports.dot_scale", "Routing.RareReports.dot_upper", "Routing.RareReports.invariant", "Routing.RareReports.score_upper", "Routing.RareReports.propagate", "Routing.RareReports.averaged", "Routing.RareReports.iterate", "Routing.RareReports.roots", "Routing.RareReports.certificate", "Routing.RareReports.mass", "Routing.RareReports.components", "Routing.RareReports.report_invariant", "Routing.RareReports.flat_residual"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/rare_certificate.py", "command": "python scripts/experiments/rare_certificate.py", "last_exit_code": 0}]}
 extension_hooks: ["H52"]
@@ -107,4 +107,5 @@ finite sums, order comparisons and additions.
 - Uses [Which errors survive the rare-redraw limit?](../friction/rare.md)
 - Uses [A finite controller can need arbitrarily old reports](../proofs/epoch-memory.md)
 - Enables [A finite error bound from all 1,470 action comparisons](../hybrid/rare.md)
+- Enables [Independent replay and proof boundaries for the fifth cycle](../oracles/rare-audit.md)
 - [Research index](../../INDEX.md)

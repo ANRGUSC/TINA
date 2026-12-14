@@ -18,7 +18,6 @@ extension_hooks: ["H51"]
 
 Use the [three-relay experiment](segments.md) with any fixed positive
 integer report ages of maximum $a$. Put $r=1-p=c/E$ with $0\le c\le E$.
-Take limits at fixed $c$ unless otherwise stated.
 The finite bounds allow this entire range. Unless specified, limits and
 uniform first-moment statements fix $c$ and let $E$ grow.
 Run an expected-loss optimizer from each class on the **same masks**.

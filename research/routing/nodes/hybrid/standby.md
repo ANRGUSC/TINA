@@ -8,10 +8,10 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-three", "sea-epoch", "oracle-rare"]
-enables: ["proof-rare-held", "proof-rare-special", "proof-stability"]
+enables: ["proof-rare-held", "proof-rare-special", "proof-stability", "oracle-rare-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/RareStandby.lean", "theorems": ["Routing.RareStandby.independent", "Routing.RareStandby.terminal_queues", "Routing.RareStandby.terminal_live", "Routing.RareStandby.common", "Routing.RareStandby.physical", "Routing.RareStandby.prices", "Routing.RareStandby.range_h", "Routing.RareStandby.edge", "Routing.RareStandby.telescope", "Routing.RareStandby.arbitrary", "Routing.RareStandby.cycle", "Routing.RareStandby.only_C", "Routing.RareStandby.all_C", "Routing.RareStandby.weighted_bound"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/rare_held.py", "command": "python scripts/experiments/rare_held.py", "last_exit_code": 0}]}
-extension_hooks: []
+extension_hooks: ["H54"]
 ---
 
 # Why waiting on C minimizes the mean cost of leaving a dead mask
@@ -120,4 +120,5 @@ also checks each word and tests alternatives after a changed report.
 - Enables [An optimal response to isolated redraws at ages one, two and three](../proofs/rare-held.md)
 - Enables [How the five redraw checks connect to packet transitions](../proofs/special.md)
 - Enables [The held route wins more often even when recency loses fewer offers](../proofs/stability.md)
+- Enables [Independent replay and proof boundaries for the fifth cycle](../oracles/rare-audit.md)
 - [Research index](../../INDEX.md)

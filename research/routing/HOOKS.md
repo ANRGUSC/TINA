@@ -80,3 +80,19 @@ The [short guide](causeways/epochs.md) follows one three-relay program. The foll
 | H46 | [QueueBounds](lean/Sea/QueueBounds.lean) · `invariant`, `exceptional_cubics`, `witness_iff` | Signed integer continuation values and arbitrary prefix lengths. Test whether a different redraw law still admits two bounded differences and one exceptional decision. |
 | H47 | [Frozen](lean/Sea/Frozen.lean) · `queue_lower` and [RatioFloor](lean/Sea/RatioFloor.lean) · `failure_bound`, `pooled_floor` | Arbitrary causal queue histories and fixed lists of independent segment lengths. Add a delivery constraint or weight a nongeometric dwell law over these lists. |
 | H48 | [TailDrops](lean/Sea/TailDrops.lean) · `path_upper`, `held_bound` and [BellmanDrift](lean/Sea/BellmanDrift.lean) · `Kernel.propagate` | Distinguish rejections from lost setup offers. Any finite equal-mass rows can carry signed costs. Change the relative energy of a failed exit, then test whether an eventual drift certificate still separates the policies. |
+
+## Rare redraws and age-dependent control
+
+The [short entry](causeways/rare.md) starts with the packet checks
+in [Rare.lean](lean/Causeway/Rare.lean) and the concrete arithmetic
+in [RareBracket.lean](lean/Hybrid/RareBracket.lean). These more
+general components support other questions.
+
+| ID | Declaration | What it permits and where to use it |
+|---|---|---|
+| H49 | [RareResidual](lean/Sea/RareResidual.lean) · `from_rows`, `telescope`, `rare` | Any finite common-mass Bellman rows, signed costs, terminal payments and time-dependent error estimates. Replace constant-age comparisons with a bounded periodic schedule and estimate a finite correction to the crossing. |
+| H50 | [RareClock](lean/Sea/RareClock.lean) · `grid`, `matched` | The grid bound needs an averaging inequality and axis estimates only. Use a controller with four relays, action-dependent delay or compressed reports and test which of the fixed-point and frozen-horizon hypotheses survive. |
+| H51 | [RareLaw](lean/Sea/RareLaw.lean) · `storage`, `absolute_total`, `continuation`, `repair`, `atom_total` | Storage works on arbitrary tapes and the expectation bound accepts any finite integer law. The three-lane continuation comparisons and the atom calculation can be tested under nonexchangeable exit laws. Seek an optimal tie rule maximizing the paired win probability. |
+| H52 | [RareReports](lean/Sea/RareReports.lean) · `Transport`, `certificate`, `report_invariant` | A finite report space, any nonnegative transport with invariant left weights and arbitrary control-dependent state transitions over those reports. Generate report tables for other fixed ages and certify an explicit finite error even at histories becoming impossible. Paid reports may require a common upper bound for several transports. |
+| H53 | [RareLocal](lean/Sea/RareLocal.lean) · `triangular`, `closed_form` | Arbitrary integer copy and redraw weights and all horizons from two. Extract a correction to the limiting queue loss before minimizing across tied held actions. Check whether other exchangeable redraw laws retain the same reduction. |
+| H54 | [RareStandby](lean/Hybrid/RareStandby.lean) · `common`, `arbitrary` | Overlapping candidate dates, arbitrary installation and finite boundary terms. Change report order or use irregular date weights. Determine when a nonconstant periodic route beats every fixed standby route. |

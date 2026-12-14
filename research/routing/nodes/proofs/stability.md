@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-rare-held", "proof-rare-local", "proof-rare-law", "hybrid-standby", "hybrid-bracket", "hybrid-rare"]
-enables: ["causeway-rare"]
+enables: ["causeway-rare", "oracle-rare-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/stability.py", "command": "python scripts/experiments/stability.py", "last_exit_code": 0}, {"path": "scripts/experiments/rare_plot.py", "command": "python scripts/experiments/rare_plot.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -341,4 +341,5 @@ against the two mean formulas up to the bounded Poisson tail.
 - Uses [A certified interval for the scaled crossing](../hybrid/bracket.md)
 - Uses [A finite error bound from all 1,470 action comparisons](../hybrid/rare.md)
 - Enables [When can a local sender lose more often and still deliver more?](../../causeways/rare.md)
+- Enables [Independent replay and proof boundaries for the fifth cycle](../oracles/rare-audit.md)
 - [Research index](../../INDEX.md)

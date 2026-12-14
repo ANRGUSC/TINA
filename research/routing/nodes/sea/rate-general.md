@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-rare-general", "sea-rare-residual", "sea-epoch", "anchor-rate"]
-enables: []
+enables: ["causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/RateGeneral.lean", "theorems": ["Routing.RateGeneral.dist_nonneg", "Routing.RateGeneral.dist_covers", "Routing.RateGeneral.dist_bound", "Routing.RateGeneral.finite_geometric", "Routing.RateGeneral.repair"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/rate_general.py", "command": "python scripts/experiments/rate_general.py", "last_exit_code": 0}]}
 extension_hooks: ["H55"]
@@ -317,4 +317,5 @@ periodic top-floor example separately.
 - Uses [From Bellman residuals to a uniform horizon error](rare-residual.md)
 - Uses [What one held relay command costs](epoch.md)
 - Uses [When can a private coin save attempts?](../../anchors/rate.md)
+- Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - [Research index](../../INDEX.md)

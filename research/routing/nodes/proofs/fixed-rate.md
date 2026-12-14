@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-epoch", "proof-queue-epochs", "proof-efficiency", "proof-pooled-floor"]
-enables: ["proof-sharp-fixed"]
+enables: ["proof-sharp-fixed", "causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/FixedRate.lean", "theorems": ["Routing.FixedRate.quadratic", "Routing.FixedRate.accumulate", "Routing.FixedRate.rows", "Routing.FixedRate.held", "Routing.FixedRate.held_ratio", "Routing.FixedRate.queue_ratio"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/fixed_rate.py", "command": "python scripts/experiments/fixed_rate.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -224,4 +224,5 @@ and frozen limits is used.
 - Uses [More deliveries with fewer attempts per delivery](efficiency.md)
 - Uses [Five halves is sharp only with at most one delivery](floor.md)
 - Enables [One unresolved lane gives the sharp queue price above half rate](sharp-fixed.md)
+- Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - [Research index](../../INDEX.md)

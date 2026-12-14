@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-ledger", "proof-matching-queue", "proof-held-rate"]
-enables: ["proof-aged-graph"]
+enables: ["proof-aged-graph", "causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MatchFlow.lean", "theorems": ["Routing.MatchFlow.boundary", "Routing.MatchFlow.packet", "Routing.MatchFlow.marginal", "Routing.MatchFlow.history", "Routing.MatchFlow.telescope", "Routing.MatchFlow.aggregate", "Routing.MatchFlow.lower", "Routing.MatchFlow.upper", "Routing.MatchFlow.packet_totals", "Routing.MatchFlow.flags", "Routing.MatchFlow.prices", "Routing.MatchFlow.lane_prices", "Routing.MatchFlow.matched", "Routing.MatchFlow.matched_total", "Routing.MatchFlow.drain", "Routing.MatchFlow.rescale"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/matching_held.py", "command": "python scripts/experiments/matching_held.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -253,4 +253,5 @@ action and estimates on tracking errors belong to the application.
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
 - Uses [The least pooled cost of a held route at a delivery floor](held-rate.md)
 - Enables [A graph scaling law for stale reports](aged-graph.md)
+- Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - [Research index](../../INDEX.md)

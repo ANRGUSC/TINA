@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rate", "proof-rate-frozen", "proof-segments", "direct-rate-memory"]
-enables: ["proof-queue-support", "proof-rate-frontier"]
+enables: ["proof-queue-support", "proof-rate-frontier", "causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/rate_oracle.py", "command": "python scripts/experiments/rate_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -196,4 +196,5 @@ with A in the least significant bit.
 - Uses [Are latest queue tests sufficient at every transmission price?](../direct/rate-memory.md)
 - Enables [How to price queue histories using the full mask posterior](../proofs/queue-support.md)
 - Enables [An exact finite optimizer for a required delivery rate](../proofs/rate-frontier.md)
+- Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - [Research index](../../INDEX.md)

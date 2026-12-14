@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-queue-rate", "proof-held-rate", "sea-price-probe"]
-enables: []
+enables: ["causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/Idle.lean", "theorems": ["Routing.Idle.idle_mean", "Routing.Idle.lines", "Routing.Idle.vertices", "Routing.Idle.ordered"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/idle.py", "command": "python scripts/experiments/idle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -202,4 +202,5 @@ summation and policy argument are in prose.
 - Uses [The optimal queue sender has three operating regimes](../proofs/queue-rate.md)
 - Uses [The least pooled cost of a held route at a delivery floor](../proofs/held-rate.md)
 - Uses [What the next queue test does to a price bound](../sea/price-probe.md)
+- Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - [Research index](../../INDEX.md)

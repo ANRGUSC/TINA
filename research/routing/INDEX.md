@@ -4,6 +4,7 @@
 
 ## Verified
 
+- **Start here** · [The price of a delivery guarantee](causeways/rate.md)
 - **Start here** · [What can an optimal controller recover from old reports?](causeways/controller.md)
 - **Start here** · [When does local routing beat the best held route?](causeways/epochs.md)
 - **Start here** · [How much traffic fits during an outage?](causeways/graphs.md)

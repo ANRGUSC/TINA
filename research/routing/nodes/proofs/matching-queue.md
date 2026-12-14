@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-ledger", "proof-queue-rate"]
-enables: ["proof-aged-graph", "proof-matching-held"]
+enables: ["proof-aged-graph", "proof-matching-held", "causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MatchTests.lean", "theorems": ["Routing.MatchTests.sum_eq", "Routing.MatchTests.tested", "Routing.MatchTests.identity", "Routing.MatchTests.omission_cost", "Routing.MatchTests.telescope", "Routing.MatchTests.copies", "Routing.MatchTests.additions", "Routing.MatchTests.stretch", "Routing.MatchTests.competition", "Routing.MatchTests.vector", "Routing.MatchTests.premium", "Routing.MatchTests.strict", "Routing.MatchTests.aggregate", "Routing.MatchTests.complete"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/matching_queue.py", "command": "python scripts/experiments/matching_queue.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -256,6 +256,36 @@ four checks cover later additions, unmatched labels, weighted live
 admissions and the terminal saving relative to $C$. These are
 finite tests without setup. The general proof and limits are above.
 
+## Exact vectors, including unequal traffic shares
+
+An individual source can receive more than its floor under (1).
+For an **exact** nonzero limiting vector at cost $C$, test all signed
+$|w_i|\le1$ and replace $M_w(D\cap X)$ in $h$ by the best weight
+among matchings **covering every relay** in $D\cap X$. This change
+is necessary and sufficient.
+
+For necessity retain the argument of (3) through the competition
+bound. In each slot delete admissions outside the pruned set of live
+labels, charging at most one per deleted admission as before, even
+for negative weights. Extend the retained matching to cover every
+live label in that pruned set. Every augmentation preserves the old
+sources and costs at most one in signed weight. A missing live label
+of that set either accounts for a marked omission, or served an
+entering resident in the first slot of the stretch. Such residents
+cost at most $d$ per stretch. Thus add $\mathbb E B/H$ and another
+$d(1+(E-1)r)/H$ to the right side of (3) with this new $h$.
+Both terms vanish at the least cost. Sufficiency follows by ordinary
+convex separation using all signed directions. The construction
+above can use any full covering assignment on each live subset,
+including a signed maximizer.
+
+For instance on the complete two-source example, $(3/4,0)$ is a
+floor at cost three. It cannot be the exact rate vector at that
+price. With the second source silent in the limit, a preselected
+pair with both relays live would require service from the second
+source, so a positive mixture weight on any pair is impossible.
+One preselected relay gives the first source at most $1/2$.
+
 ## Formal scope
 
 [MatchTests.lean](../../lean/Sea/MatchTests.lean) clears denominators
@@ -279,4 +309,5 @@ limits are proved in prose.
 - Uses [The optimal queue sender has three operating regimes](queue-rate.md)
 - Enables [A graph scaling law for stale reports](aged-graph.md)
 - Enables [The full cost and delivery boundary for a held matching on any bipartite graph](matching-held.md)
+- Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - [Research index](../../INDEX.md)

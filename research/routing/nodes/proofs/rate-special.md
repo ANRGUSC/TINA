@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rate", "proof-pooled-floor", "proof-frozen", "sea-rate-dual", "proof-rate-frozen"]
-enables: ["proof-rate-frontier"]
+enables: ["proof-rate-frontier", "causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/Rate.lean", "theorems": ["Routing.Rate.represent", "Routing.Rate.all_queues", "Routing.Rate.deterministic", "Routing.Rate.support3", "Routing.Rate.all_mixtures", "Routing.Rate.queue_infeasible", "Routing.Rate.queue_values", "Routing.Rate.queue_attained", "Routing.Rate.one_command", "Routing.Rate.held_three", "Routing.Rate.on_dead", "Routing.Rate.held_values", "Routing.Rate.held_optimum", "Routing.Rate.frozen_probe", "Routing.Rate.redraw_probe", "Routing.Rate.two_epoch_points", "Routing.Rate.before_bound", "Routing.Rate.before_value", "Routing.Rate.queue_six", "Routing.Rate.frozen_lower", "Routing.Rate.frozen_attained", "Routing.Rate.left_endpoints", "Routing.Rate.redraw_coins"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -136,4 +136,5 @@ Lean checks attainability. The lower bounds come from the
 - Uses [One supporting line certifies a delivery floor](../sea/rate-dual.md)
 - Uses [Exact attempt costs at every frozen delivery floor](rate-frozen.md)
 - Enables [An exact finite optimizer for a required delivery rate](rate-frontier.md)
+- Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - [Research index](../../INDEX.md)

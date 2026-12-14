@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-queue-rate", "proof-held-rate", "proof-pooled-floor"]
-enables: []
+enables: ["causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/price_cross.py", "command": "python scripts/experiments/price_cross.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -215,4 +215,5 @@ For $x\ge64$ it uses $[0,2^{-64}]$. No floating point sign is used.
 - Uses [The optimal queue sender has three operating regimes](queue-rate.md)
 - Uses [The least pooled cost of a held route at a delivery floor](held-rate.md)
 - Uses [Five halves is sharp only with at most one delivery](floor.md)
+- Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - [Research index](../../INDEX.md)

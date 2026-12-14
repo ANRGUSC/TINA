@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-slow-limit", "proof-rare-held", "proof-segments"]
-enables: []
+enables: ["causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SlowLimit.lean", "theorems": ["Routing.SlowLimit.partialResponse", "Routing.SlowLimit.stable", "Routing.SlowLimit.deadTable", "Routing.SlowLimit.adjacent", "Routing.SlowLimit.overlap"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/slow_short.py", "command": "python scripts/experiments/slow_short.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -221,4 +221,5 @@ one more in conditional mean before continuation.
 - Uses [A limiting crossing with two fast reports and one slow report](slow-limit.md)
 - Uses [An optimal response to isolated redraws at ages one, two and three](rare-held.md)
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
+- Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - [Research index](../../INDEX.md)

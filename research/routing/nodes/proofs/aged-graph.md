@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-held", "proof-matching-queue", "proof-slow-limit"]
-enables: []
+enables: ["causeway-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/AgedGraph.lean", "theorems": ["Routing.AgedGraph.splitMass", "Routing.AgedGraph.silent", "Routing.AgedGraph.changedReturn", "Routing.AgedGraph.partition", "Routing.AgedGraph.matchingValue", "Routing.AgedGraph.complement", "Routing.AgedGraph.ceiling", "Routing.AgedGraph.history", "Routing.AgedGraph.simultaneous", "Routing.AgedGraph.optimum", "Routing.AgedGraph.rejection", "Routing.AgedGraph.premium"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/aged_graph.py", "command": "python scripts/experiments/aged_graph.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -22,7 +22,8 @@ matching into those relays. Use [held matchings](matching-held.md)
 with idle permitted, positive integer report ages and stationary
 monitoring. The controller sees dated bits, its own commands and
 independent random bits. **It receives no service or queue feedback.**
-Keep each age fixed within a run. Use $b\ge2$ slots per epoch, one possible setup slot, and one final
+Keep each age fixed within a run.
+Use $b\ge2$ slots per epoch, one possible setup slot, and one final
 recovery. Write $p=1-r$ for the probability of copying the mask.
 Take $r\to0$, $Er\to\infty$ with graph and hold length fixed.
 
@@ -51,7 +52,7 @@ For independent bits and every fixed total floor in $(0,sm)$
 [queue-only waiting](matching-queue.md) costs $1+1/s$ in the limit.
 Thus every $\alpha>0$ forces a strict disadvantage for even the best
 held algorithm at these floors. At $\alpha=\infty$ (2) is sharp
-through $sm$ as a limiting rate. At $\alpha=0$ the bound is sharp
+at positive rates through $sm$ as a limiting rate. At $\alpha=0$ the bound is sharp
 through the full capacity if **all** report ages times $r$ vanish.
 The exact attempt cost at intermediate delays is open.
 
@@ -62,31 +63,38 @@ relay $j$ works, given **all** available reports. For nonnegative
 source weights $w_i$, the optimal weighted deliveries per slot equal
 $$
  \mathbb E\max_{D\text{ matching}}\sum_{ij\in D} w_i\pi_j
- +O_w(\sqrt r+1/E). \tag{3}
+ +O_w(r+1/E). \tag{3}
 $$
 This holds uniformly in the ages and for any joint draw law.
 Allowing matchings to omit sources makes these support values
 characterize the whole limiting downward closed region by separation.
 Equivalently one may take the averaged convex hull of vectors with
 entry $\pi_j$ at each matched source and zero elsewhere. For each
-such vector, sample a matching from the desired distribution given
-the report state at each block start in the construction below.
+such vector, sample a table of matchings once at startup using the desired
+distribution for each possible posterior vector.
 
 For the upper bound, blocked exits take at most one packet per
 relay per constant stretch. All other admissions are bounded by the
 edge count into working relays under the chosen matching. Conditional
 expectation gives (3) as an upper bound up to $O_w(r+1/E)$.
-The observation law is independent of every command. In particular,
-an inference based on a route change supplies no additional current
-information. For a lower bound take blocks of $\lceil r^{-1/2}\rceil$
-epochs. At the start maximize the displayed sum, breaking ties by a
-fixed order. Use that matching throughout the block. Under a frozen
-mask, a matched working relay can lose at most its first slot to an
-old resident or setup. A redraw inside the block has probability at
-most $r\lceil r^{-1/2}\rceil$. Charge the whole block in that case.
-The initial posterior has the same law at every deterministic start
-by stationarity. Counting a last short block by its actual length
-gives the claimed error.
+Commands cannot influence the report process. Given the full report
+history, a route chosen from it using independent private randomness
+supplies no additional current information.
+
+For the lower bound use a fixed maximizing matching for each
+posterior. The calculation below shows that the vector is determined
+by the oldest complete mask, the terminal restrictions at the report
+dates and the indicators of no visible change in each intervening
+gap. When the epoch advances one step, these summaries stay the same
+unless there is a redraw at one of the **new report dates**.
+In fact, each sliding gap drops its first transition and adds one
+at the other end. If neither changes the mask, the no-change
+indicator for that gap is unchanged. The last gap observes nothing.
+A union bound over distinct dates therefore gives probability at most
+$dr$ of changing commands. A live relay inherits a resident only on
+a redraw. Away from these two events and startup, every selected
+live relay gets $b$ admissions. This proves the uniform error in
+(3), including for an initial random table.
 
 With a common age $a$, the full observed mask $X$ at that date is
 sufficient. Its posterior is $(1-p^a)s+p^a\mathbf1_{j\in X}$.
@@ -96,7 +104,7 @@ every interior vertex matched. The two terms are therefore
 simultaneously maximized, proving (1). In this case use a fixed
 maximizer for each dated mask every epoch. The expected fraction
 of changes is at most $r$, and a live exit can inherit a resident
-only on a redraw. This improves the finite error to $O(r+1/E)$
+only on a redraw. This again gives finite error $O(r+1/E)$
 about the formula with $p^a$ in place of $e^{-\alpha}$.
 
 To prove (2), conditional on the available reports a chosen relay
@@ -215,4 +223,5 @@ combined coefficient $1/s+1/\beta$ with both error terms retained.
 - Uses [The full cost and delivery boundary for a held matching on any bipartite graph](matching-held.md)
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
 - Uses [A limiting crossing with two fast reports and one slow report](slow-limit.md)
+- Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - [Research index](../../INDEX.md)

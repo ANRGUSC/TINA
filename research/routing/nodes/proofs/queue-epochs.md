@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-three", "oracle-epochs"]
-enables: ["proof-epoch-entry", "proof-segments", "anchor-rare", "proof-rare-local", "proof-rare-general", "oracle-rare", "proof-equal", "proof-rare-special", "proof-rare-law", "direct-rate-memory", "proof-fixed-early", "proof-fixed-rate"]
+enables: ["proof-epoch-entry", "proof-segments", "anchor-rare", "proof-rare-local", "proof-rare-general", "oracle-rare", "proof-equal", "proof-rare-special", "proof-rare-law", "direct-rate-memory", "proof-fixed-early", "proof-fixed-rate", "proof-queue-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Recency.lean", "theorems": ["Routing.Recency.stable", "Routing.Recency.fee_loss", "Routing.Recency.sample", "Routing.Recency.drop_bound", "Routing.Recency.checked"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Sea/QueueBounds.lean", "theorems": ["Routing.QueueBounds.denominator", "Routing.QueueBounds.positive", "Routing.QueueBounds.first", "Routing.QueueBounds.offsets", "Routing.QueueBounds.redraw_identity", "Routing.QueueBounds.reduced_x", "Routing.QueueBounds.reduced_g", "Routing.QueueBounds.recurrence", "Routing.QueueBounds.mix", "Routing.QueueBounds.redraw_bounds", "Routing.QueueBounds.advance_box", "Routing.QueueBounds.invariant", "Routing.QueueBounds.cubic_nonnegative", "Routing.QueueBounds.elevate", "Routing.QueueBounds.row_iff", "Routing.QueueBounds.worst_prefix", "Routing.QueueBounds.worst_value", "Routing.QueueBounds.square_iff", "Routing.QueueBounds.residual_iff", "Routing.QueueBounds.threshold_iff", "Routing.QueueBounds.four_gain", "Routing.QueueBounds.sign_iff", "Routing.QueueBounds.exceptional_cubics", "Routing.QueueBounds.bracket", "Routing.QueueBounds.repair_iff", "Routing.QueueBounds.witness_iff"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/queue_epochs.py", "command": "python scripts/experiments/queue_epochs.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -321,4 +321,5 @@ cases. The all-horizon argument above concerns drops only.
 - Enables [Are latest queue tests sufficient at every transmission price?](../direct/rate-memory.md)
 - Enables [A single queue policy wins through 85 percent copying](fixed-early.md)
 - Enables [A higher delivery floor can reverse the winner at fixed persistence](fixed-rate.md)
+- Enables [The optimal queue sender has three operating regimes](queue-rate.md)
 - [Research index](../../INDEX.md)

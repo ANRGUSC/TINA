@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-rate", "proof-segments", "sea-epoch"]
-enables: []
+enables: ["proof-price-cross", "proof-queue-rate"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/HeldRate.lean", "theorems": ["Routing.HeldRate.slope", "Routing.HeldRate.copy", "Routing.HeldRate.fresh", "Routing.HeldRate.relabel", "Routing.HeldRate.rows", "Routing.HeldRate.shrink", "Routing.HeldRate.deficit", "Routing.HeldRate.accumulated", "Routing.HeldRate.chord", "Routing.HeldRate.support"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/held_rate.py", "command": "python scripts/experiments/held_rate.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -274,7 +274,7 @@ virtual command history. The reports are unaffected.
 On the event $H_s$ that every mask from $-a$ through $s$ really was
 dead, the change earns one admission. The next original target is
 full, so the different installation costs no extra admissions
-regardless of that next mask. An extra resident at $j$ can cost at
+regardless of that next mask. Both a stay at a full target and a\nchange lose the first offer before the exit is attempted. An extra resident at $j$ can cost at
 most one later admission because the first resulting rejection
 removes the discrepancy. If the first redraw within the remaining
 $h-1$ epochs makes $j$ live, even that cost disappears. The original
@@ -427,4 +427,6 @@ through degrees 24 and 25.
 - Uses [When can a private coin save attempts?](../../anchors/rate.md)
 - Uses [One crossing at every horizon of at least two epochs](segments.md)
 - Uses [What one held relay command costs](../sea/epoch.md)
+- Enables [A single price crossing below a critical delivery fraction](price-cross.md)
+- Enables [The optimal queue sender has three operating regimes](queue-rate.md)
 - [Research index](../../INDEX.md)

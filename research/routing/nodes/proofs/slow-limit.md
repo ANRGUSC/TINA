@@ -220,6 +220,7 @@ lane of the old mask, or a stay on C after an empty pair.
 **Accounting for the choices.** Before each innovation define a
 reference choice. Use C on an empty pair. On a nonempty pair use
 the actual command if in the pair and otherwise a live fast lane.
+Include the ordinary startup charge once.
 On each redraw charge the blind stay on that choice followed by
 the ordinary response, using the actual fresh mask before averaging. Track C in the reference by the settling rule above.
 The fresh mask is independent of the choice and the table has the
@@ -313,7 +314,11 @@ has probability $O(r)$ in total by conditioning at each start and
 summing the expected number of starts. Changes of the relevant
 reports in the last two epochs also have probability $O(r)$. Away
 from these exceptions and the endpoint and spacing exceptions, the
-packet accounting is exact. On every path both the residual and the
+packet accounting is exact. Here the pathwise reward assigned to a
+visit starting at $j$ is $k(3W_j-2)$ less $1-W_j$ for an interior
+block. Sum these proxies on **all** histories before taking their
+conditional means given the reports at the chosen dates. Conditioning
+on the absence of exceptions could change those means. On every path both the residual and the
 sum of proposed rewards are $O(N+1)$, since each override affects
 only a bounded number of commands or returns. The exceptional cost
 vanishes. This proves the reduction.

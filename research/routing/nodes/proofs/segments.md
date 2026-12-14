@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-queue-epochs", "proof-frozen", "sea-renewal-flags", "sea-odds"]
-enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency", "anchor-rare", "proof-rare-general", "oracle-rare", "proof-equal", "proof-rare-held", "proof-rare-law", "proof-growing", "hybrid-bracket", "proof-slow", "proof-held-rate", "oracle-rate", "proof-rate-frozen", "proof-slow-limit", "proof-slow-short"]
+enables: ["proof-horizon", "proof-tail-epochs", "proof-visibility", "proof-efficiency", "anchor-rare", "proof-rare-general", "oracle-rare", "proof-equal", "proof-rare-held", "proof-rare-law", "proof-growing", "hybrid-bracket", "proof-slow", "proof-held-rate", "oracle-rate", "proof-rate-frozen", "proof-slow-limit", "proof-slow-short", "proof-queue-rate"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/segments.py", "command": "python scripts/experiments/segments.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -493,4 +493,5 @@ distribution and any bounded one-step expected cost.
 - Enables [Exact attempt costs at every frozen delivery floor](rate-frozen.md)
 - Enables [A limiting crossing with two fast reports and one slow report](slow-limit.md)
 - Enables [Why a third report of age two already moves the crossing](slow-short.md)
+- Enables [The optimal queue sender has three operating regimes](queue-rate.md)
 - [Research index](../../INDEX.md)

@@ -16,7 +16,7 @@ LEAN = ROOT / "lean"
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 SCRIPTS = ["anchors/scripts/anchors.py", "scripts/experiments/falsify.py",
            "scripts/experiments/tandem.py", "scripts/experiments/estimator.py",
-           "scripts/experiments/network.py --check"]
+           "scripts/experiments/network.py --check", "scripts/experiments/endpoints.py"]
 
 
 def run(args, cwd=ROOT):

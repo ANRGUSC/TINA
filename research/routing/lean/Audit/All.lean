@@ -155,6 +155,11 @@ import Routing
 #print axioms Waiting.drained_delivered_exact
 #print axioms Waiting.onlyBad_drain
 #print axioms Waiting.onlyBad_rate_lt_iff
+#print axioms Diamond.preserve
+#print axioms Diamond.balance
+#print axioms Diamond.flush
+#print axioms Diamond.budget
+#print axioms Diamond.window
 #print axioms Routing.Estimator.consistent
 #print axioms Routing.Estimator.pressure_tail
 #print axioms Routing.Estimator.tree_tail

@@ -12,6 +12,7 @@
 - [What wakes a held queue after interference clears?](nodes/hybrid/recovery.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)
+- [Why a lower attempt ratio can coexist with more failures](nodes/proofs/attempts.md)
 - [Sharp delay thresholds with arbitrary later feedback](nodes/proofs/feedback.md)
 - [A causal switch can chase yesterday’s good link](nodes/proofs/flips.md)
 - [The flip threshold survives every finite buffer size](nodes/proofs/general-order.md)

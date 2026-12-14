@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["hybrid-estimator", "sea-information", "proof-storage"]
-enables: ["causeway-routing", "hybrid-network"]
+enables: ["causeway-routing", "hybrid-network", "proof-work"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/Recovery.lean", "theorems": ["Routing.Estimator.hold_forever", "Routing.Estimator.sampled_bounds", "Routing.Estimator.eventual_eligibility", "Routing.Estimator.residue"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/estimator.py", "command": "python scripts/experiments/estimator.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -48,4 +48,5 @@ queue implementation by itself.
 - Uses [How much storage can backpressure actually use?](../proofs/storage.md)
 - Enables [When does backpressure win on both metrics?](../../causeways/routing.md)
 - Enables [A paired diamond simulation with feedback on both sides](network.md)
+- Enables [Why a lower attempt ratio can coexist with more failures](../proofs/attempts.md)
 - [Research index](../../INDEX.md)

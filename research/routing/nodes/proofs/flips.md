@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["sea-capacity"]
-enables: ["oracle-search", "refuted-volatility"]
+enables: ["oracle-search", "refuted-volatility", "proof-order"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Markov.lean", "theorems": ["Routing.Markov.mismatch_step", "Routing.Markov.total_mass", "Routing.Markov.total_delivered_pos", "Routing.Markov.failures_gap", "Routing.Markov.drops_gap", "Routing.Markov.crossover"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -48,4 +48,5 @@ between a signal and how it is used matters when interpreting the result.
 - Uses [How a missed slot becomes a loss](../sea/capacity.md)
 - Enables [Independent search over schedules and information sets](../oracles/search.md)
 - Enables [Faster changes alone force a local win](../oracles/volatility.md)
+- Enables [The flip threshold survives every finite buffer size](general-order.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["proof-one-queue"]
-enables: ["refuted-buffer"]
+enables: ["refuted-buffer", "hybrid-recovery"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/Tandem.lean", "theorems": ["Tandem.shape", "Tandem.occupancy_step", "Tandem.pressure_score", "Tandem.tree_score", "Tandem.drops_saved", "Tandem.matched_optimal", "Tandem.effective_full_iff", "Tandem.flush_counts", "Tandem.flush_exists", "Tandem.drain_realizable", "Tandem.cheaper_iff", "Tandem.eleven_two"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/Storage.lean", "theorems": ["Tandem.both_iff", "Tandem.twenty_one"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -70,4 +70,5 @@ its contribution to the testbed.
 
 - Uses [Waiting alone cannot lower losses in a single queue](one-queue.md)
 - Enables [A positive differential always makes more space useful](../oracles/small-source.md)
+- Enables [What wakes a held queue after interference clears?](../hybrid/recovery.md)
 - [Research index](../../INDEX.md)

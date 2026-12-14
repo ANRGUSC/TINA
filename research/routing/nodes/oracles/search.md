@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-14"
 updated: "2026-12-14"
 depends_on: ["direct-bypass", "proof-feedback", "proof-pooled", "proof-flips"]
-enables: ["refuted-volatility"]
+enables: ["refuted-volatility", "proof-order"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/falsify.py", "command": "python scripts/experiments/falsify.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -46,4 +46,5 @@ so it must be separate from tail overflow in further experiments.
 - Uses [A second threshold for transmission efficiency](../proofs/pooled.md)
 - Uses [A causal switch can chase yesterday’s good link](../proofs/flips.md)
 - Enables [Faster changes alone force a local win](volatility.md)
+- Enables [The flip threshold survives every finite buffer size](../proofs/general-order.md)
 - [Research index](../../INDEX.md)

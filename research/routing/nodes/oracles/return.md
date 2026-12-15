@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["oracle-multi-return", "friction-multi-basis", "sea-return-probe", "friction-return-low"]
-enables: ["friction-return-completion", "proof-return-rank"]
+enables: ["friction-return-completion", "proof-return-rank", "oracle-return-audit", "causeway-return"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_oracle.py", "command": "python scripts/experiments/return_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -187,4 +187,6 @@ transfers the new hold to its own silent successor.
 - Uses [Every tight solution can be monotone in the live marks](../friction/return-low.md)
 - Enables [Every costless test set can be extended to a basis at no loss](../friction/return-completion.md)
 - Enables [A return theorem through rank five for fair exits](../proofs/return-rank.md)
+- Enables [Independent replay of the queue price and report-age results](return-audit.md)
+- Enables [Can an unchanged queue hide a reason to switch relays?](../../causeways/return.md)
 - [Research index](../../INDEX.md)

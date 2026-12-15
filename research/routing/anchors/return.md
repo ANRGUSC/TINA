@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph", "friction-multi-basis"]
-enables: ["friction-return-low", "proof-return-gap", "sea-return-probe", "proof-return-frontier"]
+enables: ["friction-return-low", "proof-return-gap", "sea-return-probe", "proof-return-frontier", "causeway-return"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/return_anchors.py", "command": "python anchors/scripts/return_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -126,4 +126,5 @@ equality at the smaller live set.
 - Enables [A strict gap after a silent redraw on three correlated relays](../nodes/proofs/return-gap.md)
 - Enables [The loss from forcing a single probe](../nodes/sea/return-probe.md)
 - Enables [When a fifth relay first lowers the price on an asymmetric graph](../nodes/proofs/return-frontier.md)
+- Enables [Can an unchanged queue hide a reason to switch relays?](../causeways/return.md)
 - [Research index](../INDEX.md)

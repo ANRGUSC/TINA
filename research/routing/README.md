@@ -1,63 +1,70 @@
-# When delayed routing decisions lose on both rate and transmissions
+# How much routing information is a packet worth?
 
-**A single stale report can be harmless. Two can change what any controller can deliver.** The distinction depends on where those relays compete for forwarding opportunities. On a finite source–relay graph we can identify exactly which patterns of delay reduce maximum throughput, compute the amount lost, and give conditions under which a queue policy also spends fewer transmissions per delivery.
+**A fifth relay can more than double the report delay needed for a queue policy to win on both delivery and transmission cost.** The extra relay raises capacity. For ten-slot commitments it does nothing to lower the minimum queue price at any delivery rate the original network could sustain. The held controller can now deliver more, making it harder to beat.
 
-[Mixed-delay theorem](nodes/proofs/multi-mixed.md) · [Joint rate and price bound](nodes/proofs/multi-cross.md) · [Worked queue policy](causeways/multi.md) · [Exact price calculator](nodes/proofs/multi-complete.md) · [Proof index](INDEX.md)
+[Delay theorem](nodes/proofs/return-delay.md) · [Exact price theorem](nodes/proofs/return-rank.md) · [Price calculator](nodes/proofs/return-frontier.md) · [Worked counterexample](causeways/return.md) · [Mixed report ages](cycle-eight.md) · [Proof index](INDEX.md)
 
-## A test you can run on a graph
+## Add one forwarding option
 
-Suppose two sources can each reach any of three relays. If two reports are current on the timescale of interference, the controller can fill the available positions with those working relays and use the third for any remaining place. The age of the third report can grow without limit. With just **one** current report, the other two relays sometimes compete for the last place. Now delay costs throughput.
+Three sources can reach $AB$, $CD$ and $AC$ respectively. Give the third source a new relay $E$. On a fresh draw each exit independently works with probability one half. The held controller knows the law and the entire delayed report history. It installs one matching for an epoch. The queue sender can rematch every slot using current occupancies.
 
-On an arbitrary bipartite graph a *circuit* is a minimal set of relays that cannot all be matched to distinct sources. Every proper subset can. The [exact test](nodes/proofs/multi-mixed.md) is whether **some circuit contains at least two relays whose scaled report ages are positive**. Exactly then, the best held throughput is strictly below what a sender observing the queues can achieve.
+At **1.8 required deliveries per slot**, ask for one queue policy that outdelivers the fastest held controller and spends fewer transmissions per delivery than the cheapest eligible one. The two held optima may use different policies.
 
-To maximize held throughput, visit reported-live relays from youngest to oldest report, then reported-dead relays from oldest to youngest. Keep each relay if some matching still covers the whole selection. This one order works for every possible time of the last change. A controller that knows that time cannot improve the limiting rate.
+![Report-age crossings at a delivery floor of 1.8. At ten slots adding E moves the crossing from 2.95% to 7.06%. At eighteen slots it moves from 2.91% to 5.24%.](return.svg)
 
-Let $M$ be the maximum matching size. Sort the ages $\alpha_i$ from youngest to oldest. The best held delivery rate is
+At an age of 4% and ten slots, without $E$ a queue policy delivers **1.925** at **3.02944** attempts per delivery. The fastest held policy delivers about 1.92035. Any eligible held policy costs at least 3.03979. With $E$ the fastest held policy delivers about 2.19057. Reaching even that rate by queue feedback already costs more than an eligible held policy can pay. The [exact brackets and construction](nodes/proofs/return-delay.md) give the proof, the range of delivery floors and a comparison rule for any extension preserving matching rank.
+
+At eighteen slots $E$ starts [saving transmissions](nodes/proofs/return-frontier.md) above $8719/4608$ deliveries per slot. The delay crossing still moves later. The first graph has capacity $31/16$ and the second $71/32$.
+
+## From unbounded histories to a finite price calculation
+
+A sender can remember an arbitrarily long sequence of queue observations. A smaller optimization records which exits have worked or failed since the **last actual redraw**. It follows the copy schedule through the first disagreement, including every test in that slot. If every observation agrees, a real sender cannot tell which old observations are still current. So the [finite optimization](nodes/proofs/multi-graph.md) initially gives a bound. The question is when it computes the true minimum transmissions per delivery at **every** feasible positive floor.
+
+Let $d$ be the number of usable relays and $M$ the most that can receive simultaneously. Each of the following is sufficient, with no restriction on topology beyond the stated matching model. For common independent live probability $s$, write $q=1-s$.
+
+| Where the finite calculation is exact | What the proof uses |
+|---|---|
+| [$M\le3$ at any $s$, or $s\ge1/2$ and $q(M-3)\le1$](nodes/proofs/return-rank.md) | One fewer retry can cover the cost of testing several relays in stages. Every optimal schedule can continue after silence. |
+| [$(q/s)(d-M)\le1$ at any rank](nodes/proofs/return-spares.md) | Above break-even an optimal initial search tests at least $M$ labels in expectation. Even completing the entire mask has a bounded additional cost. |
+| [Unequal independent probabilities](nodes/proofs/return-unequal.md) | For every feasible set and each member $a$, require $s_a$ times the sum of the other members' failure odds to be at most one. |
+| [Complete graphs at common $s$](nodes/proofs/multi-uniform.md) | Two counts suffice, regardless of rank or number of spares. |
+
+At fair exits this covers **every graph with at most seven relays** and every graph with at most five simultaneous sends, however many relays it has. At 90% reliability those figures become **23 relays** or **13 simultaneous sends**. These are sufficient ranges. Exactness for all independent, equally reliable exits remains open. At larger sizes the calculator can still prove an instance by checking the return after silence.
+
+## What perfect change notifications can buy
+
+Consider a third sender. It sees the queues and learns **after the opening slot** whether interference was redrawn. It never learns an untested bit directly. At floor $\rho$ let $P_Q$ and $P_N$ denote minimum attempts per delivery with queues alone and with these notifications. For independent fresh bits of possibly unequal probabilities, $s_*$ is the least live probability. The [information bound](nodes/proofs/return-flag.md) gives
 $$
- H=sM+\sum_i w_i e^{-\alpha_i}.
+ 0\le P_Q(\rho)-P_N(\rho)\le\frac{1}{s_*\rho}.
 $$
-Here $s$ is the live probability at a redraw. The nonnegative $w_i$ measure the extra throughput from observing each successive relay given the earlier ones. They depend on the topology and ordering. Their sum is the gain from seeing all live states, and the last one is zero. With ordering fixed, another $\log 2$ mean redraw intervals of delay halve that relay's contribution. The gain from making a report current decreases as more reports become current.
+This bound works for any family of feasible send sets closed under deletion. It needs no reserve of unused capacity. At 75% of rank, when feasible, fair exits give an upper bound of 0.02667 attempts per delivery for rank 100 and 0.00267 for rank 1,000. Take the limiting price on each graph before increasing rank.
 
-## One queue policy versus two different optima
+**At maximum delivery the two prices agree exactly on every matching graph.** This common price is independent of the number of slots per epoch. At smaller rates a notification can help. For a fixed reward above break-even, the difference in maximum reward minus failures even decays exponentially with rank at common fixed $s$. This last statement concerns the score, with no uniform exponential claim for all prices.
 
-A rate advantage alone leaves a loophole. The held controller could deliver fewer packets very cheaply. Require at least $\rho$ deliveries per slot. Ask for **one** queue policy that outdelivers the fastest held policy **and** undercuts the cheapest held policy meeting that floor. The two held optima may use completely different algorithms.
+## Where the calculation breaks
 
-For a common report age and any fixed graph with more usable relays than $M$, the [joint threshold](nodes/proofs/multi-cross.md) is **strictly below one mean redraw interval**. Beyond it both gains hold for every positive floor strictly below held capacity. Through a graph-dependent floor covering at least $s^2M$ the threshold is also necessary. For higher floors it can be a conservative bound. Longer commitments cannot raise this threshold when the redraw probability per epoch stays fixed.
+In a [three-relay example](causeways/return.md), observing a second working exit changes the conditional probability that a third works from $1/2$ to $1/10$. A redraw can erase the evidence without changing any visible queue. The local decision is already ambiguous at two slots. At ten slots it first creates a [strict long-run gap](nodes/proofs/return-gap.md) at the tested reward. At a floor of $7809/5120$ the finite program predicts $6611/2603$ attempts per delivery. Every queue policy costs at least $348/137$, a difference of at least $1/2603$. The earlier [convergent optimization](nodes/proofs/multi-limit.md) remains available for correlated draws.
 
-![Two sources, four fair relays. At ten slots the queue price at held capacity crosses the held price at 10.44 percent of a mean redraw interval. The crossing moves earlier for longer commitments after five slots.](multi.svg)
+## What the model measures
 
-For two sources and four fair relays at floor 1.25, the threshold is **14.14%** of a mean redraw interval with three slots per epoch, **10.44%** with ten slots and **7.47%** with eighteen slots. At a quarter of an interval a full-capacity queue policy already wins. Mixed ages also allow a joint gain even with one nearly current report.
+Each saturated source has an offer per slot. First hops form a matching. Each relay holds one packet. All residents, including new admissions, try their exits every slot and retry failures automatically. Both controllers may idle. Held commands repeat even at full relays. Count rejections, failures and successful hops, including terminal recovery. Price is total expected attempts divided by total expected deliveries. Costs of signaling and switching are omitted.
 
-| Complete graph, fair exits, ten slots | Delivery floor | Best held rate | Held attempts per delivery, lower bound | One queue policy, rate | Its attempts per delivery |
-|---|---:|---:|---:|---:|---:|
-| [2 sources, 4 relays](nodes/proofs/multi-four.md), age $1/4$ | 1.25 | 1.48675 | 3.24125 | 1.625 | $3743/1183\approx3.164$ |
-| [4 sources, 8 relays](nodes/proofs/multi-mixed.md), one age zero and seven at $\log16$ | 1.5 | $2381/1024$ | $5443/1536$ | 2.5 | $286/93\approx3.075$ |
+There are $E$ epochs of $b\ge2$ slots. At each boundary the exit mask is independently redrawn with probability $r$ and otherwise persists. The results take $r\to0$ and $Er\to\infty$ at fixed graph and $b$. An age of 4% means a report delay of $a$ epochs with $ra\to0.04$. [Mixed delays](nodes/proofs/multi-mixed.md) have a separate graph criterion.
 
-The first row rounds the held rate to five decimals and rounds the price bound down. The mixed-age price bound is sufficient for separation. The exact minimum held price at every floor remains open.
+The queue sender coordinates from all occupancies. This model isolates a mechanism behind the original backpressure observations. It does not identify that sender with deployed BCP, establish universal dominance over CTP, or measure hardware tail drops.
 
-## What the queue observations buy
+## Reproduce the results
 
-* **More relay choices.** For complete graphs the [exact limiting price curve](nodes/proofs/multi-uniform.md) needs only two counts in its optimization. With two sources and ten slots a fourth fair relay first helps above $839/640$ deliveries per slot and a fifth first helps above $809/512$. Some four-relay workloads require delaying decisions into a third slot once epochs reach 145 slots.
-* **Information from another route.** On [two disconnected groups](causeways/multi.md), a third compulsory retry in one group changes when the other group should test a spare. A shared clock makes this possible even when fresh bits are independent. On arbitrary graphs the [benefit of a perfect redraw signal](nodes/proofs/multi-alarm.md) in attempts per delivery is at most of order $\log M/M$ at proportional floors with proportional capacity slack. Here take the rare-redraw limit on each graph first.
-* **Arbitrary graphs.** A [converging sequence of finite problems](nodes/proofs/multi-limit.md) determines the whole limiting queue region even for correlated redraws with positive marginals. The [smaller linear program](nodes/proofs/multi-graph.md) is exact when the sender can return to an optimal schedule after an unobserved redraw. This works on complete graphs with independent common-probability bits. It passed [57 additional checks](nodes/oracles/multi-return.md). The general return question is open.
-
-## Assumptions and verification
-
-Each saturated source offers one packet per slot. First hops form a matching. Each relay holds one packet and retries every slot. A full relay rejects another first hop. Count all attempts and drain remaining relay packets at the end. The metrics use expected totals. Both controllers may idle. A queue sender can coordinate from all occupancies every slot. A held controller knows the law, receives dated reports and can use arbitrary history and randomness. It installs one matching per epoch and has no extra service feedback. Changing a matching is free at an allowed boundary.
-
-Each epoch has $b\ge2$ slots. Independently with probability $r$ the whole interference mask is redrawn, otherwise it stays fixed. Unless stated otherwise, live bits are independent on a redraw with the same probability $0<s<1$. Report age $a_i$ is at least one epoch. Its scaled age is the limit of $ra_i$ as $r\to0$ and the expected number $Er$ of redraws in $E$ epochs diverges. A scaled age of zero still permits a positive physical delay.
-
-These are results about a finite-buffer model inspired by backpressure routing. The queue sender can use observations beyond a deployed node's own neighborhood. A skipped offer, rejection and failed retry are different events. The theorems do not establish universal BCP dominance over CTP, quantify tail drops on hardware or charge control traffic.
-
-From `research/routing` with Python 3.12 and Lean 4.19.0 run
+From `research/routing`, encode each source by the sum of its neighbors' bits, with $A,B,C,D,E$ worth $1,2,4,8,16$.
 
 ```sh
-python scripts/experiments/multi_mixed.py --graph 7 7 --survival 1 1/2 0 --reports 1
-python scripts/experiments/multi_complete.py --sources 2 --relays 5 --slots 10 --floor 3/2
-python scripts/experiments/multi_twin.py
+python scripts/experiments/return_delay.py --graph 3 12 21 --slots 10
+python scripts/experiments/return_frontier.py --graph 3 12 21 --slots 18 --floor 31/16 > policy.json
+python scripts/experiments/return_frontier.py --verify policy.json
+python scripts/experiments/return_gap.py
 uv run python scripts/verify.py --clean
 ```
 
-The mixed-age inputs are neighborhood bit masks and survival factors $e^{-\alpha_i}$. Lean checks finite structural, arithmetic and history arguments. The probabilistic interpretation, matching reductions, optimization and limits include written proofs. See the [audit](nodes/oracles/multi-audit.md) and [verification receipt](.rising-sea/verification.json).
+The full certificate includes the policy, stationary frequencies and all supporting bounds. The state count can grow as $3^d$. The [audit](nodes/oracles/return-audit.md) distinguishes the Lean results, exact numerical certificates and written arguments. Lean checks the core comparison given paired schedules. The stronger rank construction and the limiting stochastic arguments are written proofs.
 
-[Next questions](FRONTIER.md) · [Reusable lemmas](HOOKS.md) · [Research workflow](skills/rising-sea-research-engine/SKILL.md) · [Checkpoint](.rising-sea/state.json) · [One spare relay](cycle-seven.md) · [Delivery floors](cycle-six.md) · [Earlier delay results](cycle-five.md)
+[Verification receipt](.rising-sea/verification.json) · [Next questions](FRONTIER.md) · [Reusable lemmas](HOOKS.md) · [Research workflow](skills/rising-sea-research-engine/SKILL.md) · [Checkpoint](.rising-sea/state.json) · [Previous cycle](cycle-eight.md)

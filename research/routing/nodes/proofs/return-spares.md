@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-return-rank", "proof-multi-graph", "sea-return-probe", "proof-return-flag"]
-enables: []
+enables: ["oracle-return-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/ReturnProbe.lean", "theorems": ["Routing.ReturnProbe.opener", "Routing.ReturnProbe.Model.exchange", "Routing.ReturnProbe.Cover.extend", "Routing.ReturnProbe.transport", "Routing.ReturnProbe.force", "Routing.ReturnProbe.Step.branches", "Routing.ReturnProbe.Step.propagate", "Routing.ReturnProbe.Step.preserve", "Routing.ReturnProbe.Step.stationary", "Routing.ReturnProbe.Rounds.bounds", "Routing.ReturnProbe.Rounds.loss"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -128,4 +128,5 @@ For $s\ge1/2$ put $n=\lfloor1/(1-s)\rfloor$. The [rank theorem](return-rank.md) 
 - Uses [An exact certificate for hidden changes on a matching graph](multi-graph.md)
 - Uses [The loss from forcing a single probe](../sea/return-probe.md)
 - Uses [How much can perfect change notifications save on an arbitrary graph?](return-flag.md)
+- Enables [Independent replay of the queue price and report-age results](../oracles/return-audit.md)
 - [Research index](../../INDEX.md)

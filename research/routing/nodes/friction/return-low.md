@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-return", "proof-multi-graph", "oracle-multi-return", "proof-multi-uniform"]
-enables: ["sea-return-probe", "oracle-return", "proof-return-unequal"]
+enables: ["sea-return-probe", "oracle-return", "proof-return-unequal", "causeway-return"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_low.py", "command": "python scripts/experiments/return_low.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -116,4 +116,5 @@ tight actions everywhere at every slope.
 - Enables [The loss from forcing a single probe](../sea/return-probe.md)
 - Enables [When a failed resident is worth more than a working relay](../oracles/return.md)
 - Enables [An exact price criterion with unequal exit probabilities](../proofs/return-unequal.md)
+- Enables [Can an unchanged queue hide a reason to switch relays?](../../causeways/return.md)
 - [Research index](../../INDEX.md)

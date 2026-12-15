@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1040" height="393" viewBox="0 0 1040 393">
+<title id="title">When can a queue policy win on both measures?</title>
+<desc id="desc">At 1.8 deliveries per slot, adding a fifth fair relay moves the crossing from 2.95 to 7.06 percent of a mean redraw interval for ten-slot commitments. For eighteen slots it moves from 2.91 to 5.24 percent.</desc>
+<rect width="1040" height="393" fill="#f7f8fa"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#152d44">
+<text x="28" y="38" font-size="24" font-weight="bold">How old must reports be for queues to win on both measures?</text>
+<text x="28" y="70" font-size="16">Floor of 1.8 deliveries per slot  ·  Independent fair exits  ·  Common report age</text>
+<rect x="29" y="93" width="20" height="13" rx="3" fill="#d4dce5"/>
+<text x="59" y="106" font-size="15">No strict joint win</text>
+<rect x="268" y="93" width="20" height="13" rx="3" fill="#077566"/>
+<text x="298" y="106" font-size="15">One policy beats both held optima</text>
+<text x="28" y="172" font-size="17" font-weight="bold">10 slots</text>
+<text x="28" y="210" font-size="17" font-weight="bold">10 slots</text>
+<text x="28" y="263" font-size="17" font-weight="bold">18 slots</text>
+<text x="28" y="301" font-size="17" font-weight="bold">18 slots</text>
+<path d="M245 135V319" stroke="#c7d2dc"/><text x="245" y="341" font-size="15" text-anchor="middle">0%</text>
+<path d="M338 135V319" stroke="#c7d2dc"/><text x="338" y="341" font-size="15" text-anchor="middle">1%</text>
+<path d="M431 135V319" stroke="#c7d2dc"/><text x="431" y="341" font-size="15" text-anchor="middle">2%</text>
+<path d="M524 135V319" stroke="#c7d2dc"/><text x="524" y="341" font-size="15" text-anchor="middle">3%</text>
+<path d="M617 135V319" stroke="#c7d2dc"/><text x="617" y="341" font-size="15" text-anchor="middle">4%</text>
+<path d="M710 135V319" stroke="#c7d2dc"/><text x="710" y="341" font-size="15" text-anchor="middle">5%</text>
+<path d="M803 135V319" stroke="#c7d2dc"/><text x="803" y="341" font-size="15" text-anchor="middle">6%</text>
+<path d="M896 135V319" stroke="#c7d2dc"/><text x="896" y="341" font-size="15" text-anchor="middle">7%</text>
+<path d="M989 135V319" stroke="#c7d2dc"/><text x="989" y="341" font-size="15" text-anchor="middle">8%</text>
+<g>
+<text x="130" y="172" font-size="16">Without E</text>
+<rect x="245" y="152" width="744" height="28" rx="3" fill="#d4dce5"/>
+<rect x="519.6784" y="152" width="469.3216" height="28" rx="3" fill="#077566"/>
+<text x="509.6784" y="172" font-size="16" text-anchor="end" font-weight="bold">2.95%</text>
+</g>
+<g>
+<text x="130" y="210" font-size="16">With E</text>
+<rect x="245" y="190" width="744" height="28" rx="3" fill="#d4dce5"/>
+<rect x="901.8404" y="190" width="87.1596" height="28" rx="3" fill="#077566"/>
+<text x="891.8404" y="210" font-size="16" text-anchor="end" font-weight="bold">7.06%</text>
+</g>
+<g>
+<text x="130" y="263" font-size="16">Without E</text>
+<rect x="245" y="243" width="744" height="28" rx="3" fill="#d4dce5"/>
+<rect x="515.6974" y="243" width="473.3026" height="28" rx="3" fill="#077566"/>
+<text x="505.6974" y="263" font-size="16" text-anchor="end" font-weight="bold">2.91%</text>
+</g>
+<g>
+<text x="130" y="301" font-size="16">With E</text>
+<rect x="245" y="281" width="744" height="28" rx="3" fill="#d4dce5"/>
+<rect x="732.4045" y="281" width="256.5955" height="28" rx="3" fill="#077566"/>
+<text x="722.4045" y="301" font-size="16" text-anchor="end" font-weight="bold">5.24%</text>
+</g>
+<path d="M617 117V317" stroke="#d35a0a" stroke-width="3.5" stroke-dasharray="6 3"/>
+<text x="630" y="126" fill="#9a400b" font-size="15" font-weight="bold">4% example</text>
+<text x="617" y="374" text-anchor="middle" font-size="16" font-weight="bold">Report age as a fraction of the mean time between redraws</text>
+</g>
+</svg>

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-return", "proof-multi-graph", "proof-multi-complete", "proof-multi-limit", "proof-multi-uniform", "friction-multi-basis"]
-enables: ["proof-return-flag", "proof-return-delay", "proof-return-rank"]
+enables: ["proof-return-flag", "proof-return-delay", "proof-return-rank", "oracle-return-audit", "causeway-return"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_frontier.py", "command": "python scripts/experiments/return_frontier.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -279,4 +279,6 @@ also checks legality for 8,000 physical slots with frequent changes.
 - Enables [How much can perfect change notifications save on an arbitrary graph?](return-flag.md)
 - Enables [Adding a relay can more than double the delay needed for a joint win](return-delay.md)
 - Enables [A return theorem through rank five for fair exits](return-rank.md)
+- Enables [Independent replay of the queue price and report-age results](../oracles/return-audit.md)
+- Enables [Can an unchanged queue hide a reason to switch relays?](../../causeways/return.md)
 - [Research index](../../INDEX.md)

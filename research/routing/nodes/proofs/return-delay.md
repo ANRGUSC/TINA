@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-return-frontier", "proof-return-rank", "proof-multi-cross", "proof-matching-held"]
-enables: []
+enables: ["oracle-return-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_delay.py", "command": "python scripts/experiments/return_delay.py", "last_exit_code": 0}, {"path": "scripts/experiments/return_frontier.py", "command": "python scripts/experiments/return_frontier.py", "last_exit_code": 0}, {"path": "scripts/experiments/multi_cross.py", "command": "python scripts/experiments/multi_cross.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -78,4 +78,5 @@ This is the earlier reservation bound with its conservative coefficient one. The
 - Uses [A return theorem through rank five for fair exits](return-rank.md)
 - Uses [A joint advantage before one mean redraw interval on any matching graph](multi-cross.md)
 - Uses [The full cost and delivery boundary for a held matching on any bipartite graph](matching-held.md)
+- Enables [Independent replay of the queue price and report-age results](../oracles/return-audit.md)
 - [Research index](../../INDEX.md)

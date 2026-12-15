@@ -8,7 +8,7 @@ branch_budget_remaining: 1
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["friction-multi-basis", "proof-multi-graph", "oracle-return"]
-enables: ["proof-return-unequal"]
+enables: ["proof-return-unequal", "causeway-return"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_completion.py", "command": "python scripts/experiments/return_completion.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -108,4 +108,5 @@ comparisons in the table.
 - Uses [An exact certificate for hidden changes on a matching graph](../proofs/multi-graph.md)
 - Uses [When a failed resident is worth more than a working relay](../oracles/return.md)
 - Enables [An exact price criterion with unequal exit probabilities](../proofs/return-unequal.md)
+- Enables [Can an unchanged queue hide a reason to switch relays?](../../causeways/return.md)
 - [Research index](../../INDEX.md)

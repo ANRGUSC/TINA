@@ -149,7 +149,7 @@ The [two-group example](causeways/multi.md) instantiates [MultiTwin](lean/Causew
 
 ## Silent changes and transmission prices
 
-The [three-relay calculation](nodes/proofs/return-gap.md) uses [ReturnExample](lean/Causeway/ReturnExample.lean) alone. The following comparisons apply to much larger schedules.
+The [three-relay calculation](causeways/return.md) uses [ReturnExample](lean/Causeway/ReturnExample.lean) alone. The following comparisons apply to much larger schedules.
 
 | ID | Declaration | Generalization and next use |
 |---|---|---|

@@ -4,6 +4,7 @@
 
 ## Verified
 
+- **Start here** · [Can an unchanged queue hide a reason to switch relays?](causeways/return.md)
 - **Start here** · [Can a retry on one route save attempts on a different route?](causeways/multi.md)
 - **Start here** · [Why the best use of a spare relay changes at ten slots](causeways/spare.md)
 - **Start here** · [The price of a delivery guarantee](causeways/rate.md)
@@ -61,6 +62,7 @@
 - [Replaying the delivery-floor and graph results](nodes/oracles/rate-audit.md)
 - [Raising the delivery floor can reverse the cost ranking](nodes/oracles/rate.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
+- [Independent replay of the queue price and report-age results](nodes/oracles/return-audit.md)
 - [When a failed resident is worth more than a working relay](nodes/oracles/return.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)
 - [Independent replay of the waiting rules and price thresholds](nodes/oracles/spare-audit.md)

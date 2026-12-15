@@ -16,6 +16,106 @@ The three highest priorities must name their target and rung. All target
 statements are questions pending proof or refutation. Earlier questions
 on price-program exactness remain parked with their scores and tests.
 
+## Cycle twelve · Which deliveries can a sender observe?
+
+Start with **ECHO**. A lost acknowledgement (ACK) can leave a packet at the receiver and a copy at the sender. Counting only replies would miss both the first delivery and the cost of duplicates. Run **CAP** alongside it for the [primary target](TARGETS.md). **POWER** uses ECHO's packet accounting for a long comparison of the tree controller and the local queue sender.
+
+| Rank | ID | Target | Rung | Score | Track | Budget | Question |
+|---:|:---:|:---:|:---|:---|:---|---:|:---|
+| 1 | ECHO | 3 | 1–2 | 5+5+5−1 = 14 | S1 | 3 | How many distinct packets reach the sink when a lost ACK can trigger a duplicate? What can the sender infer? |
+| 2 | CAP | 1 | 4–5 | 5+5+5−2 = 13 | SD | 2 | With capped retries, when does one departure count recover the rate and price of labelled reports? |
+| 3 | POWER | 3 | 5–6 | 5+5+4−1 = 13 | SD | 2 | Over hours of traffic, where does either sender win on delivery and energy per distinct packet, with both able to resume service? |
+| 4 | TRACE | 3 | 2 | 5+5+4−1 = 13 | S1 | 3 | Can the source bound the tree controller's loss from the ACKs and advertisements it actually hears? |
+| 5 | PATH | 1 | 3–4, 7 | 5+4+4−1 = 12 | S1 | 3 | At fixed redraw probability, how close can selected path receipts come to both path histories? |
+| 6 | ALARM | 3 | 3 | 5+4+4−1 = 12 | S1 | 3 | How soon can a source detect a failing relay exit if only the relay hears its ACKs? |
+| 7 | NOISE | 1 | 4, 7 | 5+5+3−1 = 12 | S1 | 3 | What is the sharp cost of learning from noisy selected outcomes at the same delay as full reports? |
+| 8 | FILL | 1, 2 | 3–5 and 2a | 5+4+4−1 = 12 | S1 | 3 | What remains of the many-route rate and price bounds when a disappearing packet might have exhausted its retries? |
+| 9 | SHARE | 2 | 2a | 4+4+4−1 = 11 | S1 | 3 | Can the price of observing only queues be bounded independently of how many routes share a relay? |
+| 10 | WAVE | 3 | 4 | 4+3+5−1 = 11 | SD | 2 | With repeated changes, when do timer resets delay a useful switch or prolong a loop? |
+| 11 | LOSS | 1 | 8 | 4+4+4−1 = 11 | S1 | 3 | Can the loss from stale reports itself be approximated to relative error on graphs of bounded treewidth? |
+| 12 | FIT | 2 | 2b | 4+3+4−1 = 10 | SD | 2 | Can a queue sender learn a low-cost mixture and meet its rate floor without knowing the redraw law? |
+| 13 | SCALE | 1 | 3–4 | 4+3+4−1 = 10 | S1 | 3 | How does throughput of the remote controller change when storage grows with the mean redraw interval? |
+| 14 | SET | 1 | 3, 6 | 3+3+4−1 = 9 | SD | 2 | Can a fixed refresh budget be allocated efficiently across series and parallel branches? |
+
+Scores add unification, blocker removal and falsifiability, then subtract redundancy. Each component runs from 1 to 5. **The cutoff is 11 of 14.** Budgets count revisions to a structural argument (S1) or a direct calculation (SD). CAP uses familiar finite control methods but can expose the first failure of an aggregate receipt exactly. POWER tests whether the ranking survives both a change of units and recovery from silence. TRACE then asks which performance claims a source can check locally. FIT, SCALE and SET retain their earlier tests below the cutoff.
+
+### Decisive tests
+
+Use the [local radio](nodes/sea/tree-model.md) for Target 3. Unless varied, each node hears only its own selected link's immediate ACK. The source learns relay costs or backlogs only from paid, delayed, lossy advertisements. Keep finite buffers, per-hop retry caps and independent link clocks at fixed redraw probabilities. For the remote and occupancy experiments specify the different feedback explicitly.
+
+1. **ECHO · Separate data reception from ACK reception.** Extend the [packet simulator](scripts/experiments/tree_sim.py). Give each decoded frame a separate chance of returning its ACK, even on overflow or a duplicate. An arriving ACK retires the sender's copy. Otherwise retry up to the cap. Cache packet IDs after admission, suppress repeats and count each ID once at the sink, including after a parent change. Reconcile distinct offers, first deliveries, IDs still pending and losses separately from copy drops. Recover the [anchors](anchors/tree.md) with perfect replies. For independent trials on one edge with data and reply probabilities $f,h$, check $1-(1-f)^R$ for delivery and $1-(1-fh)^R$ for acknowledgement. On two direct routes assign $(f,h)=(.9,.5)$ and $(.5,.9)$ in random order at each hidden common redraw. For $R=1,3$ test whether any adaptive choice can distinguish the two states from ACKs alone. Quantify the gain from age-one state reports and compare with a paid receipt carrying the last decoded ID. Repeat on the diamond. Check the [protocol sources](nodes/oracles/tree-literature.md) before interpreting any cache or ACK convention as deployed behaviour.
+
+2. **CAP · Find the first ambiguous expiry.** On the [buffered star](nodes/proofs/tree-fix.md) use $b=2,r=1/2$ on each clock model. Keep the current centre and age-two leaf reports. Compare no receipts with two forms of feedback delayed one epoch. One gives the total departures and the other identifies departures by slot and relay. Benchmark against age-one leaf reports. No other ACKs or queue reads. Set $R=1,2,3,4$ exit attempts per resident, discard at exhaustion and count actual departures without a drain. Track remaining attempts through the last fully reported mask. Test for a common optimal age-one action across compatible states, checking gain from empty and price ties in every reachable recurrent class. Certify equality or a strict gap with rational Bellman inequalities. Retest with a public coin that enables all new offers with probability $1/2$ per slot and compare minimum attempts at a common feasible floor.
+
+3. **POWER · Charge the whole radio.** Reproduce the [burst roots](nodes/proofs/tree-cross.md) and [paired sweep](nodes/oracles/tree-sweep.md) in their original units. Use at least 12 fresh paired seeds per setting on four-hour runs at 32 frames/s without clearing inventory or counters. Start with mean redraw intervals 1 s and 60 s, loads 0.25 and 1 packet/s and the earlier stress load of .95 per frame. Keep $K=16,R=30,W=5$. Match periods at eight frames before varying the tree timer and sweeping $W$ and the beacon period near sign changes. Compare the tree with two queue rules. One uses the fixed failure sample. The other uses the [forced service repair](nodes/proofs/tree-silence.md). Keep the original queue rule as a control. Vary reply loss and [link contrast](nodes/friction/tree-cross.md) separately.
+
+   Record time transmitting, receiving, listening and asleep at every node, including control, lost replies, timeouts and probes. Charge listening even on silent turns under the declared wake schedule. Check a sourced radio power table or report break-even power ratios. Keep attempts per delivery alongside energy per distinct delivery. Pool totals before division. Report the fraction of offers delivered within 10 s, survivor delay, drops, duplicates, final stock, [runs with zero deliveries](nodes/oracles/tree-oracle.md) and certified stops. Use uncertainty intervals over independent paired seeds, screening and confirming sign changes on separate seeds. For a small finite version, solve for recurrent rewards without the seven-frame restart and compare its signs with the long simulation.
+
+4. **TRACE · Bound the cost of a decision from its transcript.** Start from the [two-hop ACK bound](nodes/proofs/tree-lag.md) at $K=R=1,P=3,D_c=1$. Make reverse reception depend on the entrance state. Filter hidden link states and relay estimator windows using selected ACKs, received messages and missed scheduled broadcasts. First reproduce the constant-reception bound. Then compare cumulative conditional deliveries with the age-$(1,D_c+1)$ report optimum. Seek upper and lower errors computable from the local transcript and known law, with a certified truncation error. Test both sides of the direct contrast threshold and the [failed lower bound](nodes/friction/tree-lag.md). At $R=2$ exhibit histories with the same last reports but different hidden inventories, or give a sufficient update that survives retries.
+
+5. **PATH · Bound the optimum at a fixed lag.** On the [two unbuffered paths](nodes/proofs/tree-ack.md) take $r=1/2,\ell=2$, one attempt per epoch, drops on failure and only the selected delayed success bit. Reproduce the [eight-epoch check](nodes/oracles/tree-remote.md). Track each path's posterior on zero, one or two working links and the commands whose receipts are pending. Bound the infinite-horizon value to within $10^{-3}$ per epoch using a feasible policy and an upper bound allowing all compatible beliefs at a history cutoff. Test whether following the latest reported success is optimal. Separate the remaining loss to both histories from their loss to full links.
+
+6. **ALARM · Move the detector upstream.** Give the relay an exit changing from $3/4$ to $1/4$, with a known $1/2$ alternative at the source. Use the [deadline comparison](nodes/proofs/tree-detect.md) with geometric hazard $1/8$ per frame and false-switch probability at most $1/10$. First hold the same forwarding schedule up to the alarm, with $K=4,R=3$ and one source offer per frame. Give the source its entrance ACKs and a cost or backlog every fourth frame subject to loss and delay one. Compare with granting the relay's actual ACKs. For each observation stream minimize expected post-change frames before the alarm over randomized stopping rules, censoring at frame 10. Score both elapsed frames and failed exit attempts, including cap drops and missed observations on idle turns. Then let each sender choose when to wait and recalibrate the tree and backlog rules to the same false probability. Check the [physical backlog](nodes/friction/tree-detect.md) separately. In the direct minimax test resolve a good-link mean run of 12, between the proved levels 4 and 20.
+
+7. **NOISE · Distinguish exploration from decoding.** Replace the [safe and variable commands](nodes/proofs/tree-rate.md) by one lossy attempt each. One succeeds with probability $1/2$, the other with $1/4$ or $3/4$ on a hidden fair redraw clock. Drop failures. Compare selected outcomes, both potential outcomes and the true probability state, all through the same cutoff $t-a$, with no other reports. Take the long run first at each $r$, then test $\sqrt r$ against $\sqrt{r\log(1/r)}$ loss at fixed $a$. Bound the cost of abandoning a probe after bad evidence against the time to notice recovery. Add older state reports and test their marginal gain against the [failure of age clipping](nodes/friction/tree-rate.md).
+
+8. **FILL · Distinguish discharge from discard.** Keep the [independent-clock routes](nodes/proofs/tree-clk.md), with pre-slot occupancies alone and no ACKs. Count actual deliveries. Start with $b=2,u=v=1/2$. Take the horizon to infinity before varying $r,d$ and the exit cap $R$. At $R=1$ every post-slot store is empty. At larger caps test certificates requiring a discharge strictly before expiry. Find the smallest growth of $R$ that recovers the $d^{-1/2}+r^{1/3}$ rate gap and measure price near capacity, including the three paid readings. Give entrance ACKs as a separate comparison. In the unlimited case test whether adaptive timing improves the leading coefficient of the scan bound.
+
+9. **SHARE · Remove private storage.** In the [known-law price comparison](nodes/proofs/age-mask.md) send at most one packet per slot through a reliable entrance to one of $d$ unit relays. Their independent middle links feed a single unit relay with a common final exit. Sweep in fixed order with compulsory retries, charging attempts at a full receiver. On common redraws draw the middle links and final exit independently and fairly. Compare free occupancy observations alone with the same observations plus the current mask. Neither gets extra receipts. In the slow-redraw traffic limit test equality of capacities first. At every common positive floor bound the premium uniformly in $d$ or construct a growing lower bound. Track how often several old residents compete for the single place.
+
+10. **WAVE · Let two changes overlap.** Start with the [three-hop timing and loop tests](nodes/proofs/tree-depth.md). Let the origin's estimate update again from actual selected ACKs before the first change arrives. Tag versions for scoring only. On the same loss tapes compare fixed timers, cancellation on reset and retaining the earlier pending send. Measure the chance the fork acts on a still-current change, time on an obsolete branch, beacons, loop drops and missed deliveries. Include a return to the old cost before receipt. Check whether excluding a neighbour that points back prevents count-up on two nodes and on three.
+
+11. **LOSS · Estimate a rare disagreement.** Use [unbuffered interference](nodes/direct/tree-hard.md) with independent clocks, rational live probabilities, delayed reports alone and one attempt per scheduled link. Detect zero loss by components first. For positive loss, keep a joint table for live optimum and realized service of the report-optimal action on a supplied bounded-width decomposition. Test relative approximation of $Y-H$ on paths with just the endpoints stale and on diameter-four trees. Force the disagreement probability to be exponentially small. Bound bit complexity and relative error on the loss directly, or give a hardness reduction. With support restrictions, test which four-completion witnesses remain available.
+
+### Tests retained below the cutoff
+
+For FIT and SCALE use a stationary common redraw clock, saturated sources, free changes, $b\ge2$ slots per epoch, $r\to0$ and $Er\to\infty$ over $E$ epochs. In both experiments the queue sender sees pre-slot occupancies only. Keep compulsory retries and terminal recovery. SET is a single draw.
+
+12. **FIT · Learn the rate before choosing the mixture.** Use reliable entrances, two hops, a matroid menu, known horizon and unknown full-support joint exit law and $r$. During a pilot rotate singleton tests, using retries at full relays. Let $N_n$ count observed changes on one regularly tested relay by epoch $n$. Try stopping at $n(1+N_n)\ge E$. Prove or refute both $n/E\to0$ and $nr\to\infty$ in probability. Estimate the law from complete scans and target the lower boundary in rate and failures of silence, fixed feasible sets and the [maximum-service policy](nodes/proofs/age-mask.md). Require vanishing floor shortfall and vanishing price excess over that known-law mixture at every fixed feasible floor, including capacity. Repeat the [misspecification tests](nodes/proofs/age-transfer.md) and count both misses and excess attempts.
+
+13. **SCALE · Resolve intermediate growth.** Keep [parallel routes on a common clock](nodes/proofs/age-scale.md), with independent bits on each draw, equal scaled age $0<\alpha<\infty$, no receipts and one held route for all $b$ slots of an epoch. Let $d\to\infty$ jointly with $r\to0$, $dr\to\lambda\in(0,\infty)$ and $Er\to\infty$. Put $z=e^{-\alpha}$. Between $z+(1-z)uv$ and $z+(1-z)[uv+u(1-v)/b]$, compute the held limit and its crossing with queue rate $u$. Focus first on $\lambda uv<\alpha$. Track the time since each reported-live route was last used. Test whether selecting the least recently used of them maximizes admissions, or whether switching to a fresh relay with a failed report recovers enough storage to compensate. For fair links, $b=2$ and $\alpha=1$, check $\lambda=1,2,4$ against both endpoint bounds.
+
+14. **SET · Preserve the distribution of route quality.** Use one [committed path](nodes/proofs/age-series.md), independent fair edges, one draw and $k$ current reports chosen before observations. Other reports are uninformative. For each subtree and budget retain distributions of the best conditional path success. Combine independent children by product in series and maximum in parallel. Test whether discarding all but the highest mean loses value on small binary expressions. Then seek an additive $\varepsilon$ guarantee for [incremental service](nodes/proofs/age-refresh.md) in polynomial time for fixed $\varepsilon$. Try truncating powers of two below $\varepsilon/2$ and rounding probabilities with a total error budget across merges. Check against exhaustive subsets, including the two-path failure of diminishing returns.
+
+## What cycle eleven resolved
+
+Cycle eleven started at the [owner's specification](TARGETS.md) in `195a6f1`. It scored all seven intake questions alongside the previous six. TREE and LAG took two of the top three places, with FIX between them. All ten tests at or above the cutoff ran. The [audit](nodes/oracles/tree-audit.md) separates written arguments, finite calculations, simulations and kernel checks. All older work remains available in the [index](INDEX.md).
+
+### Tree controller and local queue sender
+
+**An immediate ACK need not lead to an immediate decision.** A tree controller can hear a failure, wait for enough attempts to update an estimate, and still prefer the same parent. A queue sender can stop attempting the very link whose estimate it needs to repair. Both effects are visible with the same lossy radio. Neither requires a remote controller.
+
+| Test | Target | Rung | Finding |
+|---|---|---|---|
+| TREE | 3 | 1 | The [source comparison](nodes/oracles/tree-literature.md) distinguishes paper illustrations from pinned implementation constants. The [radio](nodes/sea/tree-model.md) charges both senders for neighbour information. [Five examples](anchors/tree.md) recover the original six failures versus one and demonstrate both winners. |
+| LAG | 3 | 2 | [Refuted](nodes/friction/tree-lag.md). No report age gives the proposed universal lower bound. The [replacement](nodes/proofs/tree-lag.md) separates the value of a selected ACK from the loss due to the rule using it, with an exact symmetric calculation and a restricted two-hop bound. |
+| DETECT | 3 | 3 | At a 3/4 to 1/4 drop with mean good-link run 20 the [minimax cost](nodes/proofs/tree-detect.md) is 7/3 failures. A calibrated virtual queue attains it. [Physical backlog alone](nodes/friction/tree-detect.md) can be arbitrarily worse. The first-switch problem and the finite Bayesian frontier have different optimizers. |
+| DEPTH | 3 | 4 | [The timing law](nodes/proofs/tree-depth.md) includes jitter, loss, transport and resets. At three hops one reset policy reduces the mean from 79.48 to 43.56 frames. The eight-offer loop example loses 3.34 expected deliveries. |
+| CROSS | 3 | 5–6 | [Two roots](nodes/proofs/tree-cross.md) at redraw probabilities near 0.324 and 0.590 separate the price and delivery crossings in one burst. [Same means and autocorrelations](nodes/friction/tree-cross.md) can give different winners. Both roots disappear when only the amplitude changes. |
+
+The [longer paired trials](nodes/oracles/tree-sweep.md) locate the one-second and one-minute regimes for the stated experimental frame length. At one second the local queue sender with cleared failure windows wins both metrics over 16 minutes. At one minute the tree has lower price and the queue higher rate. Keeping failure counts instead makes the tree win both at both times. The [shutdown theorem](nodes/proofs/tree-silence.md) proves why indefinite service can fail with a finite buffer, retained counts and no independent refresh. The [second implementation](nodes/oracles/tree-oracle.md) also finds a failure at the boundary of the sufficient buffer condition. These are protocol-inspired comparisons, with no claim to reproduce deployed performance.
+
+### Remote controller and occupancy-only comparisons
+
+| Test | Target | Rung | Finding |
+|---|---|---|---|
+| FIX | 1 | 4–5 | On the [finite pair](nodes/proofs/tree-fix.md), matching live opportunities still loses deliveries. On the star one total departure count per epoch recovers the one-epoch leaf-report optimum on both clocks at $r=1/2$. |
+| ACK | 1 | 3–4, 7 | For [two fair two-link paths](nodes/proofs/tree-ack.md), optimal scaled throughput from delayed selected receipts is $1/4+(9Z+3Z^2)/64$, $Z=e^{-\delta}$. The residual loss against both path histories is of order $\sqrt r+1/(Er)$ at interior scaled lag. Current path outcomes still conceal which component failed. |
+| CLK | 1, 2 | 3–5 and 2a | Under [independent clocks](nodes/proofs/tree-clk.md) the occupancy-only gap is $\Theta(d^{-1/2}+r^{1/3})$ for $Er\ge1$, also with three paid readings per probe. The price premium over current masks near one is $\Theta(\varepsilon^{-2})$ in the stated traffic limit. These results require unlimited automatic exit retries. |
+| RATE | 1 | 7 | The [binary worst case](nodes/proofs/tree-rate.md) at fixed delay and fixed $d\ge3$ costs order $r$. Learning whether to choose a safe single delivery or a risky double costs order $\sqrt r$. Combining dated reports and receipts [refutes a fixed identification delay](nodes/friction/tree-rate.md). |
+| HARD | 1 | 8 | For unbuffered [conflict graphs](nodes/direct/tree-hard.md) with full support, delay is free exactly when every component has at most one stale vertex. The test is linear. Exact valuation is #P-hard even on bipartite graphs. The counting and approximation arguments remain written. |
+
+The [independent remote checks](nodes/oracles/tree-remote.md) replay the histories and include witnesses against simplifying the occupancy coupling. The graph loss test concerns scheduled hits. It does not decide long-run deliveries through arbitrary buffers.
+
+**Budget record.** LAG spent one revision replacing the universal comparison by a conditional decision bound. CROSS spent one replacing a single timing threshold by separate metric signs and a contrast test. DETECT moved from direct enumeration to the planned structural proof. No other branch used a revision. The [checkpoint](.rising-sea/state.json) records all ten and the next queue.
+
+**For the owner.** Consider revising Target 3's completion language to ask for observation-specific bounds, a calibrated detector and a rate–price map conditional on contrast and continued sampling. The universal age sandwich, constant-factor backlog detector and timing-only ranking failed. For Target 1, allow the value of combining receipts with older reports to exceed that of either alone. `TARGETS.md` is unchanged.
+
+## Archived priorities
+
+<details>
+<summary>Cycle eleven intake, completed ranking and earlier cycles</summary>
+
 ## Cycle eleven · G0 intake after the owner update
 
 | Rank | ID | Target | Rung | Score | Track | Budget | Question |
@@ -44,7 +144,7 @@ CLK separates the effect of clocks from the choice of sender. RATE tests a harde
 <details>
 <summary>Original intake and earlier tests</summary>
 
-## Owner intake · score at the next `G0`
+## Owner intake · original before G0 scoring
 
 These items were added by the owner after the cycle-eleven ranking and
 are **unscored**. Score them with the usual rubric and merge them into
@@ -1597,6 +1697,8 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+</details>
 
 </details>
 

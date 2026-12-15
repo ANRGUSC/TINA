@@ -1,248 +1,24 @@
 {
   "cycle": 11,
-  "state": "G0",
+  "state": "S9",
   "as_of": "2026-12-16",
   "repository": "ANRGUSC/TINA",
   "base": "195a6f12fe480ac0da659643e779d6bd809442ae",
   "branch": "research/finite-queue-routing",
-  "reviewed_commit": "52f7b19504837d151f41280c0b313042f09797ef",
-  "reviewed_tree": "b800ab394b67b8bac0f95ee2be9a51d38e1aafde",
-  "causeway": "causeways/age.md",
-  "prior_causeway": "causeways/return.md",
+  "reviewed_commit": "d001979528a32a3b0ff5f506e955e87171cbd6cc",
+  "reviewed_tree": "e81a409ed229e604425c48cff4aeda16afcf8fbb",
+  "causeway": "causeways/tree.md",
+  "prior_causeway": "causeways/age.md",
   "verification": ".rising-sea/verification.json",
   "replay": "python3 scripts/verify.py --clean",
   "open_proof_gaps": [],
-  "active_branches": [
-    {
-      "id": "TREE",
-      "rank": 1,
-      "target": "3",
-      "rung": "1",
-      "score": 14,
-      "components": [
-        5,
-        5,
-        5,
-        1
-      ],
-      "next_state": "S0",
-      "branch_budget_remaining": null,
-      "depends_on": [
-        "hybrid-estimator",
-        "hybrid-recovery",
-        "oracle-age-literature"
-      ],
-      "gate": null,
-      "admitted": true
-    },
-    {
-      "id": "FIX",
-      "rank": 2,
-      "target": "1",
-      "rung": "4–5",
-      "score": 13,
-      "components": [
-        5,
-        5,
-        5,
-        2
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "depends_on": [
-        "proof-age-payoff",
-        "oracle-age-robust",
-        "oracle-age-census"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "LAG",
-      "rank": 3,
-      "target": "3",
-      "rung": "2",
-      "score": 13,
-      "components": [
-        5,
-        5,
-        4,
-        1
-      ],
-      "next_state": "S1",
-      "branch_budget_remaining": 3,
-      "depends_on": [
-        "proof-age-payoff",
-        "proof-age-receipt",
-        "hybrid-estimator"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "ACK",
-      "rank": 4,
-      "target": "1",
-      "rung": "3–4",
-      "score": 13,
-      "components": [
-        5,
-        5,
-        4,
-        1
-      ],
-      "next_state": "S1",
-      "branch_budget_remaining": 3,
-      "depends_on": [
-        "proof-age-receipt",
-        "proof-age-series",
-        "proof-age-payoff"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "DETECT",
-      "rank": 5,
-      "target": "3",
-      "rung": "3",
-      "score": 13,
-      "components": [
-        5,
-        4,
-        5,
-        1
-      ],
-      "next_state": "SD + S1",
-      "branch_budget_remaining": 3,
-      "depends_on": [
-        "hybrid-estimator",
-        "hybrid-recovery"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "CLK",
-      "rank": 6,
-      "target": "1, 2",
-      "rung": "3–4 and 2a",
-      "score": 12,
-      "components": [
-        5,
-        4,
-        4,
-        1
-      ],
-      "next_state": "S1",
-      "branch_budget_remaining": 3,
-      "depends_on": [
-        "proof-age-many",
-        "proof-age-series",
-        "oracle-age-robust"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "RATE",
-      "rank": 7,
-      "target": "1",
-      "rung": "7",
-      "score": 12,
-      "components": [
-        5,
-        5,
-        3,
-        1
-      ],
-      "next_state": "S1",
-      "branch_budget_remaining": 3,
-      "depends_on": [
-        "proof-age-receipt",
-        "proof-age-payoff"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "DEPTH",
-      "rank": 8,
-      "target": "3",
-      "rung": "4",
-      "score": 12,
-      "components": [
-        4,
-        4,
-        5,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "depends_on": [
-        "hybrid-recovery"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "CROSS",
-      "rank": 9,
-      "target": "3",
-      "rung": "5–6",
-      "score": 12,
-      "components": [
-        5,
-        4,
-        4,
-        1
-      ],
-      "next_state": "S1",
-      "branch_budget_remaining": 3,
-      "depends_on": [
-        "hybrid-estimator",
-        "hybrid-recovery"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "HARD",
-      "rank": 10,
-      "target": "1",
-      "rung": "8",
-      "score": 11,
-      "components": [
-        4,
-        3,
-        5,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "depends_on": [
-        "sea-age-rank",
-        "proof-age-structure",
-        "proof-age-payoff"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    }
-  ],
-  "paused_at_cycle_boundary": false,
+  "active_branches": [],
+  "paused_at_cycle_boundary": true,
   "resume_at": "S0",
-  "resume_with": "TREE",
+  "resume_with": "ECHO",
   "targets": "TARGETS.md",
-  "retriage_pending": true,
-  "owner_intake": [
-    "TREE",
-    "LAG",
-    "DETECT",
-    "DEPTH",
-    "CROSS",
-    "RATE",
-    "HARD"
-  ],
+  "retriage_pending": false,
+  "owner_intake": [],
   "rubric": [
     "unification",
     "blocker_removal",
@@ -252,10 +28,10 @@
   "threshold": 11,
   "frontier": [
     {
-      "id": "TREE",
+      "id": "ECHO",
       "rank": 1,
       "target": "3",
-      "rung": "1",
+      "rung": "1–2",
       "score": 14,
       "components": [
         5,
@@ -263,18 +39,17 @@
         5,
         1
       ],
-      "next_state": "S0",
-      "branch_budget_remaining": null,
+      "next_state": "S1",
+      "branch_budget_remaining": 3,
       "depends_on": [
-        "hybrid-estimator",
-        "hybrid-recovery",
-        "oracle-age-literature"
-      ],
-      "gate": null,
-      "admitted": true
+        "sea-tree-model",
+        "anchor-tree",
+        "oracle-tree-literature",
+        "proof-tree-lag"
+      ]
     },
     {
-      "id": "FIX",
+      "id": "CAP",
       "rank": 2,
       "target": "1",
       "rung": "4–5",
@@ -288,16 +63,36 @@
       "next_state": "SD",
       "branch_budget_remaining": 2,
       "depends_on": [
-        "proof-age-payoff",
-        "oracle-age-robust",
-        "oracle-age-census"
-      ],
-      "gate": "TREE",
-      "admitted": true
+        "proof-tree-fix",
+        "oracle-tree-remote"
+      ]
     },
     {
-      "id": "LAG",
+      "id": "POWER",
       "rank": 3,
+      "target": "3",
+      "rung": "5–6",
+      "score": 13,
+      "components": [
+        5,
+        5,
+        4,
+        1
+      ],
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "depends_on": [
+        "sea-tree-model",
+        "proof-tree-cross",
+        "friction-tree-cross",
+        "proof-tree-silence",
+        "oracle-tree-sweep",
+        "oracle-tree-oracle"
+      ]
+    },
+    {
+      "id": "TRACE",
+      "rank": 4,
       "target": "3",
       "rung": "2",
       "score": 13,
@@ -310,61 +105,17 @@
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "depends_on": [
-        "proof-age-payoff",
-        "proof-age-receipt",
-        "hybrid-estimator"
-      ],
-      "gate": "TREE",
-      "admitted": true
+        "proof-tree-lag",
+        "friction-tree-lag",
+        "proof-tree-fix",
+        "oracle-tree-oracle"
+      ]
     },
     {
-      "id": "ACK",
-      "rank": 4,
-      "target": "1",
-      "rung": "3–4",
-      "score": 13,
-      "components": [
-        5,
-        5,
-        4,
-        1
-      ],
-      "next_state": "S1",
-      "branch_budget_remaining": 3,
-      "depends_on": [
-        "proof-age-receipt",
-        "proof-age-series",
-        "proof-age-payoff"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "DETECT",
+      "id": "PATH",
       "rank": 5,
-      "target": "3",
-      "rung": "3",
-      "score": 13,
-      "components": [
-        5,
-        4,
-        5,
-        1
-      ],
-      "next_state": "SD + S1",
-      "branch_budget_remaining": 3,
-      "depends_on": [
-        "hybrid-estimator",
-        "hybrid-recovery"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "CLK",
-      "rank": 6,
-      "target": "1, 2",
-      "rung": "3–4 and 2a",
+      "target": "1",
+      "rung": "3–4, 7",
       "score": 12,
       "components": [
         5,
@@ -375,18 +126,36 @@
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "depends_on": [
-        "proof-age-many",
-        "proof-age-series",
-        "oracle-age-robust"
-      ],
-      "gate": "TREE",
-      "admitted": true
+        "proof-tree-ack",
+        "oracle-tree-remote"
+      ]
     },
     {
-      "id": "RATE",
+      "id": "ALARM",
+      "rank": 6,
+      "target": "3",
+      "rung": "3",
+      "score": 12,
+      "components": [
+        5,
+        4,
+        4,
+        1
+      ],
+      "next_state": "S1",
+      "branch_budget_remaining": 3,
+      "depends_on": [
+        "proof-tree-detect",
+        "friction-tree-detect",
+        "proof-tree-depth",
+        "oracle-tree-oracle"
+      ]
+    },
+    {
+      "id": "NOISE",
       "rank": 7,
       "target": "1",
-      "rung": "7",
+      "rung": "4, 7",
       "score": 12,
       "components": [
         5,
@@ -397,37 +166,17 @@
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "depends_on": [
-        "proof-age-receipt",
-        "proof-age-payoff"
-      ],
-      "gate": "TREE",
-      "admitted": true
+        "proof-tree-rate",
+        "friction-tree-rate",
+        "proof-tree-lag",
+        "proof-tree-detect"
+      ]
     },
     {
-      "id": "DEPTH",
+      "id": "FILL",
       "rank": 8,
-      "target": "3",
-      "rung": "4",
-      "score": 12,
-      "components": [
-        4,
-        4,
-        5,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "depends_on": [
-        "hybrid-recovery"
-      ],
-      "gate": "TREE",
-      "admitted": true
-    },
-    {
-      "id": "CROSS",
-      "rank": 9,
-      "target": "3",
-      "rung": "5–6",
+      "target": "1, 2",
+      "rung": "3–5 and 2a",
       "score": 12,
       "components": [
         5,
@@ -438,17 +187,36 @@
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "depends_on": [
-        "hybrid-estimator",
-        "hybrid-recovery"
-      ],
-      "gate": "TREE",
-      "admitted": true
+        "proof-tree-clk",
+        "oracle-tree-remote",
+        "proof-age-mask"
+      ]
     },
     {
-      "id": "HARD",
+      "id": "SHARE",
+      "rank": 9,
+      "target": "2",
+      "rung": "2a",
+      "score": 11,
+      "components": [
+        4,
+        4,
+        4,
+        1
+      ],
+      "next_state": "S1",
+      "branch_budget_remaining": 3,
+      "depends_on": [
+        "proof-age-mask",
+        "friction-age-mask",
+        "proof-tree-clk"
+      ]
+    },
+    {
+      "id": "WAVE",
       "rank": 10,
-      "target": "1",
-      "rung": "8",
+      "target": "3",
+      "rung": "4",
       "score": 11,
       "components": [
         4,
@@ -459,76 +227,29 @@
       "next_state": "SD",
       "branch_budget_remaining": 2,
       "depends_on": [
-        "sea-age-rank",
-        "proof-age-structure",
-        "proof-age-payoff"
-      ],
-      "gate": "TREE",
-      "admitted": true
+        "proof-tree-depth",
+        "proof-tree-detect",
+        "oracle-tree-literature"
+      ]
     },
     {
-      "id": "FIT",
+      "id": "LOSS",
       "rank": 11,
-      "target": "2",
-      "rung": "2b",
-      "score": 10,
-      "components": [
-        4,
-        3,
-        4,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "depends_on": [
-        "proof-age-mask",
-        "proof-age-transfer"
-      ],
-      "gate": "TREE",
-      "admitted": false
-    },
-    {
-      "id": "SCALE",
-      "rank": 12,
       "target": "1",
-      "rung": "3–4",
-      "score": 10,
+      "rung": "8",
+      "score": 11,
       "components": [
         4,
-        3,
+        4,
         4,
         1
       ],
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "depends_on": [
-        "proof-age-scale",
-        "proof-age-many",
-        "proof-age-series"
-      ],
-      "gate": "TREE",
-      "admitted": false
-    },
-    {
-      "id": "SET",
-      "rank": 13,
-      "target": "1",
-      "rung": "3, 6",
-      "score": 9,
-      "components": [
-        3,
-        3,
-        4,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "depends_on": [
-        "proof-age-series",
-        "proof-age-refresh"
-      ],
-      "gate": "TREE",
-      "admitted": false
+        "direct-tree-hard",
+        "oracle-tree-remote"
+      ]
     }
   ],
   "graph": {
@@ -581,6 +302,11 @@
       "path": "anchors/spare.md",
       "status": "verified",
       "branch_budget_remaining": 3
+    },
+    "anchor-tree": {
+      "path": "anchors/tree.md",
+      "status": "verified",
+      "branch_budget_remaining": null
     },
     "audit-controller": {
       "path": "nodes/oracles/controller-audit.md",
@@ -642,6 +368,11 @@
       "status": "verified",
       "branch_budget_remaining": null
     },
+    "causeway-tree": {
+      "path": "causeways/tree.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
     "direct-bypass": {
       "path": "nodes/direct/first-hit.md",
       "status": "verified",
@@ -685,6 +416,11 @@
     "direct-review": {
       "path": "nodes/direct/review.md",
       "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "direct-tree-hard": {
+      "path": "nodes/direct/tree-hard.md",
+      "status": "partial",
       "branch_budget_remaining": 2
     },
     "friction-age-circuit": {
@@ -735,6 +471,26 @@
     "friction-spare": {
       "path": "nodes/friction/spare.md",
       "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "friction-tree-cross": {
+      "path": "nodes/friction/tree-cross.md",
+      "status": "refuted",
+      "branch_budget_remaining": 2
+    },
+    "friction-tree-detect": {
+      "path": "nodes/friction/tree-detect.md",
+      "status": "refuted",
+      "branch_budget_remaining": 3
+    },
+    "friction-tree-lag": {
+      "path": "nodes/friction/tree-lag.md",
+      "status": "refuted",
+      "branch_budget_remaining": 2
+    },
+    "friction-tree-rate": {
+      "path": "nodes/friction/tree-rate.md",
+      "status": "refuted",
       "branch_budget_remaining": 3
     },
     "hybrid-bracket": {
@@ -931,6 +687,31 @@
       "path": "nodes/oracles/spare-policy.md",
       "status": "verified",
       "branch_budget_remaining": 3
+    },
+    "oracle-tree-audit": {
+      "path": "nodes/oracles/tree-audit.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
+    "oracle-tree-literature": {
+      "path": "nodes/oracles/tree-literature.md",
+      "status": "partial",
+      "branch_budget_remaining": null
+    },
+    "oracle-tree-oracle": {
+      "path": "nodes/oracles/tree-oracle.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
+    "oracle-tree-remote": {
+      "path": "nodes/oracles/tree-remote.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
+    "oracle-tree-sweep": {
+      "path": "nodes/oracles/tree-sweep.md",
+      "status": "verified",
+      "branch_budget_remaining": null
     },
     "proof-ack": {
       "path": "nodes/proofs/ack.md",
@@ -1497,6 +1278,51 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "proof-tree-ack": {
+      "path": "nodes/proofs/tree-ack.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-tree-clk": {
+      "path": "nodes/proofs/tree-clk.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-tree-cross": {
+      "path": "nodes/proofs/tree-cross.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-tree-depth": {
+      "path": "nodes/proofs/tree-depth.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-tree-detect": {
+      "path": "nodes/proofs/tree-detect.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-tree-fix": {
+      "path": "nodes/proofs/tree-fix.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-tree-lag": {
+      "path": "nodes/proofs/tree-lag.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-tree-rate": {
+      "path": "nodes/proofs/tree-rate.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-tree-silence": {
+      "path": "nodes/proofs/tree-silence.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "proof-visibility": {
       "path": "nodes/proofs/visibility.md",
       "status": "verified",
@@ -1691,15 +1517,20 @@
       "path": "nodes/sea/three.md",
       "status": "verified",
       "branch_budget_remaining": 2
+    },
+    "sea-tree-model": {
+      "path": "nodes/sea/tree-model.md",
+      "status": "verified",
+      "branch_budget_remaining": null
     }
   },
   "workflow": "skills/rising-sea-research-engine/SKILL.md",
   "completed_portfolio": [
     {
-      "id": "B",
+      "id": "TREE",
       "rank": 1,
-      "target": "1",
-      "rung": "2",
+      "target": "3",
+      "rung": "1",
       "score": 14,
       "components": [
         5,
@@ -1707,79 +1538,103 @@
         5,
         1
       ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "initial_budget": 2
+      "next_state": "S0",
+      "branch_budget_remaining": null,
+      "depends_on": [
+        "hybrid-estimator",
+        "hybrid-recovery",
+        "oracle-age-literature"
+      ],
+      "initial_budget": null
     },
     {
-      "id": "A",
+      "id": "FIX",
       "rank": 2,
       "target": "1",
-      "rung": "1–2",
-      "score": 14,
+      "rung": "4–5",
+      "score": 13,
       "components": [
         5,
         5,
         5,
+        2
+      ],
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "depends_on": [
+        "proof-age-payoff",
+        "oracle-age-robust",
+        "oracle-age-census"
+      ],
+      "initial_budget": 2
+    },
+    {
+      "id": "LAG",
+      "rank": 3,
+      "target": "3",
+      "rung": "2",
+      "score": 13,
+      "components": [
+        5,
+        5,
+        4,
         1
       ],
       "next_state": "S1",
       "branch_budget_remaining": 2,
+      "depends_on": [
+        "proof-age-payoff",
+        "proof-age-receipt",
+        "hybrid-estimator"
+      ],
       "initial_budget": 3
     },
     {
-      "id": "C",
-      "rank": 3,
+      "id": "ACK",
+      "rank": 4,
       "target": "1",
+      "rung": "3–4",
+      "score": 13,
+      "components": [
+        5,
+        5,
+        4,
+        1
+      ],
+      "next_state": "S1",
+      "branch_budget_remaining": 3,
+      "depends_on": [
+        "proof-age-receipt",
+        "proof-age-series",
+        "proof-age-payoff"
+      ],
+      "initial_budget": 3
+    },
+    {
+      "id": "DETECT",
+      "rank": 5,
+      "target": "3",
       "rung": "3",
       "score": 13,
       "components": [
         5,
-        5,
         4,
+        5,
         1
       ],
-      "next_state": "SD",
-      "branch_budget_remaining": 1,
+      "next_state": "SD + S1",
+      "branch_budget_remaining": 3,
+      "depends_on": [
+        "hybrid-estimator",
+        "hybrid-recovery"
+      ],
       "initial_budget": 3
     },
     {
-      "id": "F",
-      "rank": 4,
-      "target": "2",
-      "rung": "2a",
-      "score": 13,
-      "components": [
-        5,
-        5,
-        4,
-        1
-      ],
-      "next_state": "S1",
-      "branch_budget_remaining": 2,
-      "initial_budget": 3
-    },
-    {
-      "id": "E",
-      "rank": 5,
-      "target": "1",
-      "rung": "6",
-      "score": 13,
-      "components": [
-        5,
-        4,
-        5,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "initial_budget": 2
-    },
-    {
-      "id": "D",
+      "id": "CLK",
       "rank": 6,
-      "target": "1",
-      "rung": "4",
+      "target": "1, 2",
+      "rung": "3–4 and 2a",
       "score": 12,
       "components": [
         5,
@@ -1787,15 +1642,20 @@
         4,
         1
       ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "initial_budget": 2
+      "next_state": "S1",
+      "branch_budget_remaining": 3,
+      "depends_on": [
+        "proof-age-many",
+        "proof-age-series",
+        "oracle-age-robust"
+      ],
+      "initial_budget": 3
     },
     {
-      "id": "H",
+      "id": "RATE",
       "rank": 7,
-      "target": "1, 2",
-      "rung": "1–4, 6 and 2a–2b",
+      "target": "1",
+      "rung": "7",
       "score": 12,
       "components": [
         5,
@@ -1803,24 +1663,72 @@
         3,
         1
       ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "initial_budget": 2
+      "next_state": "S1",
+      "branch_budget_remaining": 3,
+      "depends_on": [
+        "proof-age-receipt",
+        "proof-age-payoff"
+      ],
+      "initial_budget": 3
     },
     {
-      "id": "G",
+      "id": "DEPTH",
       "rank": 8,
-      "target": "2",
-      "rung": "2b",
-      "score": 11,
+      "target": "3",
+      "rung": "4",
+      "score": 12,
       "components": [
         4,
         4,
-        4,
+        5,
         1
       ],
       "next_state": "SD",
       "branch_budget_remaining": 2,
+      "depends_on": [
+        "hybrid-recovery"
+      ],
+      "initial_budget": 2
+    },
+    {
+      "id": "CROSS",
+      "rank": 9,
+      "target": "3",
+      "rung": "5–6",
+      "score": 12,
+      "components": [
+        5,
+        4,
+        4,
+        1
+      ],
+      "next_state": "S1",
+      "branch_budget_remaining": 2,
+      "depends_on": [
+        "hybrid-estimator",
+        "hybrid-recovery"
+      ],
+      "initial_budget": 3
+    },
+    {
+      "id": "HARD",
+      "rank": 10,
+      "target": "1",
+      "rung": "8",
+      "score": 11,
+      "components": [
+        4,
+        3,
+        5,
+        1
+      ],
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "depends_on": [
+        "sea-age-rank",
+        "proof-age-structure",
+        "proof-age-payoff"
+      ],
       "initial_budget": 2
     }
   ]

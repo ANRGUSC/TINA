@@ -41,7 +41,7 @@ The table uses six paired seeds, 16 minutes of traffic per seed, 32 frames per s
 | | Queue, retain | .0913 | 4.888 | 21.0 |
 | | Queue, clear | .7285 | 3.380 | 30.9 |
 
-In the [Tutornet interference experiment, Fig. 10](https://www2.cs.uh.edu/~gnawali/papers/routesipsn2010.pdf#page=9), BCP kept higher delivery during repeated 10-second interference bursts. Rapid local response and the cost of repairing a tree are plausible contributors. A permanently silent queue would contradict that sustained service. The experiment here assigns a particular estimator to the queue sender and omits BCP's floating queues, null packets and opportunistic overhearing. The [CTP parent-removal test, `6.8](https://www2.cs.uh.edu/~gnawali/papers/ctpsensys2009.pdf#page=10) also demonstrates rapid local recovery. Waiting for a new beacon is unnecessary if a cached alternative already looks good.
+In the [Tutornet interference experiment, Fig. 10](https://www2.cs.uh.edu/~gnawali/papers/routesipsn2010.pdf#page=9), BCP kept higher delivery during repeated 10-second interference bursts. Rapid local response and the cost of repairing a tree are plausible contributors. A permanently silent queue would contradict that sustained service. The experiment here assigns a particular estimator to the queue sender and omits BCP's floating queues, null packets and opportunistic overhearing. The [CTP parent-removal test, §6.8](https://www2.cs.uh.edu/~gnawali/papers/ctpsensys2009.pdf#page=10) also demonstrates rapid local recovery. Waiting for a new beacon is unnecessary if a cached alternative already looks good.
 
 ## What changed for remote control and queue-only feedback?
 

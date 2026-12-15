@@ -9,6 +9,7 @@
     "anchors/scripts/rate_anchors.py": "888735bf8d220ab43f979318f97f70f9c843ebb60d10b2c9b1b9b328ed5803ef",
     "anchors/scripts/return_anchors.py": "cc1e46d4a1df35818dbb6f474ad8b5924930aac36d8a98825315a0d71e66f952",
     "anchors/scripts/spare_anchors.py": "f7909f5c423de446cd8d9b459ecaadcbf7f0a9afb0ef04b8f6767f815b3f5268",
+    "anchors/scripts/tree_anchors.py": "a08046451fae238cd8ac72f07048e9def24b650321af147fbcab9167742302fe",
     "scripts/experiments/age_census.py": "939af06a5617b8eae3e5c33ced21c1f9c2271fe233f8604d5fe6df702b79083e",
     "scripts/experiments/age_joint.py": "7fe9ecbb9bb957a740c59425ab0e6e80eff97681c944a53f7eed9bcfcb33cd6f",
     "scripts/experiments/age_log.py": "bcbbdad187945cc1888439c3e8862bf198af1642fd4db2d4eb58fc98a26d09e5",
@@ -106,6 +107,21 @@
     "scripts/experiments/stability.py": "8e5dd6d43549bd863612ae537cf2493960f5191ae39054287dde12b353600e4f",
     "scripts/experiments/tail_epochs.py": "9baaf09a2fff05afcdd91dc1fc376718ff25698edcf9ba396383f3474672e212",
     "scripts/experiments/tandem.py": "5ed960aa1a0dc13107a18649ab856227d4ba232546e44c1c6bf616f9d5210406",
+    "scripts/experiments/tree_ack.py": "26b85a85ccb81a1a529dd49eb2845a3a4ec8f2170990c23b63d4863add6df8c2",
+    "scripts/experiments/tree_clk.py": "54797585d52019475a8f981a678e554ff0853f7cb376056a3076b2fcda5ea562",
+    "scripts/experiments/tree_cross.py": "ea2f57a7635cfd1545eeefcb008d7faa044c37b981b63be653364c70992f9f2e",
+    "scripts/experiments/tree_depth.py": "1ea538d8abd20eafb29ceef144d3c8f69f23eaec7cbb22494924d8ea835cfc9a",
+    "scripts/experiments/tree_detect.py": "c9639a5fd1b8142f2075b26050c28840dfe2cd812a70dd1c0154f486023d8345",
+    "scripts/experiments/tree_fix.py": "6276866bc10735ade46688941e361402b80d4ecc3b424f1b7e84bb1c0b53afe4",
+    "scripts/experiments/tree_hard.py": "03a861eedb4fc90166906e90681e9d13ca20a4080eb7c86cb5cf687a8ab6fdc3",
+    "scripts/experiments/tree_kernel.py": "2b67d86d5e603c1fed13bc70bdb325eaa085ac9138cb518014abc6b3148290f8",
+    "scripts/experiments/tree_lag.py": "c9610ed56afd5393f3022a918713c782bf72966b2251a656435e02c763e99662",
+    "scripts/experiments/tree_oracle.py": "8b3229cbc9530688b308bc9307ae484942ee28a1e641bafba0b5c5533212fe56",
+    "scripts/experiments/tree_rate.py": "e1d99d6127f23c80921a2c6742deb39029c46438b38a5098dadbbb978d49629c",
+    "scripts/experiments/tree_remote.py": "9e9aaaaef855e8f6b00263db5e931dc9c14798a18f6a45e736c4f5370c4e8881",
+    "scripts/experiments/tree_silence.py": "9b80fe1bad41f03f75fd95146d9bf05cef2d9425cfce773c8937ea2f67b482c6",
+    "scripts/experiments/tree_sim.py": "b1a54fbd715896399de36e6cdbcabe8dd83efab9be5676cb73e166beb3d53d44",
+    "scripts/experiments/tree_sweep.py": "586293522cf6ce041d9e9b6544b61da05fff4e970826dbc47003e1662901b09d",
     "scripts/experiments/valuecheck.py": "20dd240fada2791723b8b3aac9bc80b9b21968ff70a803366048b3f46fec1e63",
     "scripts/experiments/visibility.py": "f703fec650ba1b81473d93baacfe30fdb3eeb2519b03aed5ed13a1a91b46485e",
     "scripts/flowplan.py --self-check": "75882aed37285c33bc54cdc7183380ea84e8d402e9921a173ec4f7d774728a58",
@@ -114,11 +130,11 @@
     "scripts/review.py --self-check": "039ed00a33480c43a780f9de562971b64d513d74005e19cbd3a06a9f935e1ed0"
   },
   "graph": {
-    "dependencies": 726,
-    "nodes": 232
+    "dependencies": 807,
+    "nodes": 254
   },
   "lean": {
-    "audited": 1869,
+    "audited": 1943,
     "axioms": [
       "Classical.choice",
       "Quot.sound",

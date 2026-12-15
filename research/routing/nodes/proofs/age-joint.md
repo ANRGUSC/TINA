@@ -66,6 +66,43 @@ $$
 $$
 The charged price is at most $(22+7+6/524288)/y_Q<34$. Even the huge number of unmonitored alternatives is available to the held optimizer. The two held optima can be attained by different policies.
 
+## A single receipt reverses this finite comparison
+
+Keep **all the numerical parameters above**. Give the held controller just one additional bit at the next epoch boundary indicating whether the last epoch saw at least two departures, in total across the network. Restrict it to six fixed routes. Repeat the current route on a positive signal. Otherwise advance cyclically to the next of the six. Ignore the delayed link reports.
+
+On a constant stretch all old residents with working exits leave in the first slot. From the second epoch of the stretch onward, only the selected route can deliver. It delivers twice exactly when both links work. A selected working route delivers twice even in the first epoch, including when initially occupied. Therefore if one of the six works, after at most seven epochs the controller uses a working route and keeps it until the next draw. The first epoch may have supplied a false positive because of other old residents. This accounts for it.
+
+At every epoch the probability that none of the six works is $(17/32)^6$. Charge seven epochs per draw including startup, regardless of the mask. The delivery rate of this held policy is at least
+$$
+ R=1-(17/32)^6-7[1+(E-1)r]/E
+ =1034895575/1073741824 > 0.963.
+$$
+This beats **every** queue-only sender in the example, since its admission rate is at most $u=15/16$ by the [entrance bound](age-scale.md). At most one entry and six exits are attempted per slot, and at most six final residents drain. The held price is at most $(7+6/(2E))/R<7.27$, or below 7.79 if charged one attempt-equivalent per receipt bit per **epoch**. The displayed queue policy pays at least 22 per traffic slot for observations alone and delivers at most one per slot. Thus the price ordering against this particular charged policy also reverses. No assertion of price optimality is needed.
+
+The following independent check exhausts constant masks and starting queues for six routes. The first choice may be fixed by cyclic relabelling. The two sweeps explicitly count exits on unselected routes.
+
+```python
+from itertools import product
+
+checked = 0
+for entries, exits, stock in product(range(64), repeat=3):
+    if not entries & exits:
+        continue
+    selected = 1
+    for epoch in range(7):
+        count = 0
+        for slot in range(2):
+            stock |= entries & selected
+            count += (stock & exits).bit_count()
+            stock &= ~exits
+        if count < 2:
+            selected = (selected * 2) % 64 or 1
+    assert entries & exits & selected
+    assert not stock & exits
+    checked += 1
+assert checked == 215488
+```
+
 ## Arbitrarily short positive scaled ages
 
 Fix **any** scaled age $\alpha>0$, exit probability $0<v<1$ and epoch length $b\ge2$. Put $z=e^{-\alpha}$. Choose an entrance reliability

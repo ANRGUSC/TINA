@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph", "proof-matching-queue"]
-enables: ["proof-multi-four", "proof-multi-complete"]
+enables: ["proof-multi-four", "proof-multi-complete", "causeway-multi"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/multi_four.py", "command": "python scripts/experiments/multi_four.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -199,4 +199,5 @@ $K_{2,4}$ its stationary mean is $1377/728$.
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
 - Enables [When to try the fourth relay](multi-four.md)
 - Enables [An exact price calculator for any complete matching graph](multi-complete.md)
+- Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
 - [Research index](../../INDEX.md)

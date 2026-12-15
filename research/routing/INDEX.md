@@ -4,6 +4,7 @@
 
 ## Verified
 
+- **Start here** · [Can a retry on one route save attempts on a different route?](causeways/multi.md)
 - **Start here** · [Why the best use of a spare relay changes at ten slots](causeways/spare.md)
 - **Start here** · [The price of a delivery guarantee](causeways/rate.md)
 - **Start here** · [What can an optimal controller recover from old reports?](causeways/controller.md)

@@ -12,7 +12,7 @@ At **1.8 required deliveries per slot**, ask for one queue policy that outdelive
 
 ![Report-age crossings at a delivery floor of 1.8. At ten slots adding E moves the crossing from 2.95% to 7.06%. At eighteen slots it moves from 2.91% to 5.24%.](return.svg)
 
-At an age of 4% and ten slots, without $E$ a queue policy delivers **1.925** at **3.02944** attempts per delivery. The fastest held policy delivers about 1.92035. Any eligible held policy costs at least 3.03979. With $E$ the fastest held policy delivers about 2.19057. Reaching even that rate by queue feedback already costs more than an eligible held policy can pay. The [exact brackets and construction](nodes/proofs/return-delay.md) give the proof, the range of delivery floors and a comparison rule for any extension preserving matching rank.
+At an age of 4% and ten slots, without $E$ a queue policy delivers **1.925** at **3.02944** attempts per delivery. The fastest held policy delivers about 1.92035. Any eligible held policy costs at least 3.03979. With $E$ the fastest held policy delivers about 2.19057. Reaching even that rate by queue feedback already costs more than an eligible held policy pays. The [exact brackets and construction](nodes/proofs/return-delay.md) give the proof, the range of delivery floors and a comparison rule for any extension preserving matching rank.
 
 At eighteen slots $E$ starts [saving transmissions](nodes/proofs/return-frontier.md) above $8719/4608$ deliveries per slot. The delay crossing still moves later. The first graph has capacity $31/16$ and the second $71/32$.
 
@@ -29,7 +29,7 @@ Let $d$ be the number of usable relays and $M$ the most that can receive simulta
 | [Unequal independent probabilities](nodes/proofs/return-unequal.md) | For every feasible set and each member $a$, require $s_a$ times the sum of the other members' failure odds to be at most one. |
 | [Complete graphs at common $s$](nodes/proofs/multi-uniform.md) | Two counts suffice, regardless of rank or number of spares. |
 
-At fair exits this covers **every graph with at most seven relays** and every graph with at most five simultaneous sends, however many relays it has. At 90% reliability those figures become **23 relays** or **13 simultaneous sends**. These are sufficient ranges. Exactness for all independent, equally reliable exits remains open. At larger sizes the calculator can still prove an instance by checking the return after silence.
+At fair exits this covers **every graph with at most seven relays** and every graph with at most five simultaneous sends, however many relays it has. At 90% reliability those figures become **23 relays** or **13 simultaneous sends**. For **two-slot epochs** the [earlier sends argument](nodes/proofs/return-rank.md#earlier-sends-when-the-slope-is-high) extends the fair guarantee to 13 relays or 11 simultaneous sends, and the 90% guarantee to 42 relays or 32 simultaneous sends. These are sufficient ranges. Exactness for all independent, equally reliable exits remains open. At larger sizes the calculator can still prove an instance by checking the return after silence.
 
 ## What perfect change notifications can buy
 

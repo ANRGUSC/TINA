@@ -221,6 +221,83 @@ both children. When no other free label remains the latter cases
 requiring $j$ are absent. This proves both signs, including ties and
 zero price. The zero-horizon case holds by definition.
 
+## Earlier sends when the slope is high
+
+For fair exits and any integer $k\ge2$, the same two signs and
+immediate return hold whenever
+$$
+         \lambda\ge b(1-1/k), \qquad M\le 1+k+k2^k.
+$$
+Thus $k=2$ covers rank eleven at $\lambda\ge b/2$, and $k=3$
+covers rank 28 at $\lambda\ge2b/3$. In particular at $b=2$ the
+labelled program is exact at **every slope through rank eleven**.
+Indeed for $0\le\lambda\le1$ the dual $g=0$,
+$V(F,L)=\lambda |L|-|F|$ is feasible. Each test has nonpositive
+mean increment and a hold earns at most $V(F,L)$ on a copy.
+Idling from empty attains zero. Only the upper slopes need the
+comparison of tight actions.
+
+More generally let $c=q/s$. The same comparison of
+$x^-$ and $x^+$ works if some integer $k\ge1$ satisfies
+$$
+        ck\le1+k\lambda/b,\qquad
+        s^{k+1}(M-1-k)\le q k,\qquad cq\le\lambda/b.
+$$
+The third condition can be dropped at $b=2$.
+
+Keep the notation $A,D,F,R$ above. Let $A'$ be a basis of
+$A\cup\{i\}$ containing $i$. For the opener retain $O=A\cup\{i\}$
+if independent, otherwise $O=A$. Thus $O$ and $A'$ have the same
+closure and the same size. Choose $S\subseteq D\setminus A$ such
+that $A'\cup S$ is a basis of $A'\cup D$. Write $m=|S|$.
+
+Put $j=\min(k,R-|A'|)$. If $m\ge j$, choose $J\subseteq S$ of
+size $j$. Otherwise extend $S$ to $J$ of size $j$ inside $L\cup\{i\}$,
+keeping $A'\cup J$ independent. For $b=2$ instead take
+$j=\min(k,m)$ and $J\subseteq S$. Open with $O\cup J$, use
+$A'\cup S\cup J$ second and complete to a basis of $L\cup\{i\}$
+from slot three. Both first sets are independent by the closure
+equality. The copy score rises by at least
+$$
+ 1+\frac{\lambda}{b}(j+e),\qquad e=(j-m)_+,
+$$
+since the opener gains at least $j$ sends and the second slot gains
+at least $e$.
+
+Condition on the common observations of $F,A$. Their probability
+of agreement is $p=q^{|F|}s^{|A|}$. On disagreement the extra cost of
+$J$ is at most $cj$. Here either both openers test $i$ or its
+omission helps the new one. On agreement append a test of $i$ for the
+comparison if the new schedule would stop without it. This can only
+lower the new mean. Now condition on $i$.
+
+* On failure the old schedule must test all of $D$. The new one
+  stops by the second slot after at most $e$ additional labels
+  outside those old tests. When $J\subseteq S$, append the rest of
+  $D$ to the new branch as needed, at no benefit in mean. When
+  $S\subseteq J$, expose $S$ first. The new branch adds $e$
+  extra tests, while the old one finishes $D$ and may continue.
+  In both cases the cost is at most $ce$.
+* On success the old schedule stops at opening. The new one tests
+  $J$ and only if they all work can it add further labels. Their
+  number is at most $n=R-|A'|-j$, or $n=m-j$ when $b=2$.
+
+The loss is therefore at most
+$$
+ c\{j+p[s^{j+1}n-qj+qe]\}\le cj+cqe .
+$$
+Indeed $n=0$ when $j<k$ and otherwise $n\le M-1-k$. Since
+$j\le k$, the first condition gives $cj\le1+j\lambda/b$. Either
+$e=0$ or the last condition pays the remaining charge. This proves
+the required comparison. All movements of a test within its batch
+or additions to a stopped branch are for bounding the mean alone.
+
+To cover **all floors** take $\lambda=c$ in the three conditions. They then hold for every higher slope. The [idle certificate](return-spares.md) covers every lower slope. With $b=2$ choose $k=\lfloor2/c\rfloor$ whenever this is positive. With $b>2$ and $bq\le1$ use $k=\lfloor b/(c(b-1))\rfloor$. In both cases the resulting rank range is
+$$
+ M\le 1+k+\left\lfloor\frac{qk}{s^{k+1}}\right\rfloor.
+$$
+For $s=9/10$, this gives $M\le32$ at two slots, $M\le19$ at three slots and $M\le14$ at ten slots. The two-slot bound combined with [the spare count](return-spares.md) covers **all graphs with at most 42 usable relays** at that reliability. With fair bits the corresponding two-slot guarantee is thirteen relays. These improved bounds use the written comparison above. They do not assume monotone values for tight solutions below break-even.
+
 ## Price and formal scope
 
 Take the ratio of expected transmissions to expected deliveries. At a positive delivery floor $\rho$ up to the expected live rank the limiting minimum is
@@ -229,7 +306,7 @@ $$
 $$
 Here $g$ is the optimum of the finite labelled program. The [queue implementation and floor proof](return-unequal.md) apply verbatim once monotonicity is obtained. In particular the supply of possible histories has disappeared from the optimization. The number of states can still grow as $3^d$ in the number $d$ of relays.
 
-[ReturnRank.lean](../../lean/Sea/ReturnRank.lean) checks the [paired-tree payment and induction](../sea/return-rank.md), including scaled inequalities for the simpler condition $q(M-2)\le1$. The schedules above, the artificial test and the stronger rank estimate are written arguments. The [asymmetric calculator](return-frontier.md) tests its chosen holds individually even where this theorem applies.
+[ReturnRank.lean](../../lean/Sea/ReturnRank.lean) checks the [paired-tree payment and induction](../sea/return-rank.md), including scaled inequalities for the simpler condition $q(M-2)\le1$. The schedules above, the artificial test and both stronger rank estimates are written arguments. The [asymmetric calculator](return-frontier.md) tests its chosen holds individually even where this theorem applies.
 
 ## Connected nodes
 

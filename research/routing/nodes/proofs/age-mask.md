@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["sea-age-price", "proof-return-flag", "proof-return-gap", "proof-matching-queue", "proof-age-series"]
-enables: ["friction-age-mask"]
+enables: ["friction-age-mask", "oracle-age-robust"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_mask.py", "command": "python scripts/experiments/age_mask.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -179,4 +179,5 @@ Run the [rational replay](../../scripts/experiments/age_mask.py) with Python 3. 
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
 - Uses [When do link ages combine along a route?](age-series.md)
 - Enables [A live mask saves at most a constant divided by the delivery floor](../friction/age-mask.md)
+- Enables [Which comparisons survive paid signalling, receipts and short runs?](../oracles/age-robust.md)
 - [Research index](../../INDEX.md)

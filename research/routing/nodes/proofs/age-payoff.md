@@ -8,7 +8,7 @@ branch_budget_remaining: 1
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-structure", "sea-age-rank", "sea-age-cycles", "sea-age-store"]
-enables: ["proof-age-series"]
+enables: ["proof-age-series", "oracle-age-robust"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/AgeDecision.lean", "theorems": ["Routing.AgeDecision.split", "Routing.AgeDecision.zero_iff", "Routing.AgeDecision.common", "Routing.AgeDecision.obstruction", "Routing.AgeDecision.hit", "Routing.AgeDecision.sandwich"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/age_payoff.py", "command": "python scripts/experiments/age_payoff.py", "last_exit_code": 0}]}
 extension_hooks: ["H81"]
@@ -120,4 +120,5 @@ Columns are masks numbered from zero with the first label in the low bit. Entrie
 - Uses [One cycle controls all finite horizons](../sea/age-cycles.md)
 - Uses [Replaying a schedule from different buffer states](../sea/age-store.md)
 - Enables [When do link ages combine along a route?](age-series.md)
+- Enables [Which comparisons survive paid signalling, receipts and short runs?](../oracles/age-robust.md)
 - [Research index](../../INDEX.md)

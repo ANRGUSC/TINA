@@ -6,9 +6,9 @@ track: "hybrid"
 status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-16"
 depends_on: ["anchor-return", "proof-multi-graph", "proof-matching-queue"]
-enables: ["oracle-return-audit", "causeway-return"]
+enables: ["oracle-return-audit", "causeway-return", "proof-age-mask", "sea-age-price"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/ReturnFlag.lean", "theorems": ["Routing.ReturnFlag.Batch.sum", "Routing.ReturnFlag.silent", "Routing.ReturnFlag.advance", "Routing.ReturnFlag.extend", "Routing.ReturnFlag.Mean.sum", "Routing.ReturnFlag.constant", "Routing.ReturnFlag.floor", "Routing.ReturnFlag.trigger", "Routing.ReturnFlag.separation"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/ReturnExample.lean", "theorems": ["Routing.ReturnExample.positive", "Routing.ReturnExample.roundOne", "Routing.ReturnExample.roundTwo", "Routing.ReturnExample.atPair", "Routing.ReturnExample.failedReturn", "Routing.ReturnExample.losses"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/return_gap.py", "command": "python scripts/experiments/return_gap.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -276,4 +276,6 @@ For any upper bound $2y-f\le g$ with $g>0$, price at $y\ge\rho$ is at least $4-g
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
 - Enables [Independent replay of the queue price and report-age results](../oracles/return-audit.md)
 - Enables [Can an unchanged queue hide a reason to switch relays?](../../causeways/return.md)
+- Enables [What a live mask saves over queues](age-mask.md)
+- Enables [What the failure counts imply about price](../sea/age-price.md)
 - [Research index](../../INDEX.md)

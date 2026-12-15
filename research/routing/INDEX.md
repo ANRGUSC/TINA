@@ -74,6 +74,7 @@
 - [Independent replay of the waiting rules and price thresholds](nodes/oracles/spare-audit.md)
 - [Replaying the queue schedules on labelled relays](nodes/oracles/spare-policy.md)
 - [A hidden redraw changes the first corner of the one-spare boundary](nodes/oracles/spare.md)
+- [When the queue stops sampling its own route](nodes/oracles/tree-sweep.md)
 - [Three sharp limits on optimal service with a finite buffer](nodes/proofs/ack.md)
 - [Exact admission against arbitrary legal transfer choices](nodes/proofs/admission.md)
 - [One queue policy beats both held optima below a mean redraw interval](nodes/proofs/age-joint.md)

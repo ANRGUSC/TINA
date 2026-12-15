@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-payoff", "proof-age-series", "oracle-age-robust", "sea-age-cycles"]
-enables: []
+enables: ["proof-age-scale"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_receipt.py", "command": "python scripts/experiments/age_receipt.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -96,4 +96,5 @@ Run [age_receipt.py](../../scripts/experiments/age_receipt.py) with Python 3. It
 - Uses [When do link ages combine along a route?](age-series.md)
 - Uses [Which comparisons survive paid signalling, receipts and short runs?](../oracles/age-robust.md)
 - Uses [One cycle controls all finite horizons](../sea/age-cycles.md)
+- Enables [Growing the route pool changes the delay threshold and the cost of using it](age-scale.md)
 - [Research index](../../INDEX.md)

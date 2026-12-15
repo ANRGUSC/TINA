@@ -9,7 +9,20 @@
     "anchors/scripts/rate_anchors.py": "888735bf8d220ab43f979318f97f70f9c843ebb60d10b2c9b1b9b328ed5803ef",
     "anchors/scripts/return_anchors.py": "cc1e46d4a1df35818dbb6f474ad8b5924930aac36d8a98825315a0d71e66f952",
     "anchors/scripts/spare_anchors.py": "f7909f5c423de446cd8d9b459ecaadcbf7f0a9afb0ef04b8f6767f815b3f5268",
+    "scripts/experiments/age_census.py": "939af06a5617b8eae3e5c33ced21c1f9c2271fe233f8604d5fe6df702b79083e",
+    "scripts/experiments/age_joint.py": "7fe9ecbb9bb957a740c59425ab0e6e80eff97681c944a53f7eed9bcfcb33cd6f",
+    "scripts/experiments/age_log.py": "bcbbdad187945cc1888439c3e8862bf198af1642fd4db2d4eb58fc98a26d09e5",
+    "scripts/experiments/age_many.py": "89e452eff014368477e6ff4a58597edf3a2213e132d1d876fc01a5b0d0c36e2e",
+    "scripts/experiments/age_mask.py": "2637ef1dd9c0a13e05d98a3eab0051b8ab191ba5f08fafa032b245578ecbfa52",
     "scripts/experiments/age_oracle.py": "33e5d3a2f6bbba9ea1690c4305f5302934a8e08998194f9977e4bd1049218444",
+    "scripts/experiments/age_payoff.py": "39a92733559ad1dde3f8a360f81be3bf378c4db702746946aa59a37187ee0089",
+    "scripts/experiments/age_receipt.py": "fd821a49f306f9d955c3a157bdc931237e5d5a701caabba41d6f54b14df5ac75",
+    "scripts/experiments/age_refresh.py": "b72160a1c80a25e5496feea551a74dd80fe16213fa6cb1a557fec03317c28451",
+    "scripts/experiments/age_robust.py": "63f06ec4a06dfc9651d2ec44cf006d1d9c339eb75db1e4452b1af37182cb0631",
+    "scripts/experiments/age_scale.py": "50bdfa9c84253dcbbaa0a0a43724b9095b698982f2142c295143ff78a2660dd2",
+    "scripts/experiments/age_series.py": "61c0ce05e6bfdc4acc29d8e702875168c9d8249de35354e3bb190f45f2bd20ed",
+    "scripts/experiments/age_structure.py": "288bc678f672730cecfa82173f3a10bcdbf1f90b31023ccbe1ec71b6176e0c0a",
+    "scripts/experiments/age_transfer.py": "9fc792b6f74318fe14f67a3be959a40b5dac8e60d9c2ee332dee54e3ea170d6d",
     "scripts/experiments/aged_graph.py": "3826314c6fdb3f81a59b741b14e52f166bfc9cb36cc0e67ac9a5cb2d99af6452",
     "scripts/experiments/burst_oracle.py": "3887860bd6e23b2d98bd8ce3367269f3c069d2e20ff0b1dd8f1c94a88094cc6d",
     "scripts/experiments/calendar_oracle.py": "836fa78cbd303300483b4a6aa3501aed78170ad1635f9913b7a8bf4478d0e6f9",
@@ -101,11 +114,11 @@
     "scripts/review.py --self-check": "039ed00a33480c43a780f9de562971b64d513d74005e19cbd3a06a9f935e1ed0"
   },
   "graph": {
-    "dependencies": 649,
-    "nodes": 207
+    "dependencies": 726,
+    "nodes": 232
   },
   "lean": {
-    "audited": 1781,
+    "audited": 1869,
     "axioms": [
       "Classical.choice",
       "Quot.sound",

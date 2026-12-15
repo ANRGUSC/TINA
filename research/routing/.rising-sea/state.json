@@ -1,144 +1,23 @@
 {
   "cycle": 10,
-  "state": "G0",
+  "state": "S9",
   "as_of": "2026-12-16",
   "repository": "ANRGUSC/TINA",
   "base": "2975f66575006ad2c2e920200049801d10f19581",
   "branch": "research/finite-queue-routing",
-  "reviewed_commit": "66c7d410beae00270d2c552fe10574957d7c7f76",
-  "reviewed_tree": "00ebf8074db9fb84e5f0441c5cc4a84e44aa88f4",
-  "causeway": "causeways/return.md",
-  "prior_causeway": "causeways/multi.md",
+  "reviewed_commit": "52f7b19504837d151f41280c0b313042f09797ef",
+  "reviewed_tree": "b800ab394b67b8bac0f95ee2be9a51d38e1aafde",
+  "causeway": "causeways/age.md",
+  "prior_causeway": "causeways/return.md",
   "verification": ".rising-sea/verification.json",
   "replay": "python3 scripts/verify.py --clean",
   "open_proof_gaps": [],
-  "active_branches": [
-    {
-      "id": "B",
-      "rank": 1,
-      "target": "1",
-      "rung": "2",
-      "score": 14,
-      "components": [
-        5,
-        5,
-        5,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2
-    },
-    {
-      "id": "A",
-      "rank": 2,
-      "target": "1",
-      "rung": "1–2",
-      "score": 14,
-      "components": [
-        5,
-        5,
-        5,
-        1
-      ],
-      "next_state": "S1",
-      "branch_budget_remaining": 3
-    },
-    {
-      "id": "C",
-      "rank": 3,
-      "target": "1",
-      "rung": "3",
-      "score": 13,
-      "components": [
-        5,
-        5,
-        4,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 3
-    },
-    {
-      "id": "F",
-      "rank": 4,
-      "target": "2",
-      "rung": "2a",
-      "score": 13,
-      "components": [
-        5,
-        5,
-        4,
-        1
-      ],
-      "next_state": "S1",
-      "branch_budget_remaining": 3
-    },
-    {
-      "id": "E",
-      "rank": 5,
-      "target": "1",
-      "rung": "6",
-      "score": 13,
-      "components": [
-        5,
-        4,
-        5,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2
-    },
-    {
-      "id": "D",
-      "rank": 6,
-      "target": "1",
-      "rung": "4",
-      "score": 12,
-      "components": [
-        5,
-        4,
-        4,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2
-    },
-    {
-      "id": "H",
-      "rank": 7,
-      "target": "1, 2",
-      "rung": "1–4, 6 and 2a–2b",
-      "score": 12,
-      "components": [
-        5,
-        5,
-        3,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2
-    },
-    {
-      "id": "G",
-      "rank": 8,
-      "target": "2",
-      "rung": "2b",
-      "score": 11,
-      "components": [
-        4,
-        4,
-        4,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2
-    }
-  ],
-  "paused_at_cycle_boundary": false,
-  "resume_at": "SD",
-  "resume_with": "B",
+  "active_branches": [],
+  "paused_at_cycle_boundary": true,
+  "resume_at": "S0",
+  "resume_with": "FIX",
   "targets": "TARGETS.md",
-  "retriage_pending": true,
+  "retriage_pending": false,
   "rubric": [
     "unification",
     "blocker_removal",
@@ -148,55 +27,50 @@
   "threshold": 11,
   "frontier": [
     {
-      "id": "B",
+      "id": "FIX",
       "rank": 1,
       "target": "1",
-      "rung": "2",
-      "score": 14,
+      "rung": "4–5",
+      "score": 13,
       "components": [
         5,
         5,
         5,
-        1
+        2
       ],
       "next_state": "SD",
-      "branch_budget_remaining": 2
+      "branch_budget_remaining": 2,
+      "depends_on": [
+        "proof-age-payoff",
+        "oracle-age-robust",
+        "oracle-age-census"
+      ]
     },
     {
-      "id": "A",
+      "id": "ACK",
       "rank": 2,
       "target": "1",
-      "rung": "1–2",
-      "score": 14,
+      "rung": "3–4",
+      "score": 13,
       "components": [
         5,
         5,
-        5,
+        4,
         1
       ],
       "next_state": "S1",
-      "branch_budget_remaining": 3
+      "branch_budget_remaining": 3,
+      "depends_on": [
+        "proof-age-receipt",
+        "proof-age-series",
+        "proof-age-payoff"
+      ]
     },
     {
-      "id": "C",
+      "id": "CLK",
       "rank": 3,
-      "target": "1",
-      "rung": "3",
-      "score": 13,
-      "components": [
-        5,
-        5,
-        4,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 3
-    },
-    {
-      "id": "F",
-      "rank": 4,
-      "target": "2",
-      "rung": "2a",
+      "target": "1, 2",
+      "rung": "3–4 and 2a",
       "score": 13,
       "components": [
         5,
@@ -205,58 +79,57 @@
         1
       ],
       "next_state": "S1",
-      "branch_budget_remaining": 3
+      "branch_budget_remaining": 3,
+      "depends_on": [
+        "proof-age-many",
+        "proof-age-series",
+        "oracle-age-robust"
+      ]
     },
     {
-      "id": "E",
+      "id": "SCALE",
+      "rank": 4,
+      "target": "1",
+      "rung": "3–4",
+      "score": 12,
+      "components": [
+        5,
+        4,
+        4,
+        1
+      ],
+      "next_state": "S1",
+      "branch_budget_remaining": 3,
+      "depends_on": [
+        "proof-age-scale",
+        "proof-age-many",
+        "proof-age-series"
+      ]
+    },
+    {
+      "id": "FIT",
       "rank": 5,
-      "target": "1",
-      "rung": "6",
-      "score": 13,
-      "components": [
-        5,
-        4,
-        5,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2
-    },
-    {
-      "id": "D",
-      "rank": 6,
-      "target": "1",
-      "rung": "4",
-      "score": 12,
-      "components": [
-        5,
-        4,
-        4,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2
-    },
-    {
-      "id": "H",
-      "rank": 7,
-      "target": "1, 2",
-      "rung": "1–4, 6 and 2a–2b",
-      "score": 12,
-      "components": [
-        5,
-        5,
-        3,
-        1
-      ],
-      "next_state": "SD",
-      "branch_budget_remaining": 2
-    },
-    {
-      "id": "G",
-      "rank": 8,
       "target": "2",
       "rung": "2b",
+      "score": 12,
+      "components": [
+        5,
+        4,
+        4,
+        1
+      ],
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "depends_on": [
+        "proof-age-mask",
+        "proof-age-transfer"
+      ]
+    },
+    {
+      "id": "SET",
+      "rank": 6,
+      "target": "1",
+      "rung": "3, 6",
       "score": 11,
       "components": [
         4,
@@ -265,10 +138,19 @@
         1
       ],
       "next_state": "SD",
-      "branch_budget_remaining": 2
+      "branch_budget_remaining": 2,
+      "depends_on": [
+        "proof-age-series",
+        "proof-age-refresh"
+      ]
     }
   ],
   "graph": {
+    "anchor-age": {
+      "path": "anchors/age.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "anchor-controller": {
       "path": "anchors/controller.md",
       "status": "verified",
@@ -321,6 +203,11 @@
     },
     "audit-epochs": {
       "path": "nodes/oracles/epochs-audit.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
+    "causeway-age": {
+      "path": "causeways/age.md",
       "status": "verified",
       "branch_budget_remaining": null
     },
@@ -414,6 +301,26 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "friction-age-circuit": {
+      "path": "nodes/friction/age-circuit.md",
+      "status": "refuted",
+      "branch_budget_remaining": 2
+    },
+    "friction-age-history": {
+      "path": "nodes/friction/age-history.md",
+      "status": "refuted",
+      "branch_budget_remaining": 2
+    },
+    "friction-age-mask": {
+      "path": "nodes/friction/age-mask.md",
+      "status": "refuted",
+      "branch_budget_remaining": 2
+    },
+    "friction-age-product": {
+      "path": "nodes/friction/age-product.md",
+      "status": "refuted",
+      "branch_budget_remaining": 1
+    },
     "friction-multi-basis": {
       "path": "nodes/friction/multi-basis.md",
       "status": "refuted",
@@ -501,6 +408,26 @@
     },
     "oracle-age": {
       "path": "nodes/oracles/age.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "oracle-age-audit": {
+      "path": "nodes/oracles/age-audit.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
+    "oracle-age-census": {
+      "path": "nodes/oracles/age-census.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "oracle-age-literature": {
+      "path": "nodes/oracles/age-literature.md",
+      "status": "partial",
+      "branch_budget_remaining": 2
+    },
+    "oracle-age-robust": {
+      "path": "nodes/oracles/age-robust.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },
@@ -629,8 +556,63 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "proof-age-joint": {
+      "path": "nodes/proofs/age-joint.md",
+      "status": "verified",
+      "branch_budget_remaining": 1
+    },
+    "proof-age-log": {
+      "path": "nodes/proofs/age-log.md",
+      "status": "verified",
+      "branch_budget_remaining": 1
+    },
+    "proof-age-many": {
+      "path": "nodes/proofs/age-many.md",
+      "status": "verified",
+      "branch_budget_remaining": 1
+    },
+    "proof-age-mask": {
+      "path": "nodes/proofs/age-mask.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-age-payoff": {
+      "path": "nodes/proofs/age-payoff.md",
+      "status": "verified",
+      "branch_budget_remaining": 1
+    },
+    "proof-age-receipt": {
+      "path": "nodes/proofs/age-receipt.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-age-refresh": {
+      "path": "nodes/proofs/age-refresh.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-age-scale": {
+      "path": "nodes/proofs/age-scale.md",
+      "status": "verified",
+      "branch_budget_remaining": 1
+    },
     "proof-age-schedule": {
       "path": "nodes/proofs/ages.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-age-series": {
+      "path": "nodes/proofs/age-series.md",
+      "status": "verified",
+      "branch_budget_remaining": 1
+    },
+    "proof-age-structure": {
+      "path": "nodes/proofs/age-structure.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-age-transfer": {
+      "path": "nodes/proofs/age-transfer.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },
@@ -1179,6 +1161,26 @@
       "status": "refuted",
       "branch_budget_remaining": 2
     },
+    "sea-age-cycles": {
+      "path": "nodes/sea/age-cycles.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "sea-age-price": {
+      "path": "nodes/sea/age-price.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "sea-age-rank": {
+      "path": "nodes/sea/age-rank.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "sea-age-store": {
+      "path": "nodes/sea/age-store.md",
+      "status": "verified",
+      "branch_budget_remaining": 1
+    },
     "sea-capacity": {
       "path": "nodes/sea/capacity.md",
       "status": "verified",
@@ -1305,5 +1307,135 @@
       "branch_budget_remaining": 2
     }
   },
-  "workflow": "skills/rising-sea-research-engine/SKILL.md"
+  "workflow": "skills/rising-sea-research-engine/SKILL.md",
+  "completed_portfolio": [
+    {
+      "id": "B",
+      "rank": 1,
+      "target": "1",
+      "rung": "2",
+      "score": 14,
+      "components": [
+        5,
+        5,
+        5,
+        1
+      ],
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "initial_budget": 2
+    },
+    {
+      "id": "A",
+      "rank": 2,
+      "target": "1",
+      "rung": "1–2",
+      "score": 14,
+      "components": [
+        5,
+        5,
+        5,
+        1
+      ],
+      "next_state": "S1",
+      "branch_budget_remaining": 2,
+      "initial_budget": 3
+    },
+    {
+      "id": "C",
+      "rank": 3,
+      "target": "1",
+      "rung": "3",
+      "score": 13,
+      "components": [
+        5,
+        5,
+        4,
+        1
+      ],
+      "next_state": "SD",
+      "branch_budget_remaining": 1,
+      "initial_budget": 3
+    },
+    {
+      "id": "F",
+      "rank": 4,
+      "target": "2",
+      "rung": "2a",
+      "score": 13,
+      "components": [
+        5,
+        5,
+        4,
+        1
+      ],
+      "next_state": "S1",
+      "branch_budget_remaining": 2,
+      "initial_budget": 3
+    },
+    {
+      "id": "E",
+      "rank": 5,
+      "target": "1",
+      "rung": "6",
+      "score": 13,
+      "components": [
+        5,
+        4,
+        5,
+        1
+      ],
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "initial_budget": 2
+    },
+    {
+      "id": "D",
+      "rank": 6,
+      "target": "1",
+      "rung": "4",
+      "score": 12,
+      "components": [
+        5,
+        4,
+        4,
+        1
+      ],
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "initial_budget": 2
+    },
+    {
+      "id": "H",
+      "rank": 7,
+      "target": "1, 2",
+      "rung": "1–4, 6 and 2a–2b",
+      "score": 12,
+      "components": [
+        5,
+        5,
+        3,
+        1
+      ],
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "initial_budget": 2
+    },
+    {
+      "id": "G",
+      "rank": 8,
+      "target": "2",
+      "rung": "2b",
+      "score": 11,
+      "components": [
+        4,
+        4,
+        4,
+        1
+      ],
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "initial_budget": 2
+    }
+  ]
 }

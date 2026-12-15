@@ -14,6 +14,59 @@ The three highest priorities must name their target and rung. All target
 statements are questions pending proof or refutation. Earlier questions
 on price-program exactness remain parked with their scores and tests.
 
+## Cycle eleven · What can service observations recover?
+
+The [standing targets](TARGETS.md) guide this queue. The tests below are open. Scores add unification, blocker removal and falsifiability, then subtract redundancy, each from 1 to 5. Admission starts at 11 out of 14. Budgets count revisions to the abstraction, with three for a structural argument (S1) and two for a direct calculation (SD).
+
+| Rank | ID | Target | Rung | Score | Track | Budget | Question |
+|---:|:---:|:---:|:---|:---|:---|---:|:---|
+| 1 | FIX | 1 | 4–5 | 5+5+5−2 = 13 | SD | 2 | Which hidden buffer states force a loss in long-run deliveries or price at fixed redraw probability? |
+| 2 | ACK | 1 | 3–4 | 5+5+4−1 = 13 | S1 | 3 | What is the exact value of delayed path receipts on independent link clocks? |
+| 3 | CLK | 1, 2 | 3–4 and 2a | 5+5+4−1 = 13 | S1 | 3 | Do independent link clocks let queues approach live service on many parallel routes? |
+| 4 | SCALE | 1 | 3–4 | 5+4+4−1 = 12 | S1 | 3 | How does held throughput vary when the number of buffers grows with the mean redraw interval? |
+| 5 | FIT | 2 | 2b | 5+4+4−1 = 12 | SD | 2 | Can one sender learn a cheap mixture and meet its floor without knowing the redraw law? |
+| 6 | SET | 1 | 3, 6 | 4+4+4−1 = 11 | SD | 2 | Can a fixed refresh budget be allocated efficiently across series and parallel branches? |
+
+Launch FIX and ACK together. FIX supplies finite checks for the other feedback models. Its finite control problem uses familiar machinery, so it incurs a larger redundancy penalty. ACK isolates the obstruction from separate clocks before CLK introduces hidden storage. SCALE asks when growing storage itself changes the comparison. FIT has a law-independent fallback already. SET addresses a narrower class of networks.
+
+### Decisive tests
+
+Unless varied, use saturated sources, fixed finite networks, free changes, a stationary common copy-or-redraw mask, $b\ge2$ slots per epoch and $r\to0$ with $Er\to\infty$ over $E$ epochs.
+
+1. **FIX · Test actual deliveries.** Fix $0<r<1$ and bounded integer ages, then take $E\to\infty$. With or without one-epoch exit receipts, replay commands up to the latest fully reported date to recover the queues there. Test whether that boundary state, the mask there and the subsequent window of commands and observations suffice for a finite Markov decision process. Certify equality to live control using reachable recurrent classes in which every chosen action has zero live Bellman slack on every compatible state. Check reachability from empty, including distinct closed classes. On the [fair pair and conflict star](nodes/oracles/age-robust.md) at $r=1/2,b=2$, first reproduce the two-epoch values. Then compare average deliveries and minimum attempts at capacity under ages $(0,1)$ versus $(0,2)$ on the pair and $(0,2,2)$ on the star. Does a [zero opportunity loss](nodes/oracles/age-census.md) survive the buffer dynamics?
+
+2. **ACK · Recover the missing forecast.** On two unbuffered paths with two fair independent links each, redraw every bit on its own clock. Choose one path per epoch and receive its success $\ell$ epochs later, with $r\ell\to\delta\in(0,\infty)$ and no other reports. The [delayed receipt theorem](nodes/proofs/age-receipt.md) proves a strict loss against equally delayed link reports. Compute the exact optimum. Grant both path-success histories through the cutoff. After a path last went down, filter its number of working links on $\{0,1\}$ until it recovers. Test whether sparse scans of both paths attain that bound by controlling missed short outages and short recoveries. Check the limits as $\delta$ approaches zero and infinity against $7/16$ and $1/4$ respectively.
+
+3. **CLK · Change only the clocks.** Keep the [many-route experiment](nodes/proofs/age-many.md), one entry per slot, unit buffers, occupancies alone and fixed entry and exit reliabilities $0<u,v<1$. Redraw each bit independently at rate $r$ per epoch. Take the traffic limit first and then $d\to\infty$. Test $1-Q_d=\Theta(d^{-1/2})$ against the common-clock ceiling $u$. In a window of scaled length $w$, an observed empty–full–empty sequence certifies a recent working entry followed by a working exit. Try periodic scans and select the route with the freshest such evidence. For the converse bound the time fraction with a recent pair by $O(dw^2)$ using the rate of fillings and the chance of a quick discharge. The key remaining test is whether long histories without a recent pair can still imply entry reliability $1-o(w)$.
+
+4. **SCALE · Resolve intermediate growth.** Keep [parallel routes on a common clock](nodes/proofs/age-scale.md), with independent bits on each draw, equal scaled age $0<\alpha<\infty$, no receipts and one held route for all $b$ slots of an epoch. Let $d\to\infty$ jointly with $r\to0$, $dr\to\lambda\in(0,\infty)$ and $Er\to\infty$. Put $z=e^{-\alpha}$. Between $z+(1-z)uv$ and $z+(1-z)[uv+u(1-v)/b]$, compute the held limit and its crossing with queue rate $u$. Focus first on $\lambda uv<\alpha$. Track the time since each reported-live route was last used. Test whether selecting the least recently used of them maximizes admissions, or whether switching to a fresh relay with a failed report recovers enough storage to compensate. For fair links, $b=2$ and $\alpha=1$, check $\lambda=1,2,4$ against both endpoint bounds.
+
+5. **FIT · Learn the rate before choosing the mixture.** Use reliable entrances, two hops, a matroid menu, known horizon and unknown full-support joint exit law and $r$. During a pilot rotate singleton tests, using retries at full relays. Let $N_n$ count observed changes on one regularly tested relay by epoch $n$. Try stopping at $n(1+N_n)\ge E$. Prove or refute both $n/E\to0$ and $nr\to\infty$ in probability. Estimate the law from complete scans and target the lower boundary in rate and failures of silence, fixed feasible sets and the [maximum-service policy](nodes/proofs/age-mask.md). Require vanishing floor shortfall and vanishing price excess over that known-law mixture at every fixed feasible floor, including capacity. Repeat the [misspecification tests](nodes/proofs/age-transfer.md) and count both misses and excess attempts.
+
+6. **SET · Preserve the distribution of route quality.** Use one [committed path](nodes/proofs/age-series.md), independent fair edges, one draw and $k$ current reports chosen before observations. Other reports are uninformative. For each subtree and budget retain distributions of the best conditional path success. Combine independent children by product in series and maximum in parallel. Test whether discarding all but the highest mean loses value on small binary expressions. Then seek an additive $\varepsilon$ guarantee for [incremental service](nodes/proofs/age-refresh.md) in polynomial time for fixed $\varepsilon$. Try truncating powers of two below $\varepsilon/2$ and rounding probabilities with a total error budget across merges. Check against exhaustive subsets, including the two-path failure of diminishing returns.
+
+## What cycle ten resolved
+
+[Finite comparison](nodes/proofs/age-joint.md) · [General theorem](nodes/proofs/age-payoff.md) · [Proof and replay boundaries](nodes/oracles/age-audit.md)
+
+**Owner action on the standing targets.** Please qualify the product sketches in [Target 1, rungs 2 and 3](TARGETS.md). The star loses $\min(P_{00},P_{11})$. The stated product is the appropriate branch under **posterior** independence. Independent fresh bits alone do not give this under a hidden common clock. Buffered rerouting can also require optimizing over schedules. For **Target 2, stage 2a**, replace the proposed uniform $c/(s_*\rho)$ against a full mask. It fails with independent routes as rank grows and even at rank one with correlation. The earlier notification theorem stands. The target file remains unchanged for its owner.
+
+| Prong | Target · rung | Evidence and result | Remaining budget |
+|---|---|---|---:|
+| B | 1 · 2 | [Conflict refutation](nodes/friction/age-circuit.md) and [census](nodes/oracles/age-census.md). Among 501,260,001 splits, 55,762,378 cost nothing. The circuit test misses 8,654,245 losses. The common-winner and pair tests agree throughout. | 2 |
+| H | 1 · 1–4, 6 and 2 · 2a–2b | [Prior work](nodes/oracles/age-literature.md), partial. Static common actions, the matroid query test and the adaptive query count have direct precedents. No priority claim. | 2 |
+| A | 1 · 1–2 | [Matroids and more general menus](nodes/proofs/age-structure.md). Exchange makes maximal prefixes maximum. A pair changes the rank increment exactly where stale uncertainty can matter. The convex latest-report formula can [fail with full histories](nodes/friction/age-history.md). | 2 |
+| C | 1 · 3–5 | [Series and parallel](nodes/proofs/age-series.md), [shared buffers](nodes/proofs/age-payoff.md) and [many routes](nodes/proofs/age-many.md). The [posterior product fails](nodes/friction/age-product.md) on a common clock. The [growing graph calculation](nodes/proofs/age-scale.md) identifies two delay thresholds, the upper plateau and a scaled held price. The [queue price](nodes/proofs/age-log.md) diverges logarithmically near its ceiling. | 1 |
+| D | 1 · 3–5 and 2 · 2a | [Robustness](nodes/oracles/age-robust.md) and [delayed receipts](nodes/proofs/age-receipt.md). The effective report ages are clipped by the delay of total departure receipts for fixed common-clock plants. The [finite comparison](nodes/proofs/age-joint.md) survives charging each monitored bit. Even its throughput ordering reverses with one service bit per epoch. | 2 |
+| E | 1 · 6 | [Refresh](nodes/proofs/age-refresh.md). A fixed greedy choice can fail despite optimal tie breaking. Conditional greedy is exact for a one-draw adaptive matroid budget. Conflict graphs have no positive universal fixed greedy factor. | 2 |
+| F | 2 · 2a | [Full-mask counterexamples](nodes/friction/age-mask.md) and [replacement theorem](nodes/proofs/age-mask.md). Bound $(1-s_*)/(s_*t)$ under a conditional success floor $t$ on private multihop matroid routes with reliable entrances. Exact two-hop symmetric quota premium, including $173/275$ at capacity on the three-relay law. | 2 |
+| G | 2 · 2b | [Transfer experiment](nodes/proofs/age-transfer.md). Twenty-four of 48 transfers miss the floor, all following optimistic assumptions. The stage remains open. | 2 |
+
+Budget revisions separate posterior from deterministic convexity on A, replace the product and then the fixed-path abstraction on C, and replace the inverse-rate target on F. No active branch carries over. The new first step is **FIX** at S0. The earlier price-program ranking stays archived.
+
+<details>
+<summary>Cycle ten intake and earlier rankings</summary>
+
 ## Cycle ten · G0 priorities
 
 Score unification + blocker removal + falsifiability − redundancy, each from 1 to 5. Admission requires 11 out of 14. Budgets count revisions to the abstraction. Ties favor work that unlocks other tests, then the primary target.
@@ -1487,6 +1540,8 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+</details>
 
 </details>
 

@@ -47,6 +47,8 @@ import Sea.Markov
 import Sea.MatchFlow
 import Sea.MatchTests
 import Sea.Monotone
+import Sea.MultiAlarm
+import Sea.MultiDrift
 import Sea.Odds
 import Sea.Order
 import Sea.OrderBounds

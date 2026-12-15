@@ -156,6 +156,7 @@
 - [Prediction at the age of actual use](nodes/sea/forecast.md)
 - [Two limits on information advantages](nodes/sea/information.md)
 - [When long holds favor queue observations on parallel relays](nodes/sea/lanes.md)
+- [A finite upper bound from the first slot that reveals a redraw](nodes/sea/multi-drift.md)
 - [When the optimized loss gap can cross zero only once](nodes/sea/odds.md)
 - [Legal transfers and equilibrium bounds](nodes/sea/pressure.md)
 - [What the next queue test does to a price bound](nodes/sea/price-probe.md)

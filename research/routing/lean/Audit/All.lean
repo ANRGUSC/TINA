@@ -718,6 +718,14 @@ import Routing
 #print axioms Routing.MultiDrift.Certificate.range
 #print axioms Routing.MultiDrift.Certificate.horizon
 #print axioms Routing.MultiDrift.Certificate.finite
+#print axioms Routing.MultiMixed.combine
+#print axioms Routing.MultiMixed.criterion
+#print axioms Routing.MultiMixed.witness
+#print axioms Routing.MultiMixed.fair
+#print axioms Routing.MultiMixed.order
+#print axioms Routing.MultiMixed.optimal
+#print axioms Routing.MultiMixed.reveal
+#print axioms Routing.MultiMixed.diminishing
 #print axioms Routing.Odds.increasing
 #print axioms Routing.Odds.envelope
 #print axioms Routing.Odds.two_minima

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-limit", "proof-multi-four", "proof-spare-circuits", "proof-matching-queue", "proof-aged-graph", "proof-spare-plateau", "proof-spare-joint"]
-enables: ["proof-multi-alarm", "causeway-multi"]
+enables: ["proof-multi-alarm", "causeway-multi", "proof-multi-mixed"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MultiCross.lean", "theorems": ["Routing.MultiCross.rank", "Routing.MultiCross.deficit", "Routing.MultiCross.retained", "Routing.MultiCross.half", "Routing.MultiCross.plateau", "Routing.MultiCross.coverage", "Routing.MultiCross.held", "Routing.MultiCross.middle", "Routing.MultiCross.restricted", "Routing.MultiCross.search", "Routing.MultiCross.interval"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/multi_cross.py", "command": "python scripts/experiments/multi_cross.py", "last_exit_code": 0}]}
 extension_hooks: ["H73"]
@@ -166,4 +166,5 @@ The formal statements apply to integer weights satisfying the stated algebraic h
 - Uses [When one queue policy beats every eligible held policy on both measures](spare-joint.md)
 - Enables [How much can a whole graph gain from being told that interference changed?](multi-alarm.md)
 - Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
+- Enables [Which delays actually cost throughput?](multi-mixed.md)
 - [Research index](../../INDEX.md)

@@ -109,6 +109,7 @@
 - [When to try the fourth relay](nodes/proofs/multi-four.md)
 - [An exact certificate for hidden changes on a matching graph](nodes/proofs/multi-graph.md)
 - [A convergent finite optimization for arbitrary queue histories](nodes/proofs/multi-limit.md)
+- [Which delays actually cost throughput?](nodes/proofs/multi-mixed.md)
 - [The value of a third automatic retry on a shared clock](nodes/proofs/multi-twin.md)
 - [Two counts price every complete matching graph](nodes/proofs/multi-uniform.md)
 - [Waiting alone cannot lower losses in a single queue](nodes/proofs/one-queue.md)

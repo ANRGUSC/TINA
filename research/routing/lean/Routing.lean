@@ -51,6 +51,7 @@ import Sea.MultiAlarm
 import Sea.MultiBlock
 import Sea.MultiCross
 import Sea.MultiDrift
+import Sea.MultiMixed
 import Sea.Odds
 import Sea.Order
 import Sea.OrderBounds

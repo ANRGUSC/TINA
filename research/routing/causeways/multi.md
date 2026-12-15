@@ -70,7 +70,7 @@ For the proposed rule the bound $W$ is exact. After a mismatch the only addition
 
 If the hypothetical copy would add a mark, set $W=0$ since the mean after fresh tests is at most the empty potential zero. In either case the expected change of $V/r$ is at most $W-V(s)$. Charge a bounded error for each redraw and each copy adding a mark. There are at most six such copies per draw. The same cancellation now gives an upper bound for every policy, including those that idle. Rejections add cost without revealing any extra information.
 
-[MultiTwin.lean](../lean/Causeway/MultiTwin.lean) checks the rational potential, tests, profiles, equality and finite telescoping bound using [MultiDrift.lean](../lean/Sea/MultiDrift.lean). For integer branch weights $P,Q$ and $r=Q/(P+Q)$, the formal bound on the average score in this relaxed history model is $G+7(20+G)r+14/(Er)+6(20+G)/E$. The interpretation of observations and the limiting argument are mathematical proofs. The [full derivation](../nodes/proofs/multi-twin.md) gives the numeric potential and the benchmark calculations.
+[MultiTwin.lean](../lean/Causeway/MultiTwin.lean) checks the rational potential, tests, profiles, equality and finite telescoping bound using [MultiDrift.lean](../lean/Sea/MultiDrift.lean). For integer branch weights $p\ge0,q>0$ and $r=q/(p+q)$, the formal bound on the average score in this relaxed history model is $G+7(20+G)r+14/(Er)+6(20+G)/E$. The interpretation of observations and the limiting argument are mathematical proofs. The [full derivation](../nodes/proofs/multi-twin.md) gives the numeric potential and the benchmark calculations.
 
 ## Reproduce and extend
 

@@ -16,6 +16,7 @@
 - [Five finite queue graphs](anchors/graphs.md)
 - [What one rare redraw can cost](anchors/rare.md)
 - [When can a private coin save attempts?](anchors/rate.md)
+- [When does a first-slot wait save attempts?](anchors/spare.md)
 - [One delayed observation can settle a routing decision](nodes/direct/controller.md)
 - [A route change has to beat the next admission](nodes/direct/first-hit.md)
 - [Compute the optimum without enumerating source subsets](nodes/direct/flow.md)

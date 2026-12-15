@@ -43,6 +43,8 @@ For longer horizons, see the [three-epoch checks and frozen limits](epochs.md).
 For the rare-redraw scaling, use [five exact controls](rare.md).
 For delivery floors, see [the four rate checks](rate.md).
 
+[One spare relay, competing sources and selective waiting](spare.md)
+
 ## Connected nodes
 
 - Enables [Independent recovery of all five anchors](../nodes/oracles/recovery.md)

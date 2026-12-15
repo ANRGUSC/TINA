@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph", "friction-multi-basis"]
-enables: []
+enables: ["friction-return-low"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/return_anchors.py", "command": "python anchors/scripts/return_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -122,4 +122,5 @@ equality at the smaller live set.
 
 - Uses [An exact certificate for hidden changes on a matching graph](../nodes/proofs/multi-graph.md)
 - Uses [Every matchable first probe is tight](../nodes/friction/multi-basis.md)
+- Enables [Every tight solution can be monotone in the live marks](../nodes/friction/return-low.md)
 - [Research index](../INDEX.md)

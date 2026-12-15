@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-limit", "sea-multi-drift", "proof-spare-circuits"]
-enables: ["proof-multi-uniform", "friction-multi-basis", "oracle-multi-return", "proof-multi-alarm", "proof-multi-complete", "causeway-multi", "anchor-return"]
+enables: ["proof-multi-uniform", "friction-multi-basis", "oracle-multi-return", "proof-multi-alarm", "proof-multi-complete", "causeway-multi", "anchor-return", "friction-return-low"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MultiDrift.lean", "theorems": ["Routing.MultiDrift.Plan.simultaneous", "Routing.MultiDrift.Mean.fair", "Routing.MultiDrift.combine", "Routing.MultiDrift.Certificate.ceiling", "Routing.MultiDrift.Certificate.probes", "Routing.MultiDrift.Certificate.discovery", "Routing.MultiDrift.Certificate.reset", "Routing.MultiDrift.Certificate.redraw", "Routing.MultiDrift.Certificate.flag", "Routing.MultiDrift.Certificate.drift", "Routing.MultiDrift.Certificate.range", "Routing.MultiDrift.Certificate.horizon", "Routing.MultiDrift.Certificate.finite"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H71"]
@@ -102,4 +102,5 @@ See [MultiDrift](../../lean/Sea/MultiDrift.lean) for the finite batch and histor
 - Enables [An exact price calculator for any complete matching graph](multi-complete.md)
 - Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
 - Enables [Can a sender keep the same schedule after silence?](../../anchors/return.md)
+- Enables [Every tight solution can be monotone in the live marks](../friction/return-low.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-multi", "proof-multi-graph", "proof-multi-twin", "proof-multi-four", "friction-multi-basis"]
-enables: ["causeway-multi", "oracle-multi-audit"]
+enables: ["causeway-multi", "oracle-multi-audit", "friction-return-low"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/multi_oracle.py", "command": "python scripts/experiments/multi_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -149,4 +149,5 @@ that a controller observes the end of an actual redraw stretch.
 - Uses [Every matchable first probe is tight](../friction/multi-basis.md)
 - Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
 - Enables [Independent replay of the shared and mixed observations](multi-audit.md)
+- Enables [Every tight solution can be monotone in the live marks](../friction/return-low.md)
 - [Research index](../../INDEX.md)

@@ -191,6 +191,7 @@
 - [The cost of the first redraw repeats unchanged](nodes/direct/redraw-price.md)
 - [A fixed source order need not realize a feasible demand](nodes/friction/fixed.md)
 - [Every matchable first probe is tight](nodes/friction/multi-basis.md)
+- [Every tight solution can be monotone in the live marks](nodes/friction/return-low.md)
 - [Arbitrary partial bursts and changing graphs always settle uniquely](nodes/oracles/early.md)
 - [The fixed A, B, C order among vacant relays remains optimal](nodes/oracles/fixed-priority.md)
 - [Latest reports plus previous commands always suffice](nodes/oracles/short-memory.md)

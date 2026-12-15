@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-spare", "proof-matching-queue"]
-enables: ["proof-spare-count", "proof-spare-side", "proof-spare-biased"]
+enables: ["proof-spare-count", "proof-spare-side", "proof-spare-biased", "proof-spare-plateau"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/circuits.py", "command": "python scripts/experiments/circuits.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -66,4 +66,5 @@ The [graph calculator](../../scripts/experiments/circuits.py) enumerates every g
 - Enables [What a relay test costs when only one label can be spared](spare-count.md)
 - Enables [What a fixed relay tells the competing sources](spare-side.md)
 - Enables [Exact price on every bipartite graph with one spare relay](spare-biased.md)
+- Enables [At a finite report age, stale information stops saving transmissions](spare-plateau.md)
 - [Research index](../../INDEX.md)

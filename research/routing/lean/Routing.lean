@@ -86,6 +86,7 @@ import Sea.SpareAge
 import Sea.SpareAllocation
 import Sea.SpareCount
 import Sea.SpareDrift
+import Sea.SparePlateau
 import Sea.StrictForecast
 import Sea.Subset
 import Sea.SwitchBudget
@@ -109,6 +110,7 @@ import Causeway.Delay
 import Causeway.EpochExamples
 import Causeway.Epochs
 import Causeway.GraphCases
+import Causeway.HiddenTen
 import Causeway.ObservationCases
 import Causeway.Persistence
 import Causeway.Rare

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-held", "proof-aged-graph", "proof-spare-frontier"]
-enables: []
+enables: ["proof-spare-plateau"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SpareAge.lean", "theorems": ["Routing.SpareAge.increments", "Routing.SpareAge.Table.wait_ge", "Routing.SpareAge.Table.diff", "Routing.SpareAge.Table.probe", "Routing.SpareAge.Table.step", "Routing.SpareAge.Table.tight", "Routing.SpareAge.compare"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/held_spare.py", "command": "python scripts/experiments/held_spare.py", "last_exit_code": 0}]}
 extension_hooks: ["H69"]
@@ -253,4 +253,5 @@ for $\alpha_*$.
 - Uses [The full cost and delivery boundary for a held matching on any bipartite graph](matching-held.md)
 - Uses [A graph scaling law for stale reports](aged-graph.md)
 - Uses [Exact delivery and transmission cost on a circuit with one spare relay](spare-frontier.md)
+- Enables [At a finite report age, stale information stops saving transmissions](spare-plateau.md)
 - [Research index](../../INDEX.md)

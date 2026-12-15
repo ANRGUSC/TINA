@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-count", "friction-spare"]
-enables: ["sea-spare-allocation", "proof-spare-frontier", "proof-spare-side", "proof-spare-biased"]
+enables: ["sea-spare-allocation", "proof-spare-frontier", "proof-spare-side", "proof-spare-biased", "proof-spare-hidden"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/SpareSilent.lean", "theorems": ["Routing.SpareSilent.Rule.shadow", "Routing.SpareSilent.Rule.coupled", "Routing.SpareSilent.Rule.dichotomy", "Routing.SpareSilent.drift", "Routing.SpareSilent.telescope", "Routing.SpareSilent.stagger", "Routing.SpareSilent.finite"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/spare_silent.py", "command": "python scripts/experiments/spare_silent.py", "last_exit_code": 0}]}
 extension_hooks: ["H67"]
@@ -169,4 +169,5 @@ last label and stop new admissions at the first visible difference.
 - Enables [Exact delivery and transmission cost on a circuit with one spare relay](../proofs/spare-frontier.md)
 - Enables [What a fixed relay tells the competing sources](../proofs/spare-side.md)
 - Enables [Exact price on every bipartite graph with one spare relay](../proofs/spare-biased.md)
+- Enables [Ten slots without a redraw announcement](../proofs/spare-hidden.md)
 - [Research index](../../INDEX.md)

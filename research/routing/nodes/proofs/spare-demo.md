@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-spare-drift", "anchor-spare", "proof-matching-queue"]
-enables: ["proof-spare-frontier", "proof-spare-hidden"]
+enables: ["proof-spare-frontier", "proof-spare-hidden", "causeway-spare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/SparePrice.lean", "theorems": ["Routing.SparePrice.bounded", "Routing.SparePrice.probe", "Routing.SparePrice.batch", "Routing.SparePrice.fresh", "Routing.SparePrice.short_rows", "Routing.SparePrice.ten_rows", "Routing.SparePrice.up_to_nine", "Routing.SparePrice.floor_short", "Routing.SparePrice.at_ten", "Routing.SparePrice.floor_ten"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -158,4 +158,5 @@ two attaining rules are the arguments above.
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
 - Enables [Exact delivery and transmission cost on a circuit with one spare relay](spare-frontier.md)
 - Enables [Ten slots without a redraw announcement](spare-hidden.md)
+- Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
 - [Research index](../../INDEX.md)

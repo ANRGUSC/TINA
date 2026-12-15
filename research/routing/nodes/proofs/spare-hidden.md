@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-frontier", "proof-spare-demo", "hybrid-spare-silent"]
-enables: []
+enables: ["causeway-spare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/HiddenTen.lean", "theorems": ["Routing.HiddenTen.shadow", "Routing.HiddenTen.marks", "Routing.HiddenTen.supports", "Routing.HiddenTen.relaxed", "Routing.HiddenTen.fixed", "Routing.HiddenTen.mixed", "Routing.HiddenTen.either_failure", "Routing.HiddenTen.search", "Routing.HiddenTen.interpolate", "Routing.HiddenTen.floor_five_quarters", "Routing.HiddenTen.at_five_quarters", "Routing.HiddenTen.floor_six_fifths", "Routing.HiddenTen.at_six_fifths", "Routing.HiddenTen.announced", "Routing.HiddenTen.announced_floor", "Routing.HiddenTen.flag_gap"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -98,4 +98,5 @@ arithmetic check.
 - Uses [Exact delivery and transmission cost on a circuit with one spare relay](spare-frontier.md)
 - Uses [Two sources at five quarters, with the flag after slot one](spare-demo.md)
 - Uses [A hidden redraw can force the last test](../hybrid/spare-silent.md)
+- Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
 - [Research index](../../INDEX.md)

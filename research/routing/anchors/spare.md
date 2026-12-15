@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-queue", "proof-joint-graph"]
-enables: ["proof-spare-circuits", "sea-spare-drift", "proof-spare-count", "oracle-spare", "proof-spare-demo", "proof-spare-corr"]
+enables: ["proof-spare-circuits", "sea-spare-drift", "proof-spare-count", "oracle-spare", "proof-spare-demo", "proof-spare-corr", "causeway-spare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/spare_anchors.py", "command": "python anchors/scripts/spare_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -155,4 +155,5 @@ an error on a mismatch.
 - Enables [A hidden redraw changes the first corner of the one-spare boundary](../nodes/oracles/spare.md)
 - Enables [Two sources at five quarters, with the flag after slot one](../nodes/proofs/spare-demo.md)
 - Enables [When do fair but correlated exits cost less than three attempts?](../nodes/proofs/spare-corr.md)
+- Enables [Why the best use of a spare relay changes at ten slots](../causeways/spare.md)
 - [Research index](../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-queue", "anchor-spare"]
-enables: []
+enables: ["causeway-spare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/spare_corr.py", "command": "python scripts/experiments/spare_corr.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -211,4 +211,5 @@ six-mask stopping problem and check the two segments of (2).
 
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
 - Uses [When does a first-slot wait save attempts?](../../anchors/spare.md)
+- Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
 - [Research index](../../INDEX.md)

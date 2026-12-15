@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-held", "proof-aged-graph", "proof-matching-held", "proof-spare-circuits"]
-enables: []
+enables: ["causeway-spare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SparePlateau.lean", "theorems": ["Routing.SparePlateau.increments", "Routing.SparePlateau.strongDiff", "Routing.SparePlateau.strongProbe", "Routing.SparePlateau.step", "Routing.SparePlateau.tight", "Routing.SparePlateau.telescope", "Routing.SparePlateau.determinant", "Routing.SparePlateau.scale", "Routing.SparePlateau.combine", "Routing.SparePlateau.premium", "Routing.SparePlateau.plateau", "Routing.SparePlateau.fixed", "Routing.SparePlateau.reservations", "Routing.SparePlateau.rank"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/spare_plateau.py", "command": "python scripts/experiments/spare_plateau.py", "last_exit_code": 0}]}
 extension_hooks: ["H70"]
@@ -46,7 +46,7 @@ $$
  y=\beta_r U_1+\gamma_r U_0+O(r+1/E),\qquad
  t-Cy=U_1+U_0-y+\frac{\overline B}{rs}+O(r+1/(Er)).
 $$
-Indeed, actual admissions differ from selected live opportunities by at most one gain and one loss per constant stretch per relay. Selecting at epoch start when empty differs from its per-slot admission rate only on these changes. The expected rejections equal $U_1+U_0-y$ exactly. Every occupied relay at epoch end failed throughout the epoch, and conversely, giving the failed-exit term by summing occupancy balance. The constants are independent of ages.
+Indeed, actual admissions differ from selected live opportunities by at most one gain and one loss per constant stretch per relay. Selecting at epoch start when empty differs from its per-slot admission rate only on these changes. The expected rejections equal $U_1+U_0-y$ exactly. A relay is occupied at epoch end exactly when it made $b$ failed attempts during the epoch, giving the failed-exit term by summing occupancy balance. The constants are independent of ages.
 
 For one label let $x$ be its reported bit and $i$ the number of preceding consecutive idle epochs capped at $d$, taking $d$ before any use. As in the [fair calculation](spare-held.md), conditional on all dated reports and the tape the copied-empty-failure charge on use is at least $pD_x(i)$, where
 $$
@@ -91,7 +91,7 @@ $$
 $$
 Alternatively, choose a fixed maximum matching and activate just its reported-live positions. Every ignored label starts at the cap and stays there, so the proof remains tight and $U_1=sM$. These two constructions give the stated guarantee.
 
-For a circuit of $m+1$ independent labels, one can improve the denominator to $1+q(1-u^d)$. With $N$ reported live, pointwise loss is at most $RN/m$ since uses are $\min(N,m-R)$. Conditional on one particular reservation, the first reported failure after its last use forces a redraw. The other $m$ bits on the last draw since then have mean $s$, even conditional on that label's intervening bits. Thus $\mathbb E[RN]=ms\mathbb E R$ as in the [two-source example](spare-held.md).
+For a circuit of $m+1$ labels with independent exit bits, one can improve the denominator to $1+q(1-u^d)$. With $N$ reported live, pointwise loss is at most $RN/m$ since uses are $\min(N,m-R)$. Conditional on one particular reservation, the first reported failure after its last use forces a redraw. The other $m$ bits on the last draw since then have mean $s$, even conditional on that label's intervening bits. Thus $\mathbb E[RN]=ms\mathbb E R$ as in the [two-source example](spare-held.md).
 
 For $J_s\ge1$ use a fixed maximum matching on every slot regardless of reports. The matched relays have failed exits at total rate $qM$ and first-hop attempts at rate $M$. Per label, end occupancy equals the failure indicator after every slot. Expected admissions are $sH+q$ including the initially vacant first slot. The limiting price is $1+(1+q)/s=2/s$. This also proves the boundary feasibility assertion.
 
@@ -99,7 +99,13 @@ For $J_s\ge1$ use a fixed maximum matching on every slot regardless of reports. 
 
 If a subgraph has maximum age tending on the scaled clock to the global minimum $\alpha$, delay its earlier reports to that common date. Apply the construction on it with its own matching ranks. The lower bound already grants every label the youngest report, so this suffices for exactness whenever that subgraph meets the floor with slack. For example a single fastest usable label suffices for $\rho<s\beta$. If every report is past the threshold, permanence through $sM$ requires no synchronized reports.
 
-For a path of $D$ control hops at $\ell$ epochs per hop, with $r\ell D\to\alpha$, the transition occurs at distance asymptotic to $\alpha_c/(r\ell)$ for the solved low floors. The small-delay law is $P_s(\alpha)=C+(q/s)\alpha+O(\alpha^2)$, obtained by differentiating at zero. Thus a first-order price penalty precedes saturation. This scaling holds for fixed traffic topology under growing control delay. Uniform estimates when both graph size and horizon grow need control of the terminal terms. Setup penalties and feedback of actual queue losses lie outside this result.
+For a path of $D$ control hops at $\ell$ epochs per hop, with $r\ell\to0$ and $r\ell D\to\alpha$, the transition occurs at distance asymptotic to $\alpha_c/(r\ell)$ for the solved low floors. The small-delay law is $P_s(\alpha)=C+(q/s)\alpha+O(\alpha^2)$, obtained by differentiating at zero. Thus a first-order price penalty precedes saturation. Setup penalties and feedback of actual queue losses lie outside this result.
+
+**Growing graphs.** The low-floor law is also uniform along graph sequences. Write $N$ for the number of usable labels and normalize total rates by $M$. Keep $s,b$ fixed, require a common scaled age limit and take a floor $\lambda M$ with fixed $0<\lambda<s^2$. It suffices that
+$$
+ \frac{N}{M}\left(r+\frac1{Er}\right)\to0 .
+$$
+Indeed every occupancy, change-count and potential endpoint error above is bounded per label by a common constant times the expression in parentheses. Summing and dividing by the floor makes all these errors vanish. The coefficients of $U_0,U_1$ converge independently of topology and $(U_0+U_1)/M\le1$. For attainment the fixed maximum matching, gated by its reports before the threshold and permanent thereafter, gives the same uniform slack and price as before. No lower bound on the probability of a complete mask is used. In particular, this includes unbounded graph families with bounded $N/M$ and a control distance growing on the scale $1/r$ at fixed hop delay.
 
 ## Formal scope
 
@@ -191,4 +197,5 @@ grouped by gaps and mask.
 - Uses [A graph scaling law for stale reports](aged-graph.md)
 - Uses [The full cost and delivery boundary for a held matching on any bipartite graph](matching-held.md)
 - Uses [One spare on a graph](spare-circuits.md)
+- Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
 - [Research index](../../INDEX.md)

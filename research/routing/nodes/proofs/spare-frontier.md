@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-side", "proof-spare-demo", "proof-spare-count", "hybrid-spare-silent", "oracle-spare"]
-enables: ["proof-spare-held", "proof-spare-biased", "proof-spare-hidden"]
+enables: ["proof-spare-held", "proof-spare-biased", "proof-spare-hidden", "causeway-spare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/spare_frontier.py", "command": "python scripts/experiments/spare_frontier.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -16,7 +16,7 @@ extension_hooks: []
 
 # Exact delivery and transmission cost on a circuit with one spare relay
 
-Take $m\ge1$, $d=m+1$ exits, any $m$ matchable. Use the [queue model](matching-queue.md) with a total delivery floor, free changes and no redraw signal. A slot starts with one offer per source and unit relay queues. Sources may wait. Relays cannot turn off retries. The controller knows past commands and queues and may randomize. Fix $b\ge2$ slots per epoch. A fresh mask consists of independent bits with success probability $s\in(0,1)$, $q=1-s$. Let $r\to0$, $Er\to\infty$ with $E$ epochs. For rate $y$ write $\phi$ for failed exits per slot. Optimal policies have no rejections, giving $t=2y+\phi$ attempts per slot. Price means $t/y$, a ratio of expectations.
+Take $m\ge1$, $d=m+1$ exits, any $m$ matchable. Use the [queue model](matching-queue.md) with a total delivery floor, free changes and no redraw signal. A slot starts with one offer per source and unit relay queues. Sources may wait. Relays cannot turn off retries. The controller knows past commands and queues and may randomize. Fix $b\ge2$ slots per epoch. A fresh mask consists of independent bits with success probability $s\in(0,1)$, $q=1-s$. Let $r\to0$, $Er\to\infty$ with $E$ epochs. For rate $y$ write $\phi$ for failed exits per slot. Optimal policies can be chosen without rejections, giving $t=2y+\phi$ attempts per slot. Price means $t/y$, a ratio of expectations.
 
 **Theorem.** Set $u=s^m$, $h=s^d$, $g=q^d$, $K=(b-1)h-1$. The whole least-cost curve in $(y,\phi)$ coordinates starts at $(0,0)$, passes through
 $$
@@ -90,4 +90,5 @@ python scripts/experiments/spare_frontier.py --graph 3 6 --slots 10 --floor 5/4
 - Enables [A short reservation gives the exact price crossing for one spare relay](spare-held.md)
 - Enables [Exact price on every bipartite graph with one spare relay](spare-biased.md)
 - Enables [Ten slots without a redraw announcement](spare-hidden.md)
+- Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
 - [Research index](../../INDEX.md)

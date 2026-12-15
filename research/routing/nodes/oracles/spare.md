@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-spare", "proof-spare-count", "sea-spare-drift"]
-enables: ["friction-spare", "proof-spare-frontier"]
+enables: ["friction-spare", "proof-spare-frontier", "causeway-spare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/spare_oracle.py", "command": "python scripts/experiments/spare_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -191,4 +191,5 @@ add 12 supports, 92,332 decision states and 15,648 paired replays.
 - Uses [A finite price certificate for hidden redraws](../sea/spare-drift.md)
 - Enables [What does a redraw announcement buy after the first slot?](../friction/spare.md)
 - Enables [Exact delivery and transmission cost on a circuit with one spare relay](../proofs/spare-frontier.md)
+- Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
 - [Research index](../../INDEX.md)

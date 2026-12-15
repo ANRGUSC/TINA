@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-biased"]
-enables: []
+enables: ["causeway-spare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/spare_policy.py", "command": "python scripts/experiments/spare_policy.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -114,4 +114,5 @@ converse is in the frontier proof.
 ## Connected nodes
 
 - Uses [Exact price on every bipartite graph with one spare relay](../proofs/spare-biased.md)
+- Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
 - [Research index](../../INDEX.md)

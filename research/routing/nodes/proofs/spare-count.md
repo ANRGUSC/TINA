@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-spare", "proof-matching-queue", "proof-spare-circuits"]
-enables: ["oracle-spare", "hybrid-spare-silent", "sea-spare-allocation", "proof-spare-frontier", "proof-spare-side"]
+enables: ["oracle-spare", "hybrid-spare-silent", "sea-spare-allocation", "proof-spare-frontier", "proof-spare-side", "causeway-spare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SpareCount.lean", "theorems": ["Routing.SpareCount.slot", "Routing.SpareCount.epoch", "Routing.SpareCount.epochs", "Routing.SpareCount.telescope", "Routing.SpareCount.opener", "Routing.SpareCount.collect", "Routing.SpareCount.short", "Routing.SpareCount.long", "Routing.SpareCount.line", "Routing.SpareCount.longFirst", "Routing.SpareCount.hidden", "Routing.SpareCount.longLast", "Routing.SpareCount.ledger", "Routing.SpareCount.capacity", "Routing.SpareCount.dual", "Routing.SpareCount.support", "Routing.SpareCount.floor", "Routing.SpareCount.denominator", "Routing.SpareCount.longDenominator", "Routing.SpareCount.shortFloor", "Routing.SpareCount.longFloor", "Routing.SpareCount.fairFloor", "Routing.SpareCount.slack", "Routing.SpareCount.threshold", "Routing.SpareCount.fairTen"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H66"]
@@ -48,7 +48,7 @@ $$
 $$
 
 * In the fully marked all-live state, at least one live label goes untested except possibly on the very first slot of a fresh draw. If all labels are marked on opening, every untested one must be live. This gives the first two inequalities.
-* If all were marked failed at the preceding epoch end, all retry. For the other direction a full opener is chosen before the flag. On a redraw it contributes mass $p_i$ to prefix class $i$ conditional on that choice. Once present, full marking with that prefix persists on every copy. Formally its probability $z_j$ at the end of epoch $j$ satisfies $z_j\ge(1-r)z_{j-1}+r p_i w_j$ with $w_j$ that epoch's full-opener probability. Sum over $j\ge2$ and divide by $Erp_i$. The endpoint error vanishes. The same argument conditional on an auxiliary vector works by multiplying the new term and divisor by its fresh probability, leaving $w$ unconditional.
+* If all were marked failed at the preceding epoch end, all retry. For the other direction a full opener is chosen before the flag. On a redraw it contributes mass $p_i$ to prefix class $i$ conditional on that choice. Once present, full marking with that prefix persists on every copy. Formally its probability $z_j$ at the end of epoch $j$ satisfies $z_j\ge(1-r)z_{j-1}+r p_i w_j$ with $w_j$ that epoch's full-opener probability. Sum over $j\ge2$ and divide by $Erp_i$. The endpoint error vanishes. The same argument conditional on an auxiliary vector works by multiplying the new term and divisor by its fresh probability, leaving both $D$ and $w$ unconditional. Thus $D\le w\le t_i(z)$ for every current vector $z$.
 
 Writing $K=(b-1)h-1$ now gives $bB\ge x+K t_0+e$. If $K\le0$, use $t_0\le B/h$ to get $B\ge h x/(1+h)$. If $K>0$, it pays to bound $t_0$ **from below**. Which later tests the sender must repeat without an announcement is the missing constraint. In either case the capacity bound is $ds-h$. Indeed on the all-live event, probability $h$, either one marked live label is missed up to the opener exception or at least one label is unmarked. Conditional on incomplete marking, the next unmarked bit still has probability $s$ of working, so $h-A\le s(1-L)$. Combine with $x\le L$.
 
@@ -126,4 +126,5 @@ separate from this file.
 - Enables [Repairing the rows and allocating the last tests](../sea/spare-allocation.md)
 - Enables [Exact delivery and transmission cost on a circuit with one spare relay](spare-frontier.md)
 - Enables [What a fixed relay tells the competing sources](spare-side.md)
+- Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
 - [Research index](../../INDEX.md)

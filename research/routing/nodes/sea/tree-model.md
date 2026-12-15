@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["hybrid-estimator", "hybrid-recovery", "hybrid-network", "proof-age-receipt", "oracle-age-audit"]
-enables: []
+enables: ["anchor-tree", "oracle-tree-literature"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_kernel.py", "command": "python scripts/experiments/tree_kernel.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -73,4 +73,6 @@ The original channel tape, ordered turns, ACK before admission, queue penalty an
 - Uses [A paired diamond simulation with feedback on both sides](../hybrid/network.md)
 - Uses [Delayed departure counts cap the effective age of every report](../proofs/age-receipt.md)
 - Uses [What was checked in the age and feedback cycle](../oracles/age-audit.md)
+- Enables [Five checks on a collection tree](../../anchors/tree.md)
+- Enables [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
 - [Research index](../../INDEX.md)

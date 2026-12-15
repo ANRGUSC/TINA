@@ -24,6 +24,7 @@
 - [When can a private coin save attempts?](anchors/rate.md)
 - [Can a sender keep the same schedule after silence?](anchors/return.md)
 - [When does a first-slot wait save attempts?](anchors/spare.md)
+- [Five checks on a collection tree](anchors/tree.md)
 - [One delayed observation can settle a routing decision](nodes/direct/controller.md)
 - [A route change has to beat the next admission](nodes/direct/first-hit.md)
 - [Compute the optimum without enumerating source subsets](nodes/direct/flow.md)
@@ -242,6 +243,7 @@
 ## Partial
 
 - [Which parts of the age and feedback results follow from prior work?](nodes/oracles/age-literature.md)
+- [What CTP, BCP and quickest detection already establish](nodes/oracles/tree-literature.md)
 
 ## Conjectural
 

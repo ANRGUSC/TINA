@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-multi-mixed", "proof-return-flag"]
-enables: ["proof-age-structure", "proof-age-refresh", "oracle-age-audit"]
+enables: ["proof-age-structure", "proof-age-refresh", "oracle-age-audit", "oracle-tree-literature"]
 refuted_by: []
 artifacts: {"lean": [], "python": []}
 extension_hooks: []
@@ -122,4 +122,5 @@ The search covered public papers and preprints indexed by the web and arXiv, inc
 - Enables [When dated reports determine capacity](../proofs/age-structure.md)
 - Enables [Which reports should be refreshed?](../proofs/age-refresh.md)
 - Enables [What was checked in the age and feedback cycle](age-audit.md)
+- Enables [What CTP, BCP and quickest detection already establish](tree-literature.md)
 - [Research index](../../INDEX.md)

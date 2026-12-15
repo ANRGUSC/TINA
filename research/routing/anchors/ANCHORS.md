@@ -6,9 +6,9 @@ track: "anchor"
 status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-14"
-updated: "2026-12-15"
+updated: "2026-12-16"
 depends_on: []
-enables: ["oracle-recovery", "sea-capacity", "proof-one-queue", "sea-relays"]
+enables: ["oracle-recovery", "sea-capacity", "proof-one-queue", "sea-relays", "anchor-tree"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/anchors.py", "command": "python anchors/scripts/anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -51,4 +51,5 @@ For delivery floors, see [the four rate checks](rate.md).
 - Enables [How a missed slot becomes a loss](../nodes/sea/capacity.md)
 - Enables [Waiting alone cannot lower losses in a single queue](../nodes/proofs/one-queue.md)
 - Enables [What can a sender know about the next relay?](../nodes/sea/relays.md)
+- Enables [Five checks on a collection tree](tree.md)
 - [Research index](../INDEX.md)

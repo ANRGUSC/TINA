@@ -73,6 +73,7 @@
 - [Exact admission against arbitrary legal transfer choices](nodes/proofs/admission.md)
 - [How much can queues reveal on many parallel routes?](nodes/proofs/age-many.md)
 - [An age–capacity theorem for scheduled networks with finite storage](nodes/proofs/age-payoff.md)
+- [Which reports should be refreshed?](nodes/proofs/age-refresh.md)
 - [When do link ages combine along a route?](nodes/proofs/age-series.md)
 - [When dated reports determine capacity](nodes/proofs/age-structure.md)
 - [How much does a wrong live probability cost?](nodes/proofs/age-transfer.md)

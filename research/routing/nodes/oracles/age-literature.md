@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-multi-mixed", "proof-return-flag"]
-enables: ["proof-age-structure"]
+enables: ["proof-age-structure", "proof-age-refresh"]
 refuted_by: []
 artifacts: {"lean": [], "python": []}
 extension_hooks: []
@@ -120,4 +120,5 @@ The search covered public papers and preprints indexed by the web and arXiv, inc
 - Uses [Which delays actually cost throughput?](../proofs/multi-mixed.md)
 - Uses [How much can perfect change notifications save on an arbitrary graph?](../proofs/return-flag.md)
 - Enables [When dated reports determine capacity](../proofs/age-structure.md)
+- Enables [Which reports should be refreshed?](../proofs/age-refresh.md)
 - [Research index](../../INDEX.md)

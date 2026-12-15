@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-16"
 depends_on: ["proof-multi-cross", "proof-aged-graph", "proof-matching-held", "proof-spare-circuits"]
-enables: ["oracle-multi-audit", "friction-age-circuit", "oracle-age-census", "oracle-age-literature", "proof-age-structure"]
+enables: ["oracle-multi-audit", "friction-age-circuit", "oracle-age-census", "oracle-age-literature", "proof-age-structure", "proof-age-refresh"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MultiMixed.lean", "theorems": ["Routing.MultiMixed.combine", "Routing.MultiMixed.criterion", "Routing.MultiMixed.witness", "Routing.MultiMixed.fair", "Routing.MultiMixed.order", "Routing.MultiMixed.optimal", "Routing.MultiMixed.reveal", "Routing.MultiMixed.diminishing"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/multi_mixed.py", "command": "python scripts/experiments/multi_mixed.py", "last_exit_code": 0}]}
 extension_hooks: ["H75"]
@@ -151,4 +151,5 @@ $286/93<17/5$.
 - Enables [When can one choice serve every completion?](../oracles/age-census.md)
 - Enables [Which parts of the age and feedback results follow from prior work?](../oracles/age-literature.md)
 - Enables [When dated reports determine capacity](age-structure.md)
+- Enables [Which reports should be refreshed?](age-refresh.md)
 - [Research index](../../INDEX.md)

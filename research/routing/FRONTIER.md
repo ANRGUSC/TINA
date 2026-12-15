@@ -2,6 +2,60 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json) · [Earlier queues](#archived-priorities)
 
+## Cycle nine working queue
+
+The first question carries over from the previous ranking. A proof would
+turn one finite program into a price formula for every matching graph.
+The direct calculation tests whether the same argument survives unequal
+neighborhoods. Scores add unification, blocker removal and falsifiability,
+then subtract redundancy, each on a 1–5 scale. Admission starts at 11.
+S1 starts with a structural argument and SD with a calculation. Budgets
+count revisions to the abstraction.
+
+| Rank | Question | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | Can every relay matroid attain the hidden-redraw bound? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | What is the exact price of using the relay shared by two circuits? | 5+4+5−1 = 13 | SD | 2 |
+| 3 | Which return arguments survive dependence within a fresh mask? | 5+5+4−1 = 13 | S1 | 3 |
+| 4 | Can the total benefit of a redraw flag stay bounded at every rank? | 5+4+4−1 = 12 | S1 | 2 |
+
+Use the [labelled program](nodes/proofs/multi-graph.md) with free changes,
+optional idling, mandatory retries and terminal recovery. The sender sees
+the queues. For $b$ slots per epoch take $r\to0$ and $Er\to\infty$.
+Maximize $\lambda y-f$ for deliveries $y$ and failed exits $f$ per slot
+in expectation. Use independent fair exit bits on each common draw unless
+specified.
+
+1. **Return after silence.** A tight hold at failed and live marks $(F,L)$
+   uses $P\subseteq L$. An undetected draw leaves $(F,P)$. Is that hold
+   still tight, possibly after tight probes from $L\setminus P$ continued
+   on successes? Test monotonicity in $L$ first. Isolate the value of an
+   extra failed resident whose success could cancel later tests. Extend
+   the [four-label checks](nodes/oracles/multi-return.md) through six
+   labels, varying $s$ over $1/4,1/2,2/3,9/10$ and including matroids
+   beyond matching graphs.
+2. **Asymmetric prices.** On $AB,CD,ACE$ at $b=10$ recover the
+   [two-round loss](nodes/friction/multi-basis.md) of $359/8000$ for
+   probing $E$ first and the stationary support $1069/2400$ at
+   $\lambda=63/50$. Identify the rates on this supporting line and
+   compare with removing $E$. Find where access to $E$ first reduces
+   price at a rate feasible on both graphs. A one-time bias loss does
+   not settle this comparison.
+3. **Correlated exits.** Mix the fair product law with a shared fair bit
+   copied to every label. Also mix it with a uniform mask of fixed live
+   count. Use mixture weights $1/4,1/2,3/4$ on $K_{2,4}$ and $AB,CD,ACE$.
+   Separate failure of monotonicity from failure of every tight return.
+   A strict gap in support requires a converse for all policies, for
+   example via the [finite experiment](nodes/proofs/multi-limit.md).
+4. **Total value of information.** Can a bound on the cost of continuing
+   after an unchanged opener remove the logarithm in the
+   [monitor bound](nodes/proofs/multi-alarm.md)? Fix $b=10$ and
+   $\lambda=63/50$. Recover the [two-group comparison](nodes/proofs/multi-twin.md)
+   and test growing numbers of groups on one clock. Compare the total
+   loss before dividing by rank. A lower bound must include policies
+   that deliberately move tests earlier.
+
+
 ## Cycle nine · What can a sender infer when only some tests change?
 
 Score unification, blocker removal and falsifiability from 1 to 5,

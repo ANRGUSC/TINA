@@ -16,9 +16,8 @@ extension_hooks: []
 
 # When a fifth relay first lowers the price on an asymmetric graph
 
-With source neighborhoods $AB,CD,ACE$ and independent fair exits,
-**The shortest epoch in which $E$ lowers the price at a floor feasible
-without it has 18 slots.** At ten slots $E$ already
+Take source neighborhoods $AB,CD,ACE$ and independent fair exits.
+**The first saving from $E$ at a shared delivery floor comes at 18 slots.** At ten slots $E$ already
 raises capacity from $31/16$ to $71/32$. Every floor through $31/16$
 still costs exactly the same on the two graphs. At eighteen slots
 adding $E$ saves attempts exactly for shared floors above $8719/4608$

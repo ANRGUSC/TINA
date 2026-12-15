@@ -61,6 +61,7 @@
 - [Replaying the delivery-floor and graph results](nodes/oracles/rate-audit.md)
 - [Raising the delivery floor can reverse the cost ranking](nodes/oracles/rate.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
+- [When a failed resident is worth more than a working relay](nodes/oracles/return.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)
 - [Independent replay of the waiting rules and price thresholds](nodes/oracles/spare-audit.md)
 - [Replaying the queue schedules on labelled relays](nodes/oracles/spare-policy.md)

@@ -478,7 +478,8 @@ def validate(data):
     check(len(vertices) == len(edges)+1 and bool(edges), 'wrong edge count')
     points = [(Q(v['y']), Q(v['f'])) for v in vertices]
     check(points[0] == (0, 0) and points[-1][0] == cap, 'endpoints')
-    check(vertices[0]['rule'] == 'silence', 'wrong initial rule')
+    check(vertices[0]['rule'] == 'silence' and 'probe_or_hold' not in vertices[0],
+          'wrong initial rule')
     slopes = [Q(e['slope']) for e in edges]
     check(slopes[0] >= 0 and all(a < b for a, b in zip(slopes, slopes[1:])), 'edge order')
     for a, b, p, e in zip(points, points[1:], slopes, edges):
@@ -517,7 +518,7 @@ class Sender:
         self.assign = {int(k): tuple(v) for k, v in report['assignments'].items()}
         self.labels = sorted(a for a in self.assign if a.bit_count() == 1)
         self.states = {tuple(x): i for i, x in enumerate(report['state_order'])}
-        self.actions = report['vertices'][vertex].get('probe_or_hold')
+        self.actions = report['vertices'][vertex]['probe_or_hold'] if vertex else None
         self.chunk_slots = self.b*(1+isqrt((r.denominator**3-1)//r.numerator**3))
         self.t = 0
 

@@ -4,6 +4,7 @@
     "anchors/scripts/epoch_anchors.py": "d8e729892251dc368263c948210963e2d2d10d22b9fae3180329581037796650",
     "anchors/scripts/graph_anchors.py": "594c35d0ffccf7faa60af3e405f65c11bf8542e55f8457fee2539217f079ac17",
     "anchors/scripts/mixed_anchors.py": "82bacef7e06f2fd74d3d7b8b47d3f21bf8c018feb73f79eed87300fe7cca79e3",
+    "anchors/scripts/multi_anchors.py": "19e9d0c65b90f123cc8711d4648cbabf038e99c0f9798fa82f5c017de5b0074e",
     "anchors/scripts/rare_anchors.py": "aaeb540aad34a677ed1108cfde902860056623cf1fa7652dfed986b844fc3849",
     "anchors/scripts/rate_anchors.py": "888735bf8d220ab43f979318f97f70f9c843ebb60d10b2c9b1b9b328ed5803ef",
     "anchors/scripts/spare_anchors.py": "f7909f5c423de446cd8d9b459ecaadcbf7f0a9afb0ef04b8f6767f815b3f5268",
@@ -35,6 +36,16 @@
     "scripts/experiments/idle.py": "a509190b297b0f9fbdff527853c4193c3612657d68fa10101448114ec3b93002",
     "scripts/experiments/matching_held.py": "37fcb15ade2fd1ed5463c1caf4f97bdd591553da4cc756c5d96b3dfe7d9c202b",
     "scripts/experiments/matching_queue.py": "b3fd5c4ac76d5ab2bb1ef3021555f2ad173fa5ebfffc3a514f5fe22c0f2be88d",
+    "scripts/experiments/multi_alarm.py": "6a2a4280a1967661e3c0443f28025b112239f629572df4be8bad70d6cbed8fb3",
+    "scripts/experiments/multi_complete.py": "bfb76b0ae613f9e0faa637c0673d75f3ba048f3d57d02aa45ca23e3fe94b39ef",
+    "scripts/experiments/multi_cross.py": "01a690c20b3cba5f0e8c433c081c6cf2ffe178770464adea921349fc99aa66f9",
+    "scripts/experiments/multi_four.py": "6c991b0db227ca768a8abcf54e788350c221ff490b3cb8444d6465ceca07703f",
+    "scripts/experiments/multi_history.py": "e6080f2ff64478a970640b6771240b7869f92f8e10a3d5f3ef8fedb862ae2138",
+    "scripts/experiments/multi_limit.py": "77a396d8098ae3cd472ec424f8387f3cf6fa75140aee399d8d8a7b991cea8108",
+    "scripts/experiments/multi_mixed.py": "0c2500c601cf04749ef0a04a33ce0eaccbfbf9f7d371e496fd80e6df9ca36c75",
+    "scripts/experiments/multi_oracle.py": "eec79a50c9b378ed10f22144b4fe6aca2de159d76a4d35b0336d883a5618305b",
+    "scripts/experiments/multi_plot.py": "6e556d51c442769bbb9a238f13358325aa4a4c422715d13d6cc94683889a1c46",
+    "scripts/experiments/multi_twin.py": "76b25b0e95b25d6593016704282faa63e02674b2f0f140aa9ef72856c751b1bf",
     "scripts/experiments/multisource.py": "c7241b3df87f2870e6f2a48139e07dbb7ea78c6dc52639c1d0a9ceee5434df06",
     "scripts/experiments/network.py --check": "28158b1fdde4d5eb690549454692d157343e0c2d0a72fba32859006414424264",
     "scripts/experiments/paths.py": "90b4369af29d0674f568fc28e2b5bce72321b94d4685c871523df9c13febba8e",
@@ -82,11 +93,11 @@
     "scripts/review.py --self-check": "039ed00a33480c43a780f9de562971b64d513d74005e19cbd3a06a9f935e1ed0"
   },
   "graph": {
-    "dependencies": 509,
-    "nodes": 175
+    "dependencies": 571,
+    "nodes": 190
   },
   "lean": {
-    "audited": 1648,
+    "audited": 1724,
     "axioms": [
       "Classical.choice",
       "Quot.sound",

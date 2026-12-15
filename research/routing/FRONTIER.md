@@ -1,4 +1,205 @@
-# Cycle eight working queue
+# Next research questions
+
+[Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json) · [Earlier queues](#archived-priorities)
+
+## Cycle nine · What can a sender infer when only some tests change?
+
+Score unification, blocker removal and falsifiability from 1 to 5,
+then subtract redundancy on the same scale. Admission starts at 11.
+The budget counts revisions to the abstraction. S1 begins with a
+structural argument and SD with a direct calculation.
+
+| Rank | Question | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | Can every relay matroid attain the finite price bound after an undetectable redraw? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | What does an observed change reveal when overlapping sets of relays redraw on different clocks? | 5+5+4−1 = 13 | S1 | 3 |
+| 3 | Does high demand move the first age at which one queue policy beats all eligible held policies on both measures? | 5+4+5−1 = 13 | S1 | 3 |
+| 4 | How large can the total value of a redraw announcement be as matching rank grows? | 5+4+5−2 = 12 | S1 | 2 |
+| 5 | Can an optimal opener require four successive slots of decisions? | 4+4+5−1 = 12 | SD | 2 |
+| 6 | What is the sharp universal upper bound on the joint crossing age? | 5+4+4−1 = 12 | S1 | 2 |
+| 7 | When do individual source floors distinguish graphs with exactly the same feasible relay sets? | 5+4+4−2 = 11 | SD | 2 |
+| 8 | Can delaying only the oldest report raise the minimum price without lowering throughput? | 5+4+4−2 = 11 | SD | 2 |
+
+### Decisive tests
+
+Use the [shared-observation model](causeways/multi.md) with free matching
+changes, optional idling, unit buffers, automatic retries and terminal
+recovery. Unless varied below, draw independent fair bits on a common
+redraw, take $r\to0$ and $Er\to\infty$ at fixed graph and epoch length
+$b$, and write $y,t$ for expected deliveries and attempts per slot. Put
+$f=t-2y$. A supporting price $\lambda$ rewards $\lambda y-f$.
+
+1. **Returning after silence.** Start from the [labelled program](nodes/proofs/multi-graph.md).
+   With failed and live marks $(F,L)$, a tight hold tests a union
+   $P\subseteq L$ of working labels. A fresh draw matching every test
+   returns true marks $(F,P)$ while the sender still remembers $(F,L)$.
+   Is there always an optimal choice of rows such that tight probes
+   from $L\setminus P$, continued on success alone, make the same
+   hold tight again? First test the stronger inequality
+   $V(F,L)\le V(F,L\cup\{i\})$ for every unmarked $i$. It would
+   suffice with zero extra probes.
+
+   Extend the [four-label enumeration](nodes/oracles/multi-return.md)
+   to five and six labels, then go beyond matching graphs to other
+   finite matroids. Include the neighborhoods $AB,CD,ACE$ at $b=10$
+   and $\lambda=63/50$. There the [first probe of E](nodes/friction/multi-basis.md)
+   loses $359/8000$ in the two-round recursion despite belonging to
+   a basis. Vary success probability through $1/4,1/2,2/3,9/10$.
+   A failed monotonicity test still leaves the weaker return test.
+   To claim a strict price gap, separate the bound from all attainable
+   queue scores using an independent converse or the
+   [convergent finite experiment](nodes/proofs/multi-limit.md).
+
+2. **Overlapping shocks.** On $K_{2,3}$ start with independent fair
+   bits. At each epoch boundary leave all bits alone with probability
+   $1-r$. Otherwise refresh $ABC$ with probability $u$, and $AB$ or
+   $BC$ with probability $(1-u)/2$ each. Resample only the named bits,
+   independently. The current mask still has the product law. A change
+   at $A$ certifies a new bit at $B$. A change at $B$ alone need not
+   reveal which neighbor was refreshed.
+
+   Compare with the [mixed-age order](nodes/proofs/multi-mixed.md) on a single clock.
+   Test $u=0,1/2,1$ at $b=3,10$. Recover $107/35$ attempts per delivery
+   at floor $5/4$ for $u=1,b=3$ and [the single-circuit score](nodes/proofs/multi-twin.md)
+   $67/256$ at $u=1,b=10,\lambda=63/50$. With dated reports at common
+   scaled age $\alpha$, check the [posterior capacity calculation](nodes/proofs/aged-graph.md)
+   using survival factors $e^{-(1+u)\alpha/2}$ for $A,C$ and
+   $e^{-\alpha}$ for $B$. Compare the predicted capacity
+   $1+3e^{-(1+u)\alpha/2}/8$ with a direct matching calculation.
+   A queue converse must retain information about labels outside the
+   refreshed set. Compare to a controller told the refreshed set only
+   after opening and bound any gap caused by not seeing it.
+
+3. **When demand binds.** For fair $K_{2,4}$ at $b=10$, the
+   [joint crossing](nodes/proofs/multi-cross.md) for floors through
+   $1.492$ lies between $0.104401845490$ and $0.104401845491$.
+   At that age the held capacity exceeds $3/2$. So does the
+   live-report ceiling $13\beta/8$, where $\beta=(1+e^{-\alpha})/2$.
+   The proved reservation guarantee falls short of $3/2$.
+   Does the same crossing apply at this higher floor?
+
+   Track both protected positions and the times since their last
+   uses in the [reservation policy](nodes/proofs/spare-plateau.md).
+   With $a=\lceil\alpha/r\rceil$ test $\alpha=1/10,21/200,1/8$.
+   Compare early release, shorter protection and selecting a
+   reported-dead relay. If full protection loses, bound the extra
+   cost for **all** [held policies](nodes/proofs/matching-held.md)
+   meeting the floor. Compare their cheapest price with the
+   [queue price](nodes/proofs/multi-four.md) at held capacity.
+   Retain the [three-relay control](nodes/proofs/spare-held.md) at $5/4$
+   and its unresolved upper end of the reservation interval.
+
+4. **Total value of a flag.** At fixed $s,b,\lambda$ let $G^+,G^-$ be
+   the optimal scores with and without a common redraw announcement
+   after the opener. Take the rare-redraw limit before growing the
+   matching rank $M$. Can the [monitor bound](nodes/proofs/multi-alarm.md)
+   on $G^+-G^-$ be reduced from $O(\log M)$ to a constant for every
+   graph? Test $K_{M,2M}$, overlapping neighborhoods and disjoint
+   copies of $K_{2,3}$ on a common clock. Use $b=10,\lambda=63/50$
+   with fair exits to recover the [two-group difference](nodes/proofs/multi-twin.md)
+   $131/250-222785631931/425264384000$.
+
+   Try using outcomes that an optimal announced policy would have
+   tested anyway. Small openers may be rare even when deliberate
+   waiting is optimal. A growing lower bound must apply to every
+   queue policy, including ones that move tests earlier to gain
+   information. Report the unnormalized loss as well as the loss
+   per matched source.
+
+5. **Four decision slots.** On fair $K_{3,6}$ use the
+   [two-count program](nodes/proofs/multi-uniform.md) to compare all
+   opening strings against those of length at most three. The only
+   longer strictly increasing string is $0,1,2,3$. The first zero
+   allows the automatic retries to speak alone. Search the entire
+   price curve and vary $1/b$, including its zero limit. If there is
+   a strict gain, identify the first integer $b$, the rates needing
+   that string and the support loss on forbidding it. Check all
+   competing rows at the proposed endpoints. Recover the
+   [three-slot breakpoint](nodes/proofs/multi-four.md) at $b=145$ on
+   $K_{2,4}$. If the fourth slot is redundant on six labels, vary
+   the number of spares at fixed rank three.
+
+6. **Worst delay for simultaneous gains.** For graphs with a usable
+   spare, use the root $Q(H(\alpha_J))=P_s(\alpha_J)$ in the
+   [general crossing theorem](nodes/proofs/multi-cross.md). Is
+   $\sup\alpha_J\le\log 2$ over all finite graphs, common live
+   probabilities and epoch lengths? The current bound is one.
+   It suffices to test $b=2$ by repeating successful admissions.
+   Start with $K_{1,d}$ at $s=1/d$ and $K_{m,2m}$ at $s=1/2$.
+   Use the [capacity search](nodes/proofs/multi-uniform.md) to
+   bound the endpoint price independently. Compare it with cheaper
+   partial searches at the held capacity. A lower example needs
+   a supporting price converse, since an expensive capacity policy
+   can be beaten at a smaller rate. Use a floor below $s^2M$.
+
+7. **Which source gets served?** Compare $K_{2,4}$ with source
+   neighborhoods $ABC,ABD$. Every pair is matchable in both graphs.
+   At $b=10$ the aggregate price for $3/2$ is
+   [332375/107586](nodes/proofs/multi-four.md). Try source floors
+   $(7/8,5/8)$ and $(3/4,3/4)$. In the sparse graph the first target
+   $7/8$ already equals the chance of seeing a live exit among $ABC$.
+   Can the aggregate optimum serve that source whenever possible?
+   Count the source identity of every resident at recovery. For a
+   strict loss, give a separating weighted support over all schedules
+   and assignments. Recover the [basic-price source region](nodes/proofs/matching-queue.md)
+   and the three-relay tests in the archive.
+
+8. **The price of the last report.** The [exact mixed-age law](nodes/proofs/multi-mixed.md)
+   gives the oldest report zero weight in maximum throughput. Does it also have
+   zero value at a binding transmission budget? Take fair $K_{2,3}$ at
+   $b=10$ with survival factors $(1,1/2,z)$ for $0\le z\le1/2$.
+   Capacity stays at $21/16$. Compare minimum attempts per delivery at
+   $1,5/4,13/10$. A proof of dependence needs a feasible policy at one age
+   and a lower bound for every eligible controller at another. A proof of
+   independence needs to simulate the missing report while accounting for
+   returns to previously selected full queues. Contrast two almost current
+   reports, which make the oldest irrelevant to throughput even at $11/8$.
+
+## What the eighth cycle resolved
+
+* **Mixed report ages.** On arbitrary matching graphs with independent
+  common-probability bits a [single greedy order](nodes/proofs/multi-mixed.md)
+  maximizes held live opportunities at every delay profile. A strict loss
+  of limiting throughput occurs exactly when two positive scaled delays
+  share a circuit. The gain from making a subset of reports current has
+  diminishing returns.
+
+* **Two groups.** On two copies of $K_{2,3}$ at ten slots, the
+  [optimal common-clock score](nodes/proofs/multi-twin.md) at
+  $63/50$ exceeds $4191/8000$ by $252763/425264384000$.
+  Observing the third automatic retry in a full group accounts
+  for this last improvement over comparing two tests per group.
+* **More spares.** The [complete graph program](nodes/proofs/multi-uniform.md)
+  works at every rank and number of relays for independent common-$s$
+  bits. On [four fair exits and two sources](nodes/proofs/multi-four.md),
+  the chord between full searches on three and four labels first loses
+  at six slots. The fourth relay helps below $11/8$ from ten slots.
+  A third decision slot becomes necessary at certain rates from
+  145 slots onward.
+* **Arbitrary graphs.** The [finite approximation](nodes/proofs/multi-limit.md)
+  covers arbitrary joint draws with positive live marginals. The
+  [smaller linear program](nodes/proofs/multi-graph.md) gives a
+  converse and a sufficient return test for attaining it without
+  a flag. Universal attainment remains open. The
+  [monitor argument](nodes/proofs/multi-alarm.md) bounds the benefit
+  of revealing redraws as rank grows.
+* **Delayed control.** With independent common-$s$ bits on any fixed
+  graph with a usable spare, the [joint age threshold](nodes/proofs/multi-cross.md)
+  for the proved floor range is strictly below one mean redraw interval
+  and below the age at which the held price bound plateaus.
+
+## Archived priorities
+
+The [working shortlist](#cycle-eight-working-queue) and the full
+previous queue follow. The two concrete graph questions were resolved.
+The general return problem continues as question 1. Items 3–7 in the
+previous full queue retain open cases, including finite recovery,
+correlated exits and fixed persistence.
+
+<details>
+<summary>Eighth-cycle shortlist and earlier research queues</summary>
+
+## Cycle eight working queue
 
 Score unification, blocker removal and falsifiability from 1 to 5, then subtract redundancy on the same scale. Admit at 11. Retain the first two questions from the frontier and add a graph question that tests both. Ties favor the earlier entry. S1 starts with a structural argument. The budget counts revisions to the abstraction.
 
@@ -15,10 +216,6 @@ Use free matching changes, optional idling, mandatory retries and independent ex
 
    Let $M$ be the matching rank and $Y$ the expected live rank. At common scaled age $\alpha$ the held capacity is $H=sM+e^{-\alpha}(Y-sM)$. Compare the least queue price at $H$ with the held price bound. Test uniqueness of the crossing when $Y>sM$, determine which floors admit both held witnesses and handle $Y=sM$ separately.
 3. **Two spares in one group.** On $K_{2,4}$ test $b=3,9,10,17,18$. Compare the best three-label strategy through $11/8$ with four-label policies, then test the chord to full search at $13/8$. Certify the endpoint cost and check $5/4$ and $3/2$ separately. Price stopping after three distinct tests, including a possible return to a working fourth relay. Compare to the two circuits to distinguish competition for a source from information about the clock.
-
-# Next research questions
-
-[Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json) · [Earlier queues](#archived-priorities)
 
 ## Cycle eight · How much is a shared observation worth?
 
@@ -973,6 +1170,8 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+</details>
 
 </details>
 

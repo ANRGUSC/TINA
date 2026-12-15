@@ -19,6 +19,7 @@
 - [What can one group learn from another group's retries?](anchors/multi.md)
 - [What one rare redraw can cost](anchors/rare.md)
 - [When can a private coin save attempts?](anchors/rate.md)
+- [Can a sender keep the same schedule after silence?](anchors/return.md)
 - [When does a first-slot wait save attempts?](anchors/spare.md)
 - [One delayed observation can settle a routing decision](nodes/direct/controller.md)
 - [A route change has to beat the next admission](nodes/direct/first-hit.md)

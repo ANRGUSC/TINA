@@ -1,6 +1,6 @@
 ---
 id: "friction-tree-lag"
-title: "Even the oldest reports can beat the tree controller"
+title: "Sufficiently old reports always bound tree deliveries from below"
 state: "S5"
 track: "sea"
 status: "refuted"
@@ -8,13 +8,13 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-tree-lag"]
-enables: []
+enables: ["oracle-tree-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_lag.py", "command": "python scripts/experiments/tree_lag.py", "last_exit_code": 0}]}
 extension_hooks: []
 ---
 
-# Even the oldest reports can beat the tree controller
+# Sufficiently old reports always bound tree deliveries from below
 
 **Target 3, rung 2.** There is no universal lower bound on tree deliveries by an optimal remote controller at any report ages, even infinite ones. This rules out the proposed two-sided comparison without an error term. It includes the smallest window and permits a zero switching margin. The [replacement](../proofs/tree-lag.md) separates the information in one local acknowledgement from the cost of the rule using it.
 
@@ -55,4 +55,5 @@ The [exact script](../../scripts/experiments/tree_lag.py) passes 320 direct scri
 ## Connected nodes
 
 - Uses [What one noisy acknowledgement buys between two report ages](../proofs/tree-lag.md)
+- Enables [What was checked in the local feedback cycle](../oracles/tree-audit.md)
 - [Research index](../../INDEX.md)

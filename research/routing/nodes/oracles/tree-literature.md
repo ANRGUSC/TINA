@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["sea-tree-model", "oracle-age-literature"]
-enables: ["proof-tree-detect", "proof-tree-lag", "oracle-tree-sweep", "proof-tree-fix", "proof-tree-cross", "proof-tree-silence", "proof-tree-depth", "proof-tree-rate"]
+enables: ["proof-tree-detect", "proof-tree-lag", "oracle-tree-sweep", "proof-tree-fix", "proof-tree-cross", "proof-tree-silence", "proof-tree-depth", "proof-tree-rate", "causeway-tree", "oracle-tree-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": []}
 extension_hooks: []
@@ -97,4 +97,6 @@ These are checks on possible explanations. The experiments vary load, topology, 
 - Enables [When the queue sender stops learning, and how to keep it transmitting](../proofs/tree-silence.md)
 - Enables [How long a route change takes to reach a fork](../proofs/tree-depth.md)
 - Enables [When learning from departures costs a square root](../proofs/tree-rate.md)
+- Enables [What does a failed attempt teach the next sender?](../../causeways/tree.md)
+- Enables [What was checked in the local feedback cycle](tree-audit.md)
 - [Research index](../../INDEX.md)

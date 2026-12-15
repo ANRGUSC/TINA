@@ -137,6 +137,6 @@ The displayed representatives all have fixed $W=1$. At $\rho=1/8$ even the minim
 
 - Uses [Five checks on a collection tree](../../anchors/tree.md)
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
-- Enables [A packet backlog can spend arbitrarily more failures than CUSUM](../friction/tree-detect.md)
+- Enables [A backlog threshold stays within a constant factor of optimal](../friction/tree-detect.md)
 - Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)
 - [Research index](../../INDEX.md)

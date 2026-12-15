@@ -1,6 +1,6 @@
 ---
 id: "friction-tree-detect"
-title: "A packet backlog can spend arbitrarily more failures than CUSUM"
+title: "A backlog threshold stays within a constant factor of optimal"
 state: "S5"
 track: "direct"
 status: "refuted"
@@ -8,13 +8,13 @@ branch_budget_remaining: 3
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-tree-detect"]
-enables: ["oracle-tree-oracle"]
+enables: ["oracle-tree-oracle", "oracle-tree-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_detect.py", "command": "python scripts/experiments/tree_detect.py", "last_exit_code": 0}]}
 extension_hooks: []
 ---
 
-# A packet backlog can spend arbitrarily more failures than CUSUM
+# A backlog threshold stays within a constant factor of optimal
 
 **Target 3, rung 3. Refuted claim.** A threshold on backlog above a fixed baseline is always optimal, or within a universal factor of optimal, for detecting a service drop. The [matched optimum](../proofs/tree-detect.md) gives a counterexample at exactly equal good-link mean run lengths. This is a claim about a local stopping statistic. The [queue forwarding rule](../sea/tree-model.md) also involves ETX, a positivity test and any received downstream reports.
 
@@ -50,4 +50,5 @@ The [script](../../scripts/experiments/tree_detect.py) checks $m=5$ against [pac
 
 - Uses [How many failures before the first switch?](../proofs/tree-detect.md)
 - Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)
+- Enables [What was checked in the local feedback cycle](../oracles/tree-audit.md)
 - [Research index](../../INDEX.md)

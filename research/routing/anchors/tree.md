@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["sea-tree-model", "anchor-five"]
-enables: ["proof-tree-detect", "proof-tree-lag", "oracle-tree-sweep", "proof-tree-cross", "proof-tree-silence", "proof-tree-depth", "oracle-tree-oracle"]
+enables: ["proof-tree-detect", "proof-tree-lag", "oracle-tree-sweep", "proof-tree-cross", "proof-tree-silence", "proof-tree-depth", "oracle-tree-oracle", "causeway-tree"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/TreeAnchors.lean", "theorems": ["Routing.TreeAnchors.legacy", "Routing.TreeAnchors.retained", "Routing.TreeAnchors.slow", "Routing.TreeAnchors.fast", "Routing.TreeAnchors.late", "Routing.TreeAnchors.reports"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tree_sim.py", "command": "python scripts/experiments/tree_sim.py", "last_exit_code": 0}, {"path": "anchors/scripts/tree_anchors.py", "command": "python anchors/scripts/tree_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -60,4 +60,5 @@ Use `K=16, R=2, W=1, gain=10, mode="fixed", delay=2`. Offer packets in frames 0 
 - Enables [When the queue sender stops learning, and how to keep it transmitting](../nodes/proofs/tree-silence.md)
 - Enables [How long a route change takes to reach a fork](../nodes/proofs/tree-depth.md)
 - Enables [Independent checks on local feedback and the crossover](../nodes/oracles/tree-oracle.md)
+- Enables [What does a failed attempt teach the next sender?](../causeways/tree.md)
 - [Research index](../INDEX.md)

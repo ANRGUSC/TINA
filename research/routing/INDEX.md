@@ -4,6 +4,7 @@
 
 ## Verified
 
+- **Start here** · [What does a failed attempt teach the next sender?](causeways/tree.md)
 - **Start here** · [When do two stale reports cost a delivery?](causeways/age.md)
 - **Start here** · [Can an unchanged queue hide a reason to switch relays?](causeways/return.md)
 - **Start here** · [Can a retry on one route save attempts on a different route?](causeways/multi.md)
@@ -74,6 +75,7 @@
 - [Independent replay of the waiting rules and price thresholds](nodes/oracles/spare-audit.md)
 - [Replaying the queue schedules on labelled relays](nodes/oracles/spare-policy.md)
 - [A hidden redraw changes the first corner of the one-spare boundary](nodes/oracles/spare.md)
+- [What was checked in the local feedback cycle](nodes/oracles/tree-audit.md)
 - [Independent checks on local feedback and the crossover](nodes/oracles/tree-oracle.md)
 - [Stress tests for delayed feedback and occupancy histories](nodes/oracles/tree-remote.md)
 - [When the queue stops sampling its own route](nodes/oracles/tree-sweep.md)
@@ -245,10 +247,10 @@
 - [Every matchable first probe is tight](nodes/friction/multi-basis.md)
 - [Every costless test set can be extended to a basis at no loss](nodes/friction/return-completion.md)
 - [Every tight solution can be monotone in the live marks](nodes/friction/return-low.md)
-- [Same coherence and mean, opposite winners](nodes/friction/tree-cross.md)
-- [A packet backlog can spend arbitrarily more failures than CUSUM](nodes/friction/tree-detect.md)
-- [Even the oldest reports can beat the tree controller](nodes/friction/tree-lag.md)
-- [Older route reports and receipts can be worth more together](nodes/friction/tree-rate.md)
+- [Equal means and coherence fix both winners](nodes/friction/tree-cross.md)
+- [A backlog threshold stays within a constant factor of optimal](nodes/friction/tree-detect.md)
+- [Sufficiently old reports always bound tree deliveries from below](nodes/friction/tree-lag.md)
+- [A fixed identification delay accounts for combined reports and receipts](nodes/friction/tree-rate.md)
 - [Arbitrary partial bursts and changing graphs always settle uniquely](nodes/oracles/early.md)
 - [The fixed A, B, C order among vacant relays remains optimal](nodes/oracles/fixed-priority.md)
 - [Latest reports plus previous commands always suffice](nodes/oracles/short-memory.md)

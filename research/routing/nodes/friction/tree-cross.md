@@ -1,6 +1,6 @@
 ---
 id: "friction-tree-cross"
-title: "Same coherence and mean, opposite winners"
+title: "Equal means and coherence fix both winners"
 state: "S5"
 track: "sea"
 status: "refuted"
@@ -8,13 +8,13 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-tree-cross"]
-enables: ["oracle-tree-oracle"]
+enables: ["oracle-tree-oracle", "oracle-tree-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_cross.py", "command": "python scripts/experiments/tree_cross.py", "last_exit_code": 0}]}
 extension_hooks: []
 ---
 
-# Same coherence and mean, opposite winners
+# Equal means and coherence fix both winners
 
 **Target 3, rung 5. Refuted claim.** The ordering on both rate and transmissions per delivery is determined by the mean link reliabilities, the coherence times, the observation windows and the broadcast schedule. Even knowing the entire **normalized autocorrelation** of each latent link probability does not suffice.
 
@@ -28,4 +28,5 @@ The timing of interference is therefore only one input to a threshold. Its sever
 
 - Uses [Delivery and radio price switch at different coherence times](../proofs/tree-cross.md)
 - Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)
+- Enables [What was checked in the local feedback cycle](../oracles/tree-audit.md)
 - [Research index](../../INDEX.md)

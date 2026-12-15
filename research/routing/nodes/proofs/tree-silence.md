@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["anchor-tree", "oracle-tree-sweep", "hybrid-recovery", "proof-tree-cross", "oracle-tree-literature"]
-enables: ["oracle-tree-oracle"]
+enables: ["oracle-tree-oracle", "causeway-tree"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/TreeSilence.lean", "theorems": ["Sea.TreeSilence.blend_mono", "Sea.TreeSilence.floor_cost", "Sea.TreeSilence.fail_valid", "Sea.TreeSilence.clear", "Sea.TreeSilence.empty_run", "Sea.TreeSilence.run_succ", "Sea.TreeSilence.initial_cost", "Sea.TreeSilence.clean_lower", "Sea.TreeSilence.run_add", "Sea.TreeSilence.bound", "Sea.TreeSilence.shutdown", "Sea.TreeSilence.no_more"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/TreeExample.lean", "theorems": ["Routing.TreeExample.crossing", "Routing.TreeExample.clean_block", "Routing.TreeExample.silent_exit", "Routing.TreeExample.tight_window"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tree_silence.py", "command": "python scripts/experiments/tree_silence.py", "last_exit_code": 0}]}
 extension_hooks: ["H86"]
@@ -61,7 +61,7 @@ Consequently the expected count is at least $\lfloor N/n\rfloor\xi^{7n}$ and the
 
 The [BCP experiments](../oracles/tree-literature.md) included overhearing, floating queues and null packets. Permanent silence would be a poor explanation for sustained service on those testbeds. This is a vulnerability of coupling the chosen estimator to the positivity rule with no independent refresh, not a claim that BCP used that coupling. A remote controller choosing a command from receipts need not obey the rule either.
 
-**Lean boundary.** [TreeSilence](../../lean/Sea/TreeSilence.lean) proves the partial-window clearing, clean lower bound, sufficient run and no further sending on arbitrary bounded occupancy sequences. It does not formalize the coupling, the positive-rate repair or the signalling law.
+**Lean boundary.** [TreeSilence](../../lean/Sea/TreeSilence.lean) proves the partial-window clearing, clean lower bound, sufficient run and no further sending on arbitrary bounded occupancy sequences. [TreeExample](../../lean/Causeway/TreeExample.lean) specializes the bounds in `clean_block`, `silent_exit` and `tight_window`. These files do not formalize the coupling, the positive-rate repair or the signalling law.
 
 ## Connected nodes
 
@@ -71,4 +71,5 @@ The [BCP experiments](../oracles/tree-literature.md) included overhearing, float
 - Uses [Delivery and radio price switch at different coherence times](tree-cross.md)
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
 - Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)
+- Enables [What does a failed attempt teach the next sender?](../../causeways/tree.md)
 - [Research index](../../INDEX.md)

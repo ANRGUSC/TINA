@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-tree-fix", "proof-tree-ack", "proof-tree-clk", "proof-tree-rate", "direct-tree-hard", "friction-tree-rate"]
-enables: []
+enables: ["oracle-tree-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_remote.py", "command": "python scripts/experiments/tree_remote.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -53,7 +53,7 @@ For the [buffered star](../proofs/tree-fix.md) a separate stationary calculation
 
 For [interference](../direct/tree-hard.md), a three-vertex star with priors $(1/3,1/2,1/4)$, ages $(0,1,2)$, centre first, and common redraw probability $1/2$ gave 64 report cells. Enumeration of 512 mask paths agreed with the history filter in every cell. Full histories yielded $163/192$ and latest bits alone $323/384$. The linear zero-loss test uses full support. The counting results concern unbuffered scheduled rewards.
 
-None of these checks transfers the occupancy price bound to the [local radio](../sea/tree-model.md). The queue experiment censors immediate successes and imposes unlimited retries. The local sender hears selected acknowledgements and can discard a packet at its cap. The general price premium against live control at a common floor remains open.
+None of these checks transfers the occupancy price bound to the [local radio](../sea/tree-model.md). The queue experiment censors immediate successes and imposes unlimited retries. The local sender hears selected acknowledgements and can discard a packet at its cap. The [price comparison](../proofs/tree-clk.md) with free current masks is exact on the live side here. The general premium with shared relays remains open.
 
 ## Connected nodes
 
@@ -62,5 +62,6 @@ None of these checks transfers the occupancy price bound to the [local radio](..
 - Uses [Independent clocks let queues approach live service](../proofs/tree-clk.md)
 - Uses [When learning from departures costs a square root](../proofs/tree-rate.md)
 - Uses [Which stale reports cost throughput under interference?](../direct/tree-hard.md)
-- Uses [Older route reports and receipts can be worth more together](../friction/tree-rate.md)
+- Uses [A fixed identification delay accounts for combined reports and receipts](../friction/tree-rate.md)
+- Enables [What was checked in the local feedback cycle](tree-audit.md)
 - [Research index](../../INDEX.md)

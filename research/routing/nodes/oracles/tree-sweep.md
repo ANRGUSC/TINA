@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["anchor-tree", "oracle-tree-literature"]
-enables: ["proof-tree-cross", "proof-tree-silence", "oracle-tree-oracle"]
+enables: ["proof-tree-cross", "proof-tree-silence", "oracle-tree-oracle", "oracle-tree-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_sweep.py", "command": "python scripts/experiments/tree_sweep.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -117,4 +117,5 @@ From the routing directory run `python scripts/experiments/tree_sweep.py`. Add `
 - Enables [Delivery and radio price switch at different coherence times](../proofs/tree-cross.md)
 - Enables [When the queue sender stops learning, and how to keep it transmitting](../proofs/tree-silence.md)
 - Enables [Independent checks on local feedback and the crossover](tree-oracle.md)
+- Enables [What was checked in the local feedback cycle](tree-audit.md)
 - [Research index](../../INDEX.md)

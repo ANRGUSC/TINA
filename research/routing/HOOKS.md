@@ -170,3 +170,16 @@ The [four-world example](causeways/age.md) needs only one general import. The [f
 | H83 | [AgeCycles](lean/Sea/AgeCycles.lean) · `erase`, `maximum`, `upper`, `lower`, `finiteHorizon` | Bounds on arbitrary finite directed walks with integer weights. Put a price on changing a command by tracking its predecessor, then test whether the resulting rewards satisfy a uniform replay bound. |
 | H84 | [AgeStore](lean/Sea/AgeStore.lean) · `coupling`, `empty_replay`, `cycle_replay`, `closed_unique`, `weighted_replay`, `transfer_lower` | Heterogeneous capacities, arbitrary event words, arbitrary starts and finite weighted mask copies. Seek extension to exogenous source inventories. Test monotonicity again before allowing drops or multiple commodities. |
 | H85 | [AgePrice](lean/Sea/AgePrice.lean) · `Tests.charge`, `Tests.price`, `matroidPrice`, `independentObstruction`, `rankOnePrice`, `rankOneObstruction`, `Three.maskTable`, `Three.balance_iff`, `Three.endpoint` | Test trees with conditional success floors and separate rank charges. Optimize conditional floors by test order, or compute the price of a coarser signal between change flags and a full mask. |
+
+## Local acknowledgements and screening by a finite buffer
+
+The [short path](causeways/tree.md) uses a single isolated exit. The other modules separate the quality of evidence, the stopping rule and the comparison of two finite policies.
+
+| Hook | Lean declarations | What varies and a concrete test |
+|---|---|---|
+| H86 | [TreeSilence](lean/Sea/TreeSilence.lean) · `Counter`, `clear`, `clean_lower`, `bound`, `shutdown`, `opportunities`, `no_more` | Vary integer gain, window, capacity, attempt timing and the initial number of successes. Add a separate refresh update and bound how often it must run to sustain a specified delivery floor. |
+| H87 | [TreeDetect](lean/Sea/TreeDetect.lean) · `firstHit_eq`, `matched_next`, `reflected_work`, `queue_matches_failures`, `Plan`, `credit_identity`, `tree_bound`, `finite_lower`, `matched_run`, `ratio_unbounded` | Transfer alarms through any preserved state relation. Try unequal likelihood jumps for a drop from 0.9 to 0.5. Price probes when an idle turn hides an outcome. |
+| H88 | [TreeLag](lean/Sea/TreeLag.lean) · `conditional`, `table`, `table_delivery`, `strict_q`, `strict_delivery`, `mass`, `gap_mono`, `mismatch_bounds`, `feedback_optimal` | Vary both prior means after orienting by the selected acknowledgement. Replace a known sign by a reciprocal beacon of unknown reliability and look for observable bounds on decision errors. |
+| H89 | [TreeCross](lean/Sea/TreeCross.lean) · `blend`, `casteljau`, `value_strict`, `rational_strict`, `rational_tie_unique`, `positive_below`, `negative_above` | Given ordered Bernstein coefficients, certify one sign across a rational interval. Subdivide the interval when feedback or energy costs create multiple crossings. Check coefficient generation from decision trees inside Lean. |
+
+[TreeAnchors](lean/Causeway/TreeAnchors.lean) connects the older margin trace to the retained update. Its `slow` and `fast` theorems compare the two pairs of pooled counts by cross multiplication. [TreeExample](lean/Causeway/TreeExample.lean) keeps a short route to the shutdown proof.

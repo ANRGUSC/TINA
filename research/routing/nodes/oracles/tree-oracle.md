@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["anchor-tree", "proof-tree-lag", "proof-tree-detect", "proof-tree-depth", "proof-tree-cross", "proof-tree-silence", "friction-tree-detect", "friction-tree-cross", "oracle-tree-sweep"]
-enables: []
+enables: ["oracle-tree-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_oracle.py", "command": "python scripts/experiments/tree_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -89,7 +89,8 @@ These tests leave open general unequal clocks, changing timer triggers, multiple
 - Uses [How long a route change takes to reach a fork](../proofs/tree-depth.md)
 - Uses [Delivery and radio price switch at different coherence times](../proofs/tree-cross.md)
 - Uses [When the queue sender stops learning, and how to keep it transmitting](../proofs/tree-silence.md)
-- Uses [A packet backlog can spend arbitrarily more failures than CUSUM](../friction/tree-detect.md)
-- Uses [Same coherence and mean, opposite winners](../friction/tree-cross.md)
+- Uses [A backlog threshold stays within a constant factor of optimal](../friction/tree-detect.md)
+- Uses [Equal means and coherence fix both winners](../friction/tree-cross.md)
 - Uses [When the queue stops sampling its own route](tree-sweep.md)
+- Enables [What was checked in the local feedback cycle](tree-audit.md)
 - [Research index](../../INDEX.md)

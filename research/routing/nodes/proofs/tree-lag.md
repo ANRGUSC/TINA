@@ -131,7 +131,7 @@ It enumerates 3,616 weighted histories through the [packet simulator](../../scri
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
 - Uses [Delayed departure counts cap the effective age of every report](age-receipt.md)
 - Uses [An age–capacity theorem for scheduled networks with finite storage](age-payoff.md)
-- Enables [Even the oldest reports can beat the tree controller](../friction/tree-lag.md)
+- Enables [Sufficiently old reports always bound tree deliveries from below](../friction/tree-lag.md)
 - Enables [The value of delayed path receipts on independent link clocks](tree-ack.md)
 - Enables [Delivery and radio price switch at different coherence times](tree-cross.md)
 - Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)

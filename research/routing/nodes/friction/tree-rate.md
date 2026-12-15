@@ -1,6 +1,6 @@
 ---
 id: "friction-tree-rate"
-title: "Older route reports and receipts can be worth more together"
+title: "A fixed identification delay accounts for combined reports and receipts"
 state: "S5"
 track: "sea"
 status: "refuted"
@@ -8,13 +8,13 @@ branch_budget_remaining: 3
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-tree-rate"]
-enables: ["oracle-tree-remote"]
+enables: ["oracle-tree-remote", "oracle-tree-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_rate.py", "command": "python scripts/experiments/tree_rate.py", "last_exit_code": 0}]}
 extension_hooks: []
 ---
 
-# Older route reports and receipts can be worth more together
+# A fixed identification delay accounts for combined reports and receipts
 
 **Target 1, rung 7.** At fixed redraw probability, try representing a receipt stream by one extra delay $k$ for identification. With common report age $b$ and receipt delay $a$, this would give the report-only throughput $H(\min\{b,a+k\})$. Even allowing a fractional $k$ calibrated to the exact receipt-only value for this particular network, law, $a$ and $r$, **the formula fails**. Combining the two streams can strictly beat either stream alone.
 
@@ -47,4 +47,5 @@ Run [tree_rate.py](../../scripts/experiments/tree_rate.py) with Python 3. It com
 
 - Uses [When learning from departures costs a square root](../proofs/tree-rate.md)
 - Enables [Stress tests for delayed feedback and occupancy histories](../oracles/tree-remote.md)
+- Enables [What was checked in the local feedback cycle](../oracles/tree-audit.md)
 - [Research index](../../INDEX.md)

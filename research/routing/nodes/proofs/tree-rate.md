@@ -122,6 +122,6 @@ Run [tree_rate.py](../../scripts/experiments/tree_rate.py) with Python 3. It sol
 - Uses [An age–capacity theorem for scheduled networks with finite storage](age-payoff.md)
 - Uses [Delayed departure counts cap the effective age of every report](age-receipt.md)
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
-- Enables [Older route reports and receipts can be worth more together](../friction/tree-rate.md)
+- Enables [A fixed identification delay accounts for combined reports and receipts](../friction/tree-rate.md)
 - Enables [Stress tests for delayed feedback and occupancy histories](../oracles/tree-remote.md)
 - [Research index](../../INDEX.md)

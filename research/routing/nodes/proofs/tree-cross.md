@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-tree-lag", "anchor-tree", "oracle-tree-literature", "oracle-tree-sweep"]
-enables: ["friction-tree-cross", "oracle-tree-oracle", "proof-tree-silence"]
+enables: ["friction-tree-cross", "oracle-tree-oracle", "proof-tree-silence", "causeway-tree"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/TreeCross.lean", "theorems": ["Sea.TreeCross.blend_strict", "Sea.TreeCross.blend_rows", "Sea.TreeCross.adjacent", "Sea.TreeCross.row_strict", "Sea.TreeCross.value_strict", "Sea.TreeCross.row_scale", "Sea.TreeCross.value_scale", "Sea.TreeCross.rational_strict", "Sea.TreeCross.rational_le", "Sea.TreeCross.rational_tie_unique", "Sea.TreeCross.positive_below", "Sea.TreeCross.negative_above", "Sea.TreeCross.delivery_increasing", "Sea.TreeCross.delivery_bracket", "Sea.TreeCross.price_increasing", "Sea.TreeCross.price_bracket", "Sea.TreeCross.delay_increasing", "Sea.TreeCross.delay_start", "Sea.TreeCross.scales_positive", "Sea.TreeCross.rational_signs"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tree_cross.py", "command": "python scripts/experiments/tree_cross.py", "last_exit_code": 0}]}
 extension_hooks: ["H89"]
@@ -33,6 +33,10 @@ $$
 are positive precisely for a tree advantage in rate, pooled price and pooled delay, respectively. They have degrees at most $m,2m,2m$. Thus, except for metrics tied identically, there are at most $5m$ interior boundaries counting all three metrics together. A single threshold on both rate and price would require more structure. Screening a family of window lengths or timer settings requires computing the signs for each. For example, a change in the accounting weight on a control packet, keeping the schedule fixed, enters the price comparison affinely. Dividing separate run averages by their own random denominators would define a different question.
 
 ## A diamond with three regimes
+
+![Delivery and price under the same redraw probability](../../tree.svg)
+
+The [enumerator](../../scripts/experiments/tree_cross.py) checks the plot against the same polynomials. Run it with `--write` to rebuild the figure.
 
 Use initial cost 10 on every edge and incumbent A. Offer two packets in frame 0 and one in each of frames 1 through 6. Both policies start empty with $K=4$, cap $R=3$ per hop, $W=3$, gain $g=5$, fixed failure sample 50 and beacon window $B=3$. The tree uses strict margin 15. The local queue sender uses $V=1$. A and B both broadcast in frame 3 (period four, no jitter or resets). Each pays the whole turn and independently reaches the source one frame later with probability $24/25$. The tree gets costs, the queue sender gets backlogs. Only the sending node receives each data acknowledgement, immediately. Both entrances succeed with probability $49/50$. No occupancy oracle or remote controller is used.
 
@@ -84,7 +88,8 @@ The burst was selected to expose both reversals. The same expectations per block
 - Uses [Five checks on a collection tree](../../anchors/tree.md)
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
 - Uses [When the queue stops sampling its own route](../oracles/tree-sweep.md)
-- Enables [Same coherence and mean, opposite winners](../friction/tree-cross.md)
+- Enables [Equal means and coherence fix both winners](../friction/tree-cross.md)
 - Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)
 - Enables [When the queue sender stops learning, and how to keep it transmitting](tree-silence.md)
+- Enables [What does a failed attempt teach the next sender?](../../causeways/tree.md)
 - [Research index](../../INDEX.md)

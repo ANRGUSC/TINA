@@ -181,7 +181,69 @@ def verify_inputs(signs):
         assert [F(int(x),scale) for x in block.split(',')] == list(map(F,signs[key]['bernstein']))
 
 
+def chart(data):
+    """One common r-axis for both prices and rates. Fractions until rendering."""
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 620" role="img" aria-labelledby="title desc">',
+           '<title id="title">Two thresholds on the seven-frame diamond</title>',
+           '<desc id="desc">The local queue sender becomes cheaper at a redraw probability of 0.324. It delivers more above 0.590. Below both, the tree controller wins both comparisons.</desc>',
+           '<rect width="1020" height="620" fill="#fcfcfa"/>',
+           '<g font-family="system-ui, sans-serif" font-size="17" fill="#19324b">']
+    teal, rust = "#006964", "#b24619"
+    def label(x,y,s,size=17,align="start",color="#19324b",bold=400):
+        out.append(f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{size}" fill="{color}" font-weight="{bold}">{s}</text>')
+    def line(x,y,u,v,color="#d6dfe2",width=1,dash="none"):
+        out.append(f'<line x1="{x}" y1="{y}" x2="{u}" y2="{v}" stroke="{color}" stroke-width="{width}" stroke-dasharray="{dash}"/>')
+    label(36,40,"Two thresholds in the same burst",26,bold=700)
+    line(600,33,640,33,teal,4)
+    label(651,39,"Tree controller",16,color=teal,bold=600)
+    line(787,33,827,33,rust,4,"9 5")
+    label(838,39,"Queue sender",16,color=rust,bold=600)
+    label(36,71,"Seven frames, eight offers, three attempts per hop. Both senders pay for signalling.",17)
+    left,span=112,856
+    price,rate=0.323700655,0.589621155
+    def x(r):
+        return round(left+span*float(r),2)
+    for lo,hi,color,msg,ink in ((0,price,'#e3f1ed','Tree wins both',teal),
+                                 (price,rate,'#f0ede4','Split decision','#73580a'),
+                                 (rate,1,'#fae9e2','Queue wins both',rust)):
+        out.append(f'<rect x="{x(lo)}" y="95" width="{round(x(hi)-x(lo),2)}" height="40" fill="{color}"/>')
+        label(x((lo+hi)/2),121,msg,17,"middle",ink,650)
+    for r,txt in ((price,"Price  0.324"),(rate,"Rate  0.590")):
+        label(x(r),158,txt,15,"middle","#435363",600)
+        line(x(r),170,x(r),521,"#84949d",1.5,"4 5")
+    metrics=[{k:tuple(map(F,v)) for k,v in y.items()} for y in data['metrics']]
+    for name,title,top,lo,hi,labels in (
+        ('rate',"Deliveries per frame",196,.44,.58,[.45,.50,.55]),
+        ('price',"Transmissions per delivery",385,3.8,4.8,[3.8,4.1,4.4,4.7])):
+        label(36,top-15,title,18,bold=650)
+        def pos(v):
+            return round(top+136*(hi-float(v))/(hi-lo),2)
+        for v in labels:
+            label(92,pos(v)+5,f"{v:.2f}",15,"end")
+            line(left,pos(v),left+span,pos(v))
+        for j,metric in enumerate(metrics):
+            pts=[]
+            for i in range(101):
+                r=F(i,100)
+                y=evaluate(metric["delivered"],1-r)
+                v=y/N if name=='rate' else evaluate(metric["attempts"],1-r)/y
+                assert lo < v < hi
+                pts.append(f'{x(r)},{pos(v)}')
+            dash="9 5" if j else "none"
+            out.append(f'<polyline points="{" ".join(pts)}" stroke="{(teal,rust)[j]}" stroke-width="4" stroke-dasharray="{dash}" fill="none"/>')
+    for j in range(11):
+        label(x(j/10),549,f"{j/10:.1f}",15,"middle")
+    label(x(.5),579,"Probability of redraw per frame",18,"middle",bold=650)
+    label(x(.5),604,"More persistent on the left. Independent fresh states every frame on the right.",15,"middle","#415c6c")
+    return '\n'.join(out+['</g>','</svg>',''])
+
+
 if __name__ == '__main__':
+    import argparse
+    from pathlib import Path
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--write',action='store_true',help='regenerate tree.svg')
+    args = parser.parse_args()
     data = [group(p) for p in ('tree','local')]
     assert [n for _,n in data] == [17700,4563]
     result = {}
@@ -210,4 +272,9 @@ if __name__ == '__main__':
     assert max(signs['attempts']) < -F(69,10)
     assert min(signs['delay_sum']) > F(36,10)
     comparison = {name:list(map(str,v)) for name,v in signs.items()}
+    svg = Path(__file__).resolve().parents[2] / 'tree.svg'
+    picture = chart(result['independent'])
+    if args.write:
+        svg.write_text(picture,encoding='utf-8')
+    assert picture == svg.read_text(encoding='utf-8')
     print(json.dumps(dict(low_contrast=comparison, outcome_counts=[n for _,n in data], clocks=result), sort_keys=True))

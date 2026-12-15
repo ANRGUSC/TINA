@@ -14,10 +14,11 @@
   "open_proof_gaps": [],
   "active_branches": [],
   "paused_at_cycle_boundary": true,
-  "resume_at": "S0",
+  "resume_at": "G0",
   "resume_with": "FIX",
   "targets": "TARGETS.md",
-  "retriage_pending": false,
+  "retriage_pending": true,
+  "owner_intake": ["TREE", "LAG", "DETECT", "DEPTH", "CROSS", "RATE", "HARD"],
   "rubric": [
     "unification",
     "blocker_removal",

@@ -4,15 +4,44 @@
 
 ## Standing targets · read before ranking
 
-**[TARGETS.md](TARGETS.md) sets the direction for cycle ten onward.** Target 1 is an
-age–capacity theorem for general networks, starting from the
-[mixed-age circuit criterion](nodes/proofs/multi-mixed.md). Target 2 is
-near-sufficiency of queue feedback, with statistics known first and
-unknown second, starting from the [notification bound](nodes/proofs/return-flag.md).
+**[TARGETS.md](TARGETS.md) was revised on 2026-12-16 after cycle ten.** Target 1 is an
+age–capacity theorem for general networks, now with rungs for fixed
+redraw rate, sharp rates and complexity. Target 2 is the worth of queue
+feedback, with its first stage corrected. **Target 3 is new**: a tree
+controller with immediate local acknowledgements, a windowed link
+estimate and broadcast route costs. The remote controller of the
+earlier cycles stays in scope.
 
 The three highest priorities must name their target and rung. All target
 statements are questions pending proof or refutation. Earlier questions
 on price-program exactness remain parked with their scores and tests.
+
+## Owner intake · score at the next `G0`
+
+These items were added by the owner after the cycle-eleven ranking and
+are **unscored**. Score them with the usual rubric and merge them into
+the queue below. Target 3 may take at most two of the top three places
+in the next cycle. FIX, ACK and CLK keep their tests.
+
+| ID | Target | Rung | Track | Question |
+|:---:|:---:|:---|:---|:---|
+| TREE | 3 | 1 | S0 | What is the smallest precise model of a tree controller with lossy links, immediate acknowledgements on the link in use, an estimate updated every $W$ attempts, broadcast route costs, a switching margin and a retry cap? |
+| LAG | 3 | 2 | S1 | Can the tree controller be sandwiched between two remote controllers whose report ages are explicit functions of the window, smoothing weight, margin, beacon interval and hop distance? |
+| DETECT | 3 | 3 | SD, S1 | After a link degrades, how many failed attempts does a windowed estimate with a margin spend before switching, against a backlog-differential rule and against the best change detector? |
+| DEPTH | 3 | 4 | SD | How old is an advertised route cost $k$ hops from a change, and what do transient loops cost in deliveries? |
+| CROSS | 3 | 5–6 | S1 | With acknowledgements on both sides, a retry cap and signalling charged in airtime, at what link coherence time does each sender win on both delivery and attempts per delivery? |
+| RATE | 1 | 7 | S1 | At a fixed redraw rate, what is the sharp throughput cost of learning from aggregate departure counts compared with per-link reports? |
+| HARD | 1 | 8 | SD | How hard is it to compute held throughput or to test for zero loss under interference, and which classes beyond matroids are tractable? |
+
+### Decisive tests for the intake
+
+1. **TREE.** Start from the [cycle-one estimator](nodes/hybrid/estimator.md), its [recovery analysis](nodes/hybrid/recovery.md) and the [paired simulator](scripts/experiments/network.py). Give each link two or more delivery probabilities on its own clock. Read protocol defaults from the primary sources. Reproduce the cycle-one trace as the degenerate case. Extend the simulator to the whole pipeline and to a queue sender that learns neighbours' backlogs only from their transmissions.
+2. **LAG.** On one source with two sink-adjacent neighbours, bound the tree controller's deliveries above and below by [the report-only formula](nodes/proofs/age-payoff.md) at two explicit age vectors. Test whether the gap between them closes as the window shrinks. Acknowledgements cover only the link in use, so compare with [delayed receipts](nodes/proofs/age-receipt.md) on independent clocks, where clipping already fails.
+3. **DETECT.** One link whose delivery probability drops once at an unknown time, one alternative of known quality. Compute the expected failed attempts before switching and the rate of false switches for the windowed rule as a function of $W$, $\lambda$ and $\theta$. A relay's backlog under steady arrivals follows the reflected recursion of a cumulative-sum detector. Test whether the backlog rule attains the optimal trade between detection delay and false alarms, and find the parameters at which the windowed rule matches it, if any.
+4. **DEPTH.** A line of $k$ nodes with one alternative branch. Compute the delay before a node $k$ hops away changes its choice, with a fixed beacon timer and with a timer that resets on a large change.
+5. **CROSS.** Use the simulator to map coherence time against $W$ and the beacon interval and record where the ordering changes on each metric. Then prove the boundary on the two-neighbour network.
+6. **RATE.** On $d$ parallel routes with a common clock at fixed $r$, compare the best throughput with per-route reports at age $a$ against total departures at delay $a$. Test the form $\min(\alpha_i,\delta+\text{identification time})$ for an effective age, and look for a lower bound matching the $\sqrt r$ upper bound from [the block argument](nodes/proofs/age-payoff.md).
+7. **HARD.** Reduce from hitting set or independent set to the zero-loss test on conflict graphs. Check whether the [pair test](nodes/sea/age-rank.md) is polynomial on perfect or bounded-treewidth conflict graphs.
 
 ## Cycle eleven · What can service observations recover?
 
@@ -49,7 +78,7 @@ Unless varied, use saturated sources, fixed finite networks, free changes, a sta
 
 [Finite comparison](nodes/proofs/age-joint.md) · [General theorem](nodes/proofs/age-payoff.md) · [Proof and replay boundaries](nodes/oracles/age-audit.md)
 
-**Owner action on the standing targets.** Please qualify the product sketches in [Target 1, rungs 2 and 3](TARGETS.md). The star loses $\min(P_{00},P_{11})$. The stated product is the appropriate branch under **posterior** independence. Independent fresh bits alone do not give this under a hidden common clock. Buffered rerouting can also require optimizing over schedules. For **Target 2, stage 2a**, replace the proposed uniform $c/(s_*\rho)$ against a full mask. It fails with independent routes as rank grows and even at rank one with correlation. The earlier notification theorem stands. The target file remains unchanged for its owner.
+**Owner action on the standing targets.** Please qualify the product sketches in [Target 1, rungs 2 and 3](TARGETS.md). The star loses $\min(P_{00},P_{11})$. The stated product is the appropriate branch under **posterior** independence. Independent fresh bits alone do not give this under a hidden common clock. Buffered rerouting can also require optimizing over schedules. For **Target 2, stage 2a**, replace the proposed uniform $c/(s_*\rho)$ against a full mask. It fails with independent routes as rank grows and even at rank one with correlation. The earlier notification theorem stands. The owner made both corrections in [TARGETS.md](TARGETS.md) on 2026-12-16.
 
 | Prong | Target · rung | Evidence and result | Remaining budget |
 |---|---|---|---:|

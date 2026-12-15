@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-return-frontier", "proof-multi-graph", "proof-return-rank"]
-enables: ["oracle-age-robust"]
+enables: ["oracle-age-robust", "oracle-age-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_transfer.py", "command": "python scripts/experiments/age_transfer.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -62,4 +62,5 @@ This evidence favors learning the achieved rate or adjusting the mixture before 
 - Uses [An exact certificate for hidden changes on a matching graph](multi-graph.md)
 - Uses [A return theorem through rank five for fair exits](return-rank.md)
 - Enables [Which comparisons survive paid signalling, receipts and short runs?](../oracles/age-robust.md)
+- Enables [What was checked in the age and feedback cycle](../oracles/age-audit.md)
 - [Research index](../../INDEX.md)

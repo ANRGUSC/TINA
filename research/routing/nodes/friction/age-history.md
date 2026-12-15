@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-structure"]
-enables: []
+enables: ["oracle-age-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_structure.py", "command": "python scripts/experiments/age_structure.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -23,4 +23,5 @@ The maximum over actions remains convex and piecewise affine in posterior probab
 ## Connected nodes
 
 - Uses [When dated reports determine capacity](../proofs/age-structure.md)
+- Enables [What was checked in the age and feedback cycle](../oracles/age-audit.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-payoff", "proof-age-mask", "proof-age-series", "proof-age-refresh", "proof-age-many", "proof-age-transfer", "oracle-age-census"]
-enables: ["proof-age-receipt", "proof-age-scale", "proof-age-joint"]
+enables: ["proof-age-receipt", "proof-age-scale", "proof-age-joint", "oracle-age-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_robust.py", "command": "python scripts/experiments/age_robust.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -144,4 +144,5 @@ For each action sum immediate rewards and continuation maxima over its observati
 - Enables [Delayed departure counts cap the effective age of every report](../proofs/age-receipt.md)
 - Enables [Growing the route pool changes the delay threshold and the cost of using it](../proofs/age-scale.md)
 - Enables [One queue policy beats both held optima below a mean redraw interval](../proofs/age-joint.md)
+- Enables [What was checked in the age and feedback cycle](age-audit.md)
 - [Research index](../../INDEX.md)

@@ -44,6 +44,7 @@
 - [What wakes a held queue after interference clears?](nodes/hybrid/recovery.md)
 - [A hidden redraw can force the last test](nodes/hybrid/spare-silent.md)
 - [Why waiting on C minimizes the mean cost of leaving a dead mask](nodes/hybrid/standby.md)
+- [What was checked in the age and feedback cycle](nodes/oracles/age-audit.md)
 - [When can one choice serve every completion?](nodes/oracles/age-census.md)
 - [Which comparisons survive paid signalling, receipts and short runs?](nodes/oracles/age-robust.md)
 - [Common walks, discarded samples and correlated exits](nodes/oracles/age.md)

@@ -158,3 +158,15 @@ The [three-relay calculation](causeways/return.md) uses [ReturnExample](lean/Cau
 | H78 | [ReturnCompare](lean/Sea/ReturnCompare.lean) · `Omit.bounds`, `Flagged.stationary`, `lower`, `forget` | Compare failed and working marks by deleting tests and pricing replacements. Extend to a signal that identifies only one of several refreshed regions. |
 | H79 | [ReturnFlag](lean/Sea/ReturnFlag.lean) · `silent`, `advance`, `extend`, `constant`, `floor`, `trigger`, `separation` | Charge conditional loss to a compulsory batch or a forced sequence of indistinguishable actions. Seek a sharper last supporting slope and exact prices under correlated draws. |
 | H80 | [ReturnRank](lean/Sea/ReturnRank.lean) · `Batch.later`, `Pair.payment`, `Extension.signs`, `Extension.forget` | Align observations across different slot positions and assign branch-dependent test costs. Extend the matroid construction to six simultaneous sends at fair exits or exhibit a necessary recheck. |
+
+## Mixed ages, finite schedules and prices
+
+The [four-world example](causeways/age.md) needs only one general import. The [finite price comparison](nodes/proofs/age-joint.md) uses the standard library. These modules preserve the broader results.
+
+| ID | Lean declarations | Generality and next use |
+|---|---|---|
+| H81 | [AgeDecision](lean/Sea/AgeDecision.lean) · `Experiment`, `total`, `gap`, `common`, `obstruction`, `Fails`, `Varies`, `cell`, `hit`, `sandwich` | Replace the two choices by arbitrary payoffs and any supported masks. Optimize weighted full recovery with sensors covering multiple labels, or price the loss from an unobserved region. |
+| H82 | [AgeRank](lean/Sea/AgeRank.lean) · `Menu`, `Law`, `subset_rank`, `extend_optimum`, `common_iff_modular`, `zeroLoss_iff_extremes`, `zeroLoss_iff_noPair`, `strictLoss_iff_witness` | Finite hit scores need only a nonempty menu and full support. Check two extremes of a cell, extract a winning action or exhibit four conflicting live sets. Seek a weighted-service analogue. |
+| H83 | [AgeCycles](lean/Sea/AgeCycles.lean) · `erase`, `maximum`, `upper`, `lower`, `finiteHorizon` | Bounds on arbitrary finite directed walks with integer weights. Put a price on changing a command by tracking its predecessor, then test whether the resulting rewards satisfy a uniform replay bound. |
+| H84 | [AgeStore](lean/Sea/AgeStore.lean) · `coupling`, `empty_replay`, `cycle_replay`, `closed_unique`, `weighted_replay`, `transfer_lower` | Heterogeneous capacities, arbitrary event words, arbitrary starts and finite weighted mask copies. Seek extension to exogenous source inventories. Test monotonicity again before allowing drops or multiple commodities. |
+| H85 | [AgePrice](lean/Sea/AgePrice.lean) · `Tests.charge`, `Tests.price`, `matroidPrice`, `independentObstruction`, `rankOnePrice`, `rankOneObstruction`, `Three.maskTable`, `Three.balance_iff`, `Three.endpoint` | Test trees with conditional success floors and separate rank charges. Optimize conditional floors by test order, or compute the price of a coarser signal between change flags and a full mask. |

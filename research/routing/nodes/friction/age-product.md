@@ -8,7 +8,7 @@ branch_budget_remaining: 1
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-series"]
-enables: []
+enables: ["oracle-age-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_series.py", "command": "python scripts/experiments/age_series.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -23,4 +23,5 @@ A common random age of the latest draw is enough to induce dependence. The [seri
 ## Connected nodes
 
 - Uses [When do link ages combine along a route?](../proofs/age-series.md)
+- Enables [What was checked in the age and feedback cycle](../oracles/age-audit.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-mask"]
-enables: []
+enables: ["oracle-age-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_mask.py", "command": "python scripts/experiments/age_mask.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -57,4 +57,5 @@ The other mixture components together supply at most $Y-1/4$ live admissions per
 ## Connected nodes
 
 - Uses [What a live mask saves over queues](../proofs/age-mask.md)
+- Enables [What was checked in the age and feedback cycle](../oracles/age-audit.md)
 - [Research index](../../INDEX.md)

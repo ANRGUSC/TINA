@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-structure", "proof-multi-mixed", "proof-age-series", "oracle-age-census", "oracle-age-literature"]
-enables: ["oracle-age-robust"]
+enables: ["oracle-age-robust", "oracle-age-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_refresh.py", "command": "python scripts/experiments/age_refresh.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -127,4 +127,5 @@ The adaptive check optimizes over all next queries at each of 82,312 matroid obs
 - Uses [When can one choice serve every completion?](../oracles/age-census.md)
 - Uses [Which parts of the age and feedback results follow from prior work?](../oracles/age-literature.md)
 - Enables [Which comparisons survive paid signalling, receipts and short runs?](../oracles/age-robust.md)
+- Enables [What was checked in the age and feedback cycle](../oracles/age-audit.md)
 - [Research index](../../INDEX.md)

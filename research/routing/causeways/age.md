@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["anchor-age", "proof-age-payoff", "sea-age-rank", "oracle-age-census", "friction-age-circuit"]
-enables: []
+enables: ["oracle-age-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/AgeExample.lean", "theorems": ["Routing.AgeExample.gain", "Routing.AgeExample.no_common", "Routing.AgeExample.dependent", "Routing.AgeExample.series_joint"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/age_census.py", "command": "python scripts/experiments/age_census.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -67,4 +67,5 @@ LEAN
 - Uses [Four ranks witness a strict information loss](../nodes/sea/age-rank.md)
 - Uses [When can one choice serve every completion?](../nodes/oracles/age-census.md)
 - Uses [The circuit test suffices for every deletion-closed family](../nodes/friction/age-circuit.md)
+- Enables [What was checked in the age and feedback cycle](../nodes/oracles/age-audit.md)
 - [Research index](../INDEX.md)

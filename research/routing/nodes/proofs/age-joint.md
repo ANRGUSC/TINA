@@ -8,7 +8,7 @@ branch_budget_remaining: 1
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-log", "proof-age-scale", "proof-age-many", "proof-age-receipt", "oracle-age-robust"]
-enables: []
+enables: ["oracle-age-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/AgeJoint.lean", "theorems": ["Routing.AgeJoint.baseline", "Routing.AgeJoint.service", "Routing.AgeJoint.queue", "Routing.AgeJoint.held_price", "Routing.AgeJoint.joint"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/age_joint.py", "command": "python scripts/experiments/age_joint.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -66,18 +66,18 @@ $$
 $$
 The charged price is at most $(22+7+6/524288)/y_Q<34$. Even the huge number of unmonitored alternatives is available to the held optimizer. The two held optima can be attained by different policies.
 
-## A single receipt reverses this finite comparison
+## One receipt bit per epoch reverses this finite comparison
 
-Keep **all the numerical parameters above**. Give the held controller just one additional bit at the next epoch boundary indicating whether the last epoch saw at least two departures, in total across the network. Restrict it to six fixed routes. Repeat the current route on a positive signal. Otherwise advance cyclically to the next of the six. Ignore the delayed link reports.
+Keep **all the numerical parameters above**. Give the held controller just one additional bit at the next epoch boundary indicating whether the two traffic slots of the last epoch saw at least two departures, in total across the network. Restrict it to six fixed routes and start with the first. Repeat the current route on a positive signal. Otherwise advance cyclically to the next of the six. Ignore the delayed link reports.
 
-On a constant stretch all old residents with working exits leave in the first slot. From the second epoch of the stretch onward, only the selected route can deliver. It delivers twice exactly when both links work. A selected working route delivers twice even in the first epoch, including when initially occupied. Therefore if one of the six works, after at most seven epochs the controller uses a working route and keeps it until the next draw. The first epoch may have supplied a false positive because of other old residents. This accounts for it.
+On a constant stretch all old residents with working exits leave in the first slot. From the second epoch of the stretch onward, only the selected route can deliver. It delivers twice exactly when both links work. A selected working route delivers twice even in the first epoch. If occupied it delivers its old resident in the first slot and a new packet in the second. Therefore if one of the six works, after at most seven epochs the controller uses a working route and keeps it until the next draw. The first epoch may have supplied a false positive because of other old residents. This accounts for it.
 
 At every epoch the probability that none of the six works is $(17/32)^6$. Charge seven epochs per draw including startup, regardless of the mask. The delivery rate of this held policy is at least
 $$
  R=1-(17/32)^6-7[1+(E-1)r]/E
  =1034895575/1073741824 > 0.963.
 $$
-This beats **every** queue-only sender in the example, since its admission rate is at most $u=15/16$ by the [entrance bound](age-scale.md). At most one entry and six exits are attempted per slot, and at most six final residents drain. The held price is at most $(7+6/(2E))/R<7.27$, or below 7.79 if charged one attempt-equivalent per receipt bit per **epoch**. The displayed queue policy pays at least 22 per traffic slot for observations alone and delivers at most one per slot. Thus the price ordering against this particular charged policy also reverses. No assertion of price optimality is needed.
+This beats **every** queue-only sender in the example, since its admission rate is at most $u=15/16$ by the [entrance bound](age-scale.md). At most one entry and six exits are attempted per slot, and at most six final residents drain. The held price is at most $(7+6/(2E))/R<7.27$, or below 7.79 if charged one attempt-equivalent per receipt bit per **epoch**. The displayed queue policy pays at least 22 per traffic slot for observations alone and averages at most one delivery per traffic slot because each delivery requires a separate admission. Thus the price ordering against this particular charged policy also reverses. No assertion of price optimality is needed.
 
 The following independent check exhausts constant masks and starting queues for six routes. The first choice may be fixed by cyclic relabelling. The two sweeps explicitly count exits on unselected routes.
 
@@ -122,4 +122,5 @@ The interval is nonempty. For $d$ routes define $L=z+(1-z)uv$ and $U=L+(1-z)u(1-
 - Uses [How much can queues reveal on many parallel routes?](age-many.md)
 - Uses [Delayed departure counts cap the effective age of every report](age-receipt.md)
 - Uses [Which comparisons survive paid signalling, receipts and short runs?](../oracles/age-robust.md)
+- Enables [What was checked in the age and feedback cycle](../oracles/age-audit.md)
 - [Research index](../../INDEX.md)

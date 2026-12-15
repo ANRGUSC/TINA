@@ -1,21 +1,21 @@
 {
-  "cycle": 8,
+  "cycle": 9,
   "state": "S9",
   "as_of": "2026-12-15",
   "repository": "ANRGUSC/TINA",
-  "base": "dc9e94e4029ba62fc859b716dab3eac151f0e6ba",
+  "base": "6bfa62587d9127d666186b5d4fa2addf7b23b186",
   "branch": "research/finite-queue-routing",
-  "reviewed_commit": "d2ee8c3adda027ed1cf549284f0d70030fe6abd0",
-  "reviewed_tree": "e3ba1241720dba20e45b3ce1b6c81743bbd70f4b",
-  "causeway": "causeways/multi.md",
-  "prior_causeway": "causeways/spare.md",
+  "reviewed_commit": "66c7d410beae00270d2c552fe10574957d7c7f76",
+  "reviewed_tree": "00ebf8074db9fb84e5f0441c5cc4a84e44aa88f4",
+  "causeway": "causeways/return.md",
+  "prior_causeway": "causeways/multi.md",
   "verification": ".rising-sea/verification.json",
   "replay": "python3 scripts/verify.py --clean",
   "open_proof_gaps": [],
   "active_branches": [],
   "paused_at_cycle_boundary": true,
   "resume_at": "S0",
-  "resume_with": "hidden-return",
+  "resume_with": "product-return",
   "rubric": [
     "unification",
     "blocker_removal",
@@ -26,7 +26,7 @@
   "frontier": [
     {
       "rank": 1,
-      "id": "hidden-return",
+      "id": "product-return",
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "components": [
@@ -37,16 +37,90 @@
       ],
       "score": 14,
       "depends_on": [
+        "causeway-return",
+        "anchor-return",
         "proof-multi-graph",
         "proof-multi-limit",
-        "proof-multi-uniform",
-        "oracle-multi-return",
-        "friction-multi-basis"
+        "proof-return-frontier",
+        "proof-return-flag",
+        "sea-return-compare",
+        "sea-return-probe",
+        "friction-return-low",
+        "oracle-return",
+        "proof-return-gap",
+        "proof-return-rank",
+        "proof-return-spares",
+        "sea-return-rank",
+        "proof-return-unequal"
       ],
       "status": "open"
     },
     {
       "rank": 2,
+      "id": "correlated-price-curve",
+      "next_state": "S1",
+      "branch_budget_remaining": 3,
+      "components": [
+        5,
+        5,
+        4,
+        1
+      ],
+      "score": 13,
+      "depends_on": [
+        "anchor-return",
+        "proof-return-gap",
+        "proof-multi-graph",
+        "proof-multi-limit",
+        "proof-return-frontier"
+      ],
+      "status": "open"
+    },
+    {
+      "rank": 3,
+      "id": "uniform-flag-premium",
+      "next_state": "S1",
+      "branch_budget_remaining": 3,
+      "components": [
+        5,
+        5,
+        4,
+        1
+      ],
+      "score": 13,
+      "depends_on": [
+        "proof-return-flag",
+        "sea-return-mass",
+        "sea-return-probe",
+        "proof-multi-twin",
+        "proof-multi-uniform",
+        "proof-multi-alarm"
+      ],
+      "status": "open"
+    },
+    {
+      "rank": 4,
+      "id": "flexible-source-spare",
+      "next_state": "SD",
+      "branch_budget_remaining": 2,
+      "components": [
+        5,
+        4,
+        5,
+        1
+      ],
+      "score": 13,
+      "depends_on": [
+        "proof-return-frontier",
+        "proof-return-flag",
+        "proof-multi-graph",
+        "proof-spare-circuits",
+        "proof-return-delay"
+      ],
+      "status": "open"
+    },
+    {
+      "rank": 5,
       "id": "overlapping-redraws",
       "next_state": "S1",
       "branch_budget_remaining": 3,
@@ -63,12 +137,14 @@
         "proof-multi-graph",
         "proof-aged-graph",
         "proof-spare-frontier",
-        "proof-multi-mixed"
+        "proof-multi-mixed",
+        "proof-return-gap",
+        "proof-multi-four"
       ],
       "status": "open"
     },
     {
-      "rank": 3,
+      "rank": 6,
       "id": "held-reservation-limit",
       "next_state": "S1",
       "branch_budget_remaining": 3,
@@ -89,27 +165,27 @@
       "status": "open"
     },
     {
-      "rank": 4,
-      "id": "total-redraw-value",
+      "rank": 7,
+      "id": "sharp-final-slope",
       "next_state": "S1",
       "branch_budget_remaining": 2,
       "components": [
         5,
         4,
-        5,
-        2
+        4,
+        1
       ],
       "score": 12,
       "depends_on": [
-        "proof-multi-alarm",
-        "proof-multi-twin",
-        "proof-multi-graph",
-        "proof-multi-uniform"
+        "proof-return-flag",
+        "proof-multi-uniform",
+        "proof-multi-four",
+        "proof-return-frontier"
       ],
       "status": "open"
     },
     {
-      "rank": 5,
+      "rank": 8,
       "id": "four-slot-opener",
       "next_state": "SD",
       "branch_budget_remaining": 2,
@@ -122,67 +198,8 @@
       "score": 12,
       "depends_on": [
         "proof-multi-uniform",
-        "proof-multi-four"
-      ],
-      "status": "open"
-    },
-    {
-      "rank": 6,
-      "id": "sharp-joint-age",
-      "next_state": "S1",
-      "branch_budget_remaining": 2,
-      "components": [
-        5,
-        4,
-        4,
-        1
-      ],
-      "score": 12,
-      "depends_on": [
-        "proof-multi-cross",
-        "proof-multi-uniform",
-        "proof-spare-plateau",
-        "proof-multi-limit"
-      ],
-      "status": "open"
-    },
-    {
-      "rank": 7,
-      "id": "spare-source-floors",
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "components": [
-        5,
-        4,
-        4,
-        2
-      ],
-      "score": 11,
-      "depends_on": [
         "proof-multi-four",
-        "proof-spare-circuits",
-        "proof-matching-queue",
-        "proof-multi-graph"
-      ],
-      "status": "open"
-    },
-    {
-      "rank": 8,
-      "id": "oldest-report-price",
-      "next_state": "SD",
-      "branch_budget_remaining": 2,
-      "components": [
-        5,
-        4,
-        4,
-        2
-      ],
-      "score": 11,
-      "depends_on": [
-        "proof-multi-mixed",
-        "proof-spare-plateau",
-        "proof-matching-held",
-        "proof-spare-held"
+        "proof-return-flag"
       ],
       "status": "open"
     }
@@ -220,6 +237,11 @@
     },
     "anchor-rate": {
       "path": "anchors/rate.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "anchor-return": {
+      "path": "anchors/return.md",
       "status": "verified",
       "branch_budget_remaining": 3
     },
@@ -265,6 +287,11 @@
     },
     "causeway-rate": {
       "path": "causeways/rate.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
+    "causeway-return": {
+      "path": "causeways/return.md",
       "status": "verified",
       "branch_budget_remaining": null
     },
@@ -336,6 +363,16 @@
     "friction-rate": {
       "path": "nodes/friction/rate.md",
       "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "friction-return-completion": {
+      "path": "nodes/friction/return-completion.md",
+      "status": "refuted",
+      "branch_budget_remaining": 1
+    },
+    "friction-return-low": {
+      "path": "nodes/friction/return-low.md",
+      "status": "refuted",
       "branch_budget_remaining": 2
     },
     "friction-spare": {
@@ -487,6 +524,16 @@
       "path": "nodes/oracles/recovery.md",
       "status": "verified",
       "branch_budget_remaining": 2
+    },
+    "oracle-return": {
+      "path": "nodes/oracles/return.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "oracle-return-audit": {
+      "path": "nodes/oracles/return-audit.md",
+      "status": "verified",
+      "branch_budget_remaining": null
     },
     "oracle-search": {
       "path": "nodes/oracles/search.md",
@@ -868,6 +915,41 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "proof-return-delay": {
+      "path": "nodes/proofs/return-delay.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-return-flag": {
+      "path": "nodes/proofs/return-flag.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-return-frontier": {
+      "path": "nodes/proofs/return-frontier.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-return-gap": {
+      "path": "nodes/proofs/return-gap.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-return-rank": {
+      "path": "nodes/proofs/return-rank.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-return-spares": {
+      "path": "nodes/proofs/return-spares.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "proof-return-unequal": {
+      "path": "nodes/proofs/return-unequal.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
     "proof-review": {
       "path": "nodes/proofs/review.md",
       "status": "verified",
@@ -1115,6 +1197,26 @@
     },
     "sea-renewal-flags": {
       "path": "nodes/sea/renewal-flags.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "sea-return-compare": {
+      "path": "nodes/sea/return-compare.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "sea-return-mass": {
+      "path": "nodes/sea/return-mass.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "sea-return-probe": {
+      "path": "nodes/sea/return-probe.md",
+      "status": "verified",
+      "branch_budget_remaining": 2
+    },
+    "sea-return-rank": {
+      "path": "nodes/sea/return-rank.md",
       "status": "verified",
       "branch_budget_remaining": 2
     },

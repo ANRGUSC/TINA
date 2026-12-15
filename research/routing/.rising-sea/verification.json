@@ -7,6 +7,7 @@
     "anchors/scripts/multi_anchors.py": "19e9d0c65b90f123cc8711d4648cbabf038e99c0f9798fa82f5c017de5b0074e",
     "anchors/scripts/rare_anchors.py": "aaeb540aad34a677ed1108cfde902860056623cf1fa7652dfed986b844fc3849",
     "anchors/scripts/rate_anchors.py": "888735bf8d220ab43f979318f97f70f9c843ebb60d10b2c9b1b9b328ed5803ef",
+    "anchors/scripts/return_anchors.py": "cc1e46d4a1df35818dbb6f474ad8b5924930aac36d8a98825315a0d71e66f952",
     "anchors/scripts/spare_anchors.py": "f7909f5c423de446cd8d9b459ecaadcbf7f0a9afb0ef04b8f6767f815b3f5268",
     "scripts/experiments/age_oracle.py": "33e5d3a2f6bbba9ea1690c4305f5302934a8e08998194f9977e4bd1049218444",
     "scripts/experiments/aged_graph.py": "3826314c6fdb3f81a59b741b14e52f166bfc9cb36cc0e67ac9a5cb2d99af6452",
@@ -68,6 +69,13 @@
     "scripts/experiments/rate_oracle.py": "10f9e8375ebb9a689f872f1a9883cd4d5c5324616d632f426e03f813bec919af",
     "scripts/experiments/rate_plot.py": "7d470e31c815984111694ecda2700cdf1b29b670d05ae9efa5e0d4fe2791e196",
     "scripts/experiments/relay_hold.py": "71b583e25ed5f6fd0db52a67344e56e060516c8b0348e0ce2c2a91a29ec172d2",
+    "scripts/experiments/return_completion.py": "c257961aad8825d8b6d63ec1c54bb1a7650815fcb1b9bdfe6d4853e728c4c31d",
+    "scripts/experiments/return_delay.py": "ba6b5f3bf1f44573a386645954581a91a1354d0be1ade1625d8d3834baeed7f4",
+    "scripts/experiments/return_flag.py": "d9c3490768cd4ef0f9bc26af775f005c3e9ec484d43ae9e5230c7c6141f55555",
+    "scripts/experiments/return_frontier.py": "bc9d31a5cfc92b843ea4ae3711deb6d81afb7409cf821257f3d727fa875a5d35",
+    "scripts/experiments/return_gap.py": "3ec3b2b32779eb2ad6a35a2d5c92ce19495e7f5e856c39b117fa136d835e24a2",
+    "scripts/experiments/return_low.py": "5d059753c1ad70088fe7226520cf28898b8602365317b9d3430925315db5f619",
+    "scripts/experiments/return_oracle.py": "fb59ee98123467dc20ae1b8d96e3cda9b335bb00ece6b2da8ec447372736d178",
     "scripts/experiments/segments.py": "84af3641745d561758fb796a7775903fbc28240aa0d9a13fcbedce88e7a75942",
     "scripts/experiments/sharp_fixed.py": "dd8cea275523ed0fa515e6406324b65ec41a085dfd243978095e68923bc240de",
     "scripts/experiments/side.py": "b7007fd276154929d2df14eb1c9b9e3efadf959fab5778a7d4eeaebf9aad8be0",
@@ -93,11 +101,11 @@
     "scripts/review.py --self-check": "039ed00a33480c43a780f9de562971b64d513d74005e19cbd3a06a9f935e1ed0"
   },
   "graph": {
-    "dependencies": 571,
-    "nodes": 190
+    "dependencies": 649,
+    "nodes": 207
   },
   "lean": {
-    "audited": 1724,
+    "audited": 1781,
     "axioms": [
       "Classical.choice",
       "Quot.sound",

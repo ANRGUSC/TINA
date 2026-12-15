@@ -2,6 +2,237 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json) · [Earlier queues](#archived-priorities)
 
+## Cycle ten · When do queue observations suffice for exact prices?
+
+An [undetected redraw](causeways/return.md) can erase what the sender
+knows about a relay it has stopped using. With correlated exits this
+can change the best attainable price. The first question asks whether
+independence and a common success probability prevent that loss.
+
+Scores add unification, blocker removal and falsifiability, then subtract
+redundancy, each on a 1–5 scale. Admission starts at 11. S1 starts with
+a structural argument and SD with a direct calculation. Budgets count
+revisions to the abstraction.
+
+| Rank | Question | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | Does the labelled program give the whole queue price curve on every graph with independent, equally reliable exits? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | Can a sender price every delivery floor when a silent redraw changes the conditional law of an unused exit? | 5+5+4−1 = 13 | S1 | 3 |
+| 3 | Does the total benefit of a redraw announcement decay exponentially in rank, uniformly over prices? | 5+5+4−1 = 13 | S1 | 3 |
+| 4 | When does an extra relay lower the price for one flexible source competing with many pairs? | 5+4+5−1 = 13 | SD | 2 |
+| 5 | What does an observed change reveal when overlapping groups refresh on different clocks? | 5+5+4−1 = 13 | S1 | 3 |
+| 6 | Does high demand change the first report age at which queues beat every eligible held policy on both measures? | 5+4+5−1 = 13 | S1 | 3 |
+| 7 | How large a reward is needed to make full capacity optimal on every graph? | 5+4+4−1 = 12 | S1 | 2 |
+| 8 | Can an optimal opener require four successive slots of decisions? | 4+4+5−1 = 12 | SD | 2 |
+
+### Decisive tests
+
+Use the [matching queues](nodes/proofs/matching-queue.md) with free
+changes, optional idling, unit buffers, automatic retries and terminal
+recovery. At each epoch boundary redraw with probability $r$, otherwise
+copy. Unless varied, each common draw gives independent exits with
+working probability $s$, and $q=1-s$. Use $s=1/2$ for numerical
+examples. Take $r\to0$ and $Er\to\infty$ at fixed graph and $b\ge2$
+slots per epoch. Write $M$ for matching rank, $y$ for expected deliveries
+and $f$ for expected failed exits per slot, omitting rejected first hops.
+The score is $\lambda y-f$. Price at a positive rate is $2+f/y$.
+
+1. **Independent exits on the whole curve.** Compare the hidden
+   [labelled bound](nodes/proofs/multi-graph.md) with the best queue
+   score for $q/s<\lambda<bq/s$. Silence suffices below this interval,
+   and at its upper end the [flag comparison](nodes/proofs/return-flag.md)
+   already gives equality. A proof for all these supports gives the
+   whole price curve by convexity.
+
+   At a tight hold with failed and live marks $(F,L)$ let $P$ be its
+   union of working tests. After silence, can tight probes from
+   $L\setminus P$, continuing on success alone, restore the same hold
+   from $(F,P)$? Try selecting a closed family of tight decisions
+   reachable after startup. Test whether the [loss from forcing one
+   probe](nodes/sea/return-probe.md) can pay for all later tests avoided
+   by a successful retry. A bound below break-even cannot settle this
+   case. The [190-label reversal](nodes/friction/return-low.md) occurs
+   where silence already attains the optimum.
+
+   Two theorems constrain any counterexample. At fair exits it needs
+   [rank at least six](nodes/proofs/return-rank.md) and [at least two
+   spares](nodes/proofs/return-spares.md). At rank six the
+   [earlier sends argument](nodes/proofs/return-rank.md#earlier-sends-when-the-slope-is-high)
+   gives equality already at $\lambda\ge b/2$. Start at eight labels,
+   rank six, $b=3,10$ and $1<\lambda<b/2$. Test whether moving
+   one extra test to opening improves the cutoff to $b/4$ at rank
+   six. With a nonempty opening the probability of agreement is at
+   most one half. With an empty one the working label itself adds
+   another send. Compare six sources with neighborhoods $AB,BC,CD,DE,EF,FGH$
+   against two copies of $AB,BC,CD$ with disjoint labels on one clock.
+   Both have rank six. Exploit symmetry and omit complete graphs.
+   At $s=9/10$ a counterexample needs at least 24 labels. The prior
+   [small-matroid census](nodes/oracles/return.md) and $DEF,BCF,ACE$
+   are controls. They can still refute stronger claims about forcing
+   particular probes.
+
+   At the first unresolved rank try a schedule with an initially
+   empty send set followed by a full basis. An opener mismatch
+   still forces every test in its batch. Can the [paired-tree
+   comparison](nodes/sea/return-rank.md) charge excess tests to the
+   compulsory tests that the old schedule would make on the same
+   fresh draw? Alternatively, use the expected number of labels
+   discovered before the first tight hold to bound the conditional
+   cost of finishing the mask when one specified relay works.
+   A gap needs a converse against all policies, including those that
+   avoid the troublesome state.
+
+2. **Exact prices with correlated draws.** On $AB,C$ put probability
+   $1/32$ on each mask except the three two-live masks, each of which
+   has probability $9/32$. At $b=10$ the [strict gap](nodes/proofs/return-gap.md)
+   at $\lambda=2$ gives score $285/128$ and a supporting point
+   $(y,f)=(783/512,213/256)$. Recover the exact price $664/261$ there
+   and the two-slot support $377/176$. Is the price at $7809/5120$
+   strictly above the proved lower bound $348/137$? Find the least
+   prices at $3/2$ and $25/16$, then the entire curve.
+
+   Starting with $A,B$ known working, compare repeating one label,
+   rechecking the other, and testing $C$ after $\lceil\alpha/r\rceil$
+   epochs without a visible change. Include $\alpha=0$ and indefinite
+   waiting. Can a finite system of inequalities fully account for
+   these indistinguishable histories, or is there a range with a
+   strictly curved boundary? For a converse keep the simultaneous
+   opening observations and charge a lost decision only once. Use
+   the [convergent finite experiments](nodes/proofs/multi-limit.md)
+   as independent bounds. Vary the mixture of independent fair bits
+   and a uniform two-live mask to locate the first strict loss.
+
+3. **Uniform value of an announcement.** Write $G^+,G^-$ for scores
+   with and without a flag just after opening. For fixed $s,b$, do
+   some $C,c>0$ bound $G^+-G^-\le C e^{-cM}$ for every graph and
+   every $\lambda\ge0$? The [current bounds](nodes/proofs/return-flag.md)
+   give $1/s$ uniformly and
+   $$
+   (q/s)M(1-sq)^{\lceil G^+/(\lambda+q/s)\rceil}.
+   $$
+   A fixed basis gives $G^+\ge sM(\lambda-q/s)$ above break-even.
+   The unresolved range has $\lambda\downarrow q/s$ as $M$ grows.
+
+   Try $\lambda=q/s+x/M$ and $q/s+x\log M/M$ at $x=1,4$.
+   Test $K_{M,2M}$ and copies of $K_{2,3}$ on one clock. Can the
+   [stopping estimate](nodes/sea/return-mass.md) be strengthened
+   using a lower tail bound for the number of labels actually tested
+   by an optimal announced policy? A lower example must separate
+   the two optimal scores. The loss of one candidate simulation
+   does not suffice. Also compare the largest failure-cost difference
+   at a common delivery rate by supporting lines.
+
+4. **A family of asymmetric graphs.** Give source $j$ its own pair
+   $A_j,B_j$ for $1\le j\le m$. One more source can use any $A_j$
+   or the label $E$. At fair exits the capacity without $E$ is
+   $Y_0=3m/4+1-(3/4)^m$. Each nonempty pair supplies one match,
+   and a pair with both exits working supplies the extra match.
+   Adding $E$ raises capacity by $(3/4)^m/2$.
+
+   Let $b_m$ be the first integer epoch length at which $E$ strictly
+   reduces price at $Y_0$. Recover [the two-pair threshold](nodes/proofs/return-frontier.md)
+   $b_2=18$ and the first saving above $8719/4608$ at that length.
+   Use permutations of the pairs to test $m=3,4$. Must $b_m$ be
+   finite? Does it grow even as the capacity increment shrinks?
+   Check whether a smaller common floor can benefit earlier. A
+   deletion certificate must bound every schedule on the larger
+   graph to establish that access to $E$ has no value.
+   In parallel compare the [joint crossing ages](nodes/proofs/return-delay.md).
+   At $m=2$ and ten slots the crossing more than doubles. Can a
+   relay that helps both controllers ever move that threshold earlier?
+   Test whether the price saving at the old held capacity exceeds
+   the cost of matching the higher new held rate.
+
+5. **Overlapping redraws.** On $K_{2,3}$ refresh $ABC$ with
+   probability $u$ conditional on a redraw, and $AB$ or $BC$ with
+   probability $(1-u)/2$ each. Keep every other bit. A change at
+   $A$ certifies a new $B$, while a change at $B$ alone can leave
+   the refreshed neighbor uncertain. Compare $u=0,1/2,1$ with a
+   controller told the set after opening. At $u=1$ recover the
+   [single-clock score](nodes/proofs/multi-four.md) $67/256$ for
+   $b=10$, $\lambda=63/50$, and price $107/35$ for $b=3$ at $5/4$.
+
+   Use [mixed report ages](nodes/proofs/multi-mixed.md) as a check.
+   At scaled age $\alpha$ the survival factors are
+   $e^{-(1+u)\alpha/2}$ for $A,C$ and $e^{-\alpha}$ for $B$.
+   Verify held capacity $1+3e^{-(1+u)\alpha/2}/8$. A queue converse
+   must preserve information about the unrefreshed labels.
+
+6. **When demand binds.** On $K_{2,4}$ at ten slots the
+   [joint crossing](nodes/proofs/multi-cross.md) for floors through
+   $1.492$ lies between $0.104401845490$ and $0.104401845491$.
+   Does the same threshold work at $3/2$? Compare the least
+   eligible held price with the [queue price](nodes/proofs/multi-four.md)
+   at held capacity. Track the two positions and their last use
+   times in the [reservation policy](nodes/proofs/spare-plateau.md)
+   at scaled ages $1/10,21/200,1/8$. If shorter protection helps,
+   bound the price over every held rule meeting the floor.
+
+7. **The final slope.** For fixed $s,b$ let $Y$ be the expected live
+   matching rank. How large over graphs can the least slope with an
+   attaining policy at $Y$ be? The [uniform upper bound](nodes/proofs/return-flag.md)
+   is $\max(b,1+1/s)q/s$. Test its dependence on $b$ separately
+   from its dependence on $s$. Use $K_{1,d}$, $K_{m,2m}$ and the
+   asymmetric family in question 4. On $K_{2,4}$ recover the
+   [cost at capacity](nodes/proofs/multi-uniform.md) $f=1377/728$.
+   A lower example needs both a certified endpoint cost and a cheaper
+   policy at a nearby lower rate.
+
+8. **Length of an opener.** On $K_{3,6}$ compare every strictly
+   increasing [opening string](nodes/proofs/multi-uniform.md) with
+   those of length at most three. Only $0,1,2,3$ is longer. Search all
+   prices and vary $1/b$, including zero as a limit. If omitting the
+   fourth decision hurts, identify the first integer $b$ and the
+   affected rates. Recover the [three-slot breakpoint](nodes/proofs/multi-four.md)
+   $b=145$ on $K_{2,4}$. If the longer string is redundant, vary
+   the number of spares at fixed rank three.
+
+## What the ninth cycle resolved
+
+* **Whole graph classes.** The [rank](nodes/proofs/return-rank.md)
+  and [spare-count](nodes/proofs/return-spares.md) arguments prove
+  exact queue prices for all fair graphs through seven relays and for
+  all graphs through five simultaneous sends with fair exits. At 90%
+  reliability those ranges reach 23 relays and 13 simultaneous sends.
+  A [weighted condition](nodes/proofs/return-unequal.md) covers some
+  graphs with unequal probabilities.
+* **Report delay.** With three sources the [fifth relay](nodes/proofs/return-delay.md)
+  can move the age for a joint win from 2.95% to 7.06% of a mean
+  redraw interval. The result at ten slots is sharp at a required
+  rate of 1.8 deliveries per slot.
+* **A strict loss on correlated exits.** On three labels a local
+  return fails for every length tested. Through nine slots the state
+  can be avoided. Ten is the first length at which the
+  [best queue score](nodes/proofs/return-gap.md) falls short of the
+  labelled bound, by $3/5120$ at $\lambda=2$. The proof charges
+  decisions the sender cannot distinguish over successive redraws.
+* **A fifth relay.** The [exact graph calculator](nodes/proofs/return-frontier.md)
+  verifies supporting lines, stationary frequencies and playable
+  schedules on small graphs. For $AB,CD,ACE$ at ten slots the fifth
+  exit raises capacity without lowering any price feasible without it.
+  The first strict saving occurs at eighteen slots.
+* **Independent exits.** The [finite tests](nodes/oracles/return.md)
+  cover all 21 and 60 loopless matroids on five and six labels up
+  to relabelling. [Unequal probabilities](nodes/oracles/return.md)
+  or a [low reward](nodes/friction/return-low.md) can reverse
+  monotonicity. Neither reversal gives a gap in optimal queue score.
+* **Announcements.** With independent, possibly unequal probabilities,
+  the [total score gain from a redraw flag](nodes/proofs/return-flag.md)
+  is bounded independently of rank. At any feasible positive floor
+  $\rho$ the price difference is at most $1/(s_*\rho)$, using the
+  smallest live probability $s_*$. At capacity the difference is
+  zero and the price is independent of the number of slots per epoch.
+
+## Archived priorities
+
+The [working shortlist](#cycle-nine-working-queue) and the full prior
+ranking follow. The earlier questions on the sharp joint crossing age,
+source-specific floors and the oldest report's price remain open with
+their previous tests and scores.
+
+<details>
+<summary>Ninth-cycle shortlist and earlier research queues</summary>
+
 ## Cycle nine working queue
 
 The first question carries over from the previous ranking. A proof would
@@ -1224,6 +1455,8 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+</details>
 
 </details>
 

@@ -42,6 +42,7 @@
 - [What wakes a held queue after interference clears?](nodes/hybrid/recovery.md)
 - [A hidden redraw can force the last test](nodes/hybrid/spare-silent.md)
 - [Why waiting on C minimizes the mean cost of leaving a dead mask](nodes/hybrid/standby.md)
+- [When can one choice serve every completion?](nodes/oracles/age-census.md)
 - [Common walks, discarded samples and correlated exits](nodes/oracles/age.md)
 - [Independent replay of optimal delayed service](nodes/oracles/burst.md)
 - [Independent checks of holds, charges and forecast reversals](nodes/oracles/calendar.md)
@@ -204,6 +205,7 @@
 
 - [Are latest queue tests sufficient at every transmission price?](nodes/direct/rate-memory.md)
 - [The cost of the first redraw repeats unchanged](nodes/direct/redraw-price.md)
+- [A three-link conflict breaks the circuit converse](nodes/friction/age-circuit.md)
 - [A fixed source order need not realize a feasible demand](nodes/friction/fixed.md)
 - [Every matchable first probe is tight](nodes/friction/multi-basis.md)
 - [Every costless test set can be extended to a basis at no loss](nodes/friction/return-completion.md)

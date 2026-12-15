@@ -6,9 +6,9 @@ track: "sea"
 status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-16"
 depends_on: ["proof-matching-queue", "proof-multi-graph", "proof-return-unequal", "proof-return-frontier", "sea-return-rank", "sea-return-probe", "oracle-return"]
-enables: ["proof-return-delay", "proof-return-spares", "oracle-return-audit", "causeway-return"]
+enables: ["proof-return-delay", "proof-return-spares", "oracle-return-audit", "causeway-return", "proof-age-transfer"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/ReturnRank.lean", "theorems": ["Routing.ReturnRank.Fresh.batch", "Routing.ReturnRank.rank", "Routing.ReturnRank.gates", "Routing.ReturnRank.extra", "Routing.ReturnRank.Batch.onSuccess", "Routing.ReturnRank.Batch.later", "Routing.ReturnRank.Batch.mismatch", "Routing.ReturnRank.Batch.loss", "Routing.ReturnRank.Pair.both", "Routing.ReturnRank.Pair.opener", "Routing.ReturnRank.Pair.inner", "Routing.ReturnRank.Pair.outer", "Routing.ReturnRank.Pair.payment", "Routing.ReturnRank.Extension.hold", "Routing.ReturnRank.Extension.signs", "Routing.ReturnRank.Extension.finite", "Routing.ReturnRank.Extension.stationary", "Routing.ReturnRank.Extension.forget"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -321,4 +321,5 @@ Here $g$ is the optimum of the finite labelled program. The [queue implementatio
 - Enables [Exact hidden prices with few extra relays](return-spares.md)
 - Enables [Independent replay of the queue price and report-age results](../oracles/return-audit.md)
 - Enables [Can an unchanged queue hide a reason to switch relays?](../../causeways/return.md)
+- Enables [How much does a wrong live probability cost?](age-transfer.md)
 - [Research index](../../INDEX.md)

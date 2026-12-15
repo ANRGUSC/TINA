@@ -6,9 +6,9 @@ track: "direct"
 status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-16"
 depends_on: ["anchor-return", "proof-multi-graph", "proof-multi-complete", "proof-multi-limit", "proof-multi-uniform", "friction-multi-basis"]
-enables: ["proof-return-flag", "proof-return-delay", "proof-return-rank", "oracle-return-audit", "causeway-return"]
+enables: ["proof-return-flag", "proof-return-delay", "proof-return-rank", "oracle-return-audit", "causeway-return", "proof-age-transfer"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_frontier.py", "command": "python scripts/experiments/return_frontier.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -281,4 +281,5 @@ also checks legality for 8,000 physical slots with frequent changes.
 - Enables [A return theorem through rank five for fair exits](return-rank.md)
 - Enables [Independent replay of the queue price and report-age results](../oracles/return-audit.md)
 - Enables [Can an unchanged queue hide a reason to switch relays?](../../causeways/return.md)
+- Enables [How much does a wrong live probability cost?](age-transfer.md)
 - [Research index](../../INDEX.md)

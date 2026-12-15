@@ -1,6 +1,6 @@
 # Finite queues and routing under delayed information
 
-[Research queue](FRONTIER.md) · [Overview](README.md) · [Generalizations](HOOKS.md)
+[Research queue](FRONTIER.md) · [Overview](README.md) · [Generalizations](HOOKS.md) · [Standing targets](TARGETS.md)
 
 ## Verified
 
@@ -70,6 +70,7 @@
 - [A hidden redraw changes the first corner of the one-spare boundary](nodes/oracles/spare.md)
 - [Three sharp limits on optimal service with a finite buffer](nodes/proofs/ack.md)
 - [Exact admission against arbitrary legal transfer choices](nodes/proofs/admission.md)
+- [How much does a wrong live probability cost?](nodes/proofs/age-transfer.md)
 - [A graph scaling law for stale reports](nodes/proofs/aged-graph.md)
 - [A mixed-age guarantee on actual packet schedules](nodes/proofs/ages.md)
 - [Why a lower attempt ratio can coexist with more failures](nodes/proofs/attempts.md)

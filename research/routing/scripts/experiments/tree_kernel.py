@@ -27,8 +27,8 @@ class Estimate:
                 and self.failure >= 10 and self.e >= 10
                 and self.mode in ('retain', 'fixed', 'legacy')):
             raise ValueError('invalid estimator')
-        if self.mode == 'legacy' and self.W != 1:
-            raise ValueError('legacy requires W=1')
+        if self.mode == 'legacy' and (self.W != 1 or self.failure != 50):
+            raise ValueError('legacy requires W=1 and failure=50')
 
     def blend(self, sample):
         self.e = ((10 - self.gain) * self.e + self.gain * sample) // 10

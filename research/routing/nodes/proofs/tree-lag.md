@@ -10,8 +10,8 @@ updated: "2026-12-16"
 depends_on: ["anchor-tree", "oracle-tree-literature", "proof-age-receipt", "proof-age-payoff"]
 enables: ["friction-tree-lag", "proof-tree-ack", "proof-tree-cross"]
 refuted_by: []
-artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_lag.py", "command": "python scripts/experiments/tree_lag.py", "last_exit_code": 0}]}
-extension_hooks: []
+artifacts: {"lean": [{"path": "lean/Sea/TreeLag.lean", "theorems": ["Routing.TreeLag.equal_signs", "Routing.TreeLag.opposite_signs", "Routing.TreeLag.table_exact", "Routing.TreeLag.high_contrast_iff", "Routing.TreeLag.strict_q", "Routing.TreeLag.table_delivery", "Routing.TreeLag.strict_delivery", "Routing.TreeLag.reversal_margin", "Routing.TreeLag.gap_mono", "Routing.TreeLag.mismatch_bounds", "Routing.TreeLag.feedback_optimal"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tree_lag.py", "command": "python scripts/experiments/tree_lag.py", "last_exit_code": 0}]}
+extension_hooks: ["H88"]
 ---
 
 # What one noisy acknowledgement buys between two report ages
@@ -122,6 +122,8 @@ $$
  (dz/2)[L,M]=[7/160,9/80].
 $$
 It enumerates 3,616 weighted histories through the [packet simulator](../../scripts/experiments/tree_sim.py), checking exact probabilities and the bounds. Direct runs use seven frames and cap 30. Five-frame diamond runs use $P=3,D_c=1,m=3/4,\epsilon=1/16,w=1/2$, beacon threshold one and independent reception probability $1/2$. The tree uses margins 0 and 15, the legacy update with full gain, the retained update at windows one and two with full gain, and the five-attempt retained setting with gain $1/10$. These finite checks supplement the proofs. They do not estimate performance on deployed radios.
+
+**Lean boundary.** [TreeLag](../../lean/Sea/TreeLag.lean) checks the two-probe algebra, formula (1), strict separation and the conditional high-contrast inequalities for rational parameters. The conditioning argument, expectations and two-hop extension are written proofs.
 
 ## Connected nodes
 

@@ -10,7 +10,7 @@ updated: "2026-12-16"
 depends_on: ["sea-tree-model", "anchor-five"]
 enables: ["proof-tree-detect", "proof-tree-lag", "oracle-tree-sweep", "proof-tree-cross", "proof-tree-silence", "proof-tree-depth"]
 refuted_by: []
-artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_sim.py", "command": "python scripts/experiments/tree_sim.py", "last_exit_code": 0}, {"path": "anchors/scripts/tree_anchors.py", "command": "python anchors/scripts/tree_anchors.py", "last_exit_code": 0}]}
+artifacts: {"lean": [{"path": "lean/Causeway/TreeAnchors.lean", "theorems": ["Routing.TreeAnchors.legacy", "Routing.TreeAnchors.retained", "Routing.TreeAnchors.slow", "Routing.TreeAnchors.fast", "Routing.TreeAnchors.late", "Routing.TreeAnchors.reports"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tree_sim.py", "command": "python scripts/experiments/tree_sim.py", "last_exit_code": 0}, {"path": "anchors/scripts/tree_anchors.py", "command": "python anchors/scripts/tree_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
 ---
 
@@ -46,6 +46,8 @@ At $r=1/8$ every local queue run stops sending data by frame 381, numbered from 
 ## 5. A late cost after a retry drop
 
 Use `K=16, R=2, W=1, gain=10, mode="fixed", delay=2`. Offer packets in frames 0 and 4. Only AD fails. A spends turns 0 and 2 on beacons, losing the first. It fails on turns 1 and 3 and discards packet one. The second beacon carries cost 50 and reaches S in frame 4. S switches to B, which delivers the second packet that frame. Five data transmissions and two beacons give a price of seven.
+
+**Formal scope.** [TreeAnchors](../lean/Causeway/TreeAnchors.lean) checks the two estimator traces, both price and delivery comparisons on the given counts, and the last margin and attempt arithmetic. Random draws, radio scheduling, delays and packet counts themselves come from the two Python runs.
 
 ## Connected nodes
 

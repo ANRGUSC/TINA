@@ -134,7 +134,7 @@ The fast bit stays visibly unchanged over the slow reporting interval
 with probability $1/4$. On this event the chance of no redraw is $1/4$,
 so a slow live report has posterior $5/8$ and a slow dead report $3/8$.
 After a visible change both posteriors are $1/2$. Maximizing over the
-matchings gives $H=L=2381/1024$ and the two layers give $I=701/1024$.
+matchings gives $H=(15/16)L(F_1)+(1/16)L(F_8)=2381/1024$ with $L(F_1)=9/4$ and $L(F_8)=221/64$. The two layers give $I=701/1024$.
 At floor $3/2$ the held price bound is $5443/1536$. Periodic scans of all eight relays
 followed by service on a live basis give $(y,f)=(221/64,4)$. Mixing it with a fixed basis at $(2,2)$, using
 the scan policy with probability $32/93$, gives $y=5/2$ at price

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-spare-drift", "anchor-spare", "proof-matching-queue"]
-enables: []
+enables: ["proof-spare-frontier"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/SparePrice.lean", "theorems": ["Routing.SparePrice.bounded", "Routing.SparePrice.probe", "Routing.SparePrice.batch", "Routing.SparePrice.fresh", "Routing.SparePrice.short_rows", "Routing.SparePrice.ten_rows", "Routing.SparePrice.up_to_nine", "Routing.SparePrice.floor_short", "Routing.SparePrice.at_ten", "Routing.SparePrice.floor_ten"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -156,4 +156,5 @@ two attaining rules are the arguments above.
 - Uses [A finite price certificate for hidden redraws](../sea/spare-drift.md)
 - Uses [When does a first-slot wait save attempts?](../../anchors/spare.md)
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
+- Enables [Exact delivery and transmission cost on a circuit with one spare relay](spare-frontier.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-spare", "proof-matching-queue"]
-enables: ["proof-spare-count"]
+enables: ["proof-spare-count", "proof-spare-side"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/circuits.py", "command": "python scripts/experiments/circuits.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -64,4 +64,5 @@ The [graph calculator](../../scripts/experiments/circuits.py) enumerates every g
 - Uses [When does a first-slot wait save attempts?](../../anchors/spare.md)
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
 - Enables [What a relay test costs when only one label can be spared](spare-count.md)
+- Enables [What a fixed relay tells the competing sources](spare-side.md)
 - [Research index](../../INDEX.md)

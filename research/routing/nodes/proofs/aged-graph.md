@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-held", "proof-matching-queue", "proof-slow-limit"]
-enables: ["causeway-rate", "proof-joint-graph", "oracle-rate-audit"]
+enables: ["causeway-rate", "proof-joint-graph", "oracle-rate-audit", "proof-spare-held"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/AgedGraph.lean", "theorems": ["Routing.AgedGraph.splitMass", "Routing.AgedGraph.silent", "Routing.AgedGraph.changedReturn", "Routing.AgedGraph.partition", "Routing.AgedGraph.matchingValue", "Routing.AgedGraph.complement", "Routing.AgedGraph.ceiling", "Routing.AgedGraph.history", "Routing.AgedGraph.simultaneous", "Routing.AgedGraph.optimum", "Routing.AgedGraph.rejection", "Routing.AgedGraph.premium"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/aged_graph.py", "command": "python scripts/experiments/aged_graph.py", "last_exit_code": 0}]}
 extension_hooks: ["H64"]
@@ -226,4 +226,5 @@ combined coefficient $1/s+1/\beta$ with both error terms retained.
 - Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - Enables [One spare relay gives simultaneous improvements at large report ages](joint-graph.md)
 - Enables [Replaying the delivery-floor and graph results](../oracles/rate-audit.md)
+- Enables [A short reservation gives the exact price crossing for one spare relay](spare-held.md)
 - [Research index](../../INDEX.md)

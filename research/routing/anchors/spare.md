@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-queue", "proof-joint-graph"]
-enables: []
+enables: ["proof-spare-circuits"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/spare_anchors.py", "command": "python anchors/scripts/spare_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -149,4 +149,5 @@ an error on a mismatch.
 
 - Uses [Exactly which source rates cost three attempts on a graph?](../nodes/proofs/matching-queue.md)
 - Uses [One spare relay gives simultaneous improvements at large report ages](../nodes/proofs/joint-graph.md)
+- Enables [One spare on a graph](../nodes/proofs/spare-circuits.md)
 - [Research index](../INDEX.md)

@@ -125,6 +125,7 @@
 - [A limiting crossing with two fast reports and one slow report](nodes/proofs/slow-limit.md)
 - [Why a third report of age two already moves the crossing](nodes/proofs/slow-short.md)
 - [An old third report can move the limiting crossing](nodes/proofs/slow.md)
+- [One spare on a graph](nodes/proofs/spare-circuits.md)
 - [How the five redraw checks connect to packet transitions](nodes/proofs/special.md)
 - [The held route wins more often even when recency loses fewer offers](nodes/proofs/stability.md)
 - [How much storage can backpressure actually use?](nodes/proofs/storage.md)

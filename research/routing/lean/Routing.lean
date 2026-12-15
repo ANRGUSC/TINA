@@ -83,6 +83,7 @@ import Sea.Schedule
 import Sea.SharpRate
 import Sea.SlowLimit
 import Sea.SpareAge
+import Sea.SpareAllocation
 import Sea.SpareCount
 import Sea.SpareDrift
 import Sea.StrictForecast
@@ -116,4 +117,5 @@ import Causeway.Recovery
 import Causeway.RemoteCut
 import Causeway.Separation
 import Causeway.Spare
+import Causeway.SparePrice
 import Causeway.Storage

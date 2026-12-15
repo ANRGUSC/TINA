@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-queue", "proof-joint-graph"]
-enables: ["proof-spare-circuits", "sea-spare-drift", "proof-spare-count", "oracle-spare"]
+enables: ["proof-spare-circuits", "sea-spare-drift", "proof-spare-count", "oracle-spare", "proof-spare-demo"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/spare_anchors.py", "command": "python anchors/scripts/spare_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -153,4 +153,5 @@ an error on a mismatch.
 - Enables [A finite price certificate for hidden redraws](../nodes/sea/spare-drift.md)
 - Enables [What a relay test costs when only one label can be spared](../nodes/proofs/spare-count.md)
 - Enables [A hidden redraw changes the first corner of the one-spare boundary](../nodes/oracles/spare.md)
+- Enables [Two sources at five quarters, with the flag after slot one](../nodes/proofs/spare-demo.md)
 - [Research index](../INDEX.md)

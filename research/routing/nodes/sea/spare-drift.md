@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-queue", "anchor-spare"]
-enables: ["oracle-spare"]
+enables: ["oracle-spare", "proof-spare-demo"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SpareDrift.lean", "theorems": ["Routing.SpareDrift.blend", "Routing.SpareDrift.probes", "Routing.SpareDrift.Certificate.later", "Routing.SpareDrift.Certificate.opening", "Routing.SpareDrift.Certificate.reset", "Routing.SpareDrift.Certificate.slot_sum", "Routing.SpareDrift.Certificate.drift", "Routing.SpareDrift.Certificate.range", "Routing.SpareDrift.Certificate.horizon", "Routing.SpareDrift.Certificate.finite"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H65"]
@@ -148,4 +148,5 @@ real-valued argument and passage to the limit are given above.
 - Uses [Exactly which source rates cost three attempts on a graph?](../proofs/matching-queue.md)
 - Uses [When does a first-slot wait save attempts?](../../anchors/spare.md)
 - Enables [A hidden redraw changes the first corner of the one-spare boundary](../oracles/spare.md)
+- Enables [Two sources at five quarters, with the flag after slot one](../proofs/spare-demo.md)
 - [Research index](../../INDEX.md)

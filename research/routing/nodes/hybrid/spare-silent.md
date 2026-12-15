@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-count", "friction-spare"]
-enables: []
+enables: ["sea-spare-allocation"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/SpareSilent.lean", "theorems": ["Routing.SpareSilent.Rule.shadow", "Routing.SpareSilent.Rule.coupled", "Routing.SpareSilent.Rule.dichotomy", "Routing.SpareSilent.drift", "Routing.SpareSilent.telescope", "Routing.SpareSilent.stagger", "Routing.SpareSilent.finite"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/spare_silent.py", "command": "python scripts/experiments/spare_silent.py", "last_exit_code": 0}]}
 extension_hooks: ["H67"]
@@ -165,4 +165,5 @@ last label and stop new admissions at the first visible difference.
 
 - Uses [What a relay test costs when only one label can be spared](../proofs/spare-count.md)
 - Uses [What does a redraw announcement buy after the first slot?](../friction/spare.md)
+- Enables [Repairing the rows and allocating the last tests](../sea/spare-allocation.md)
 - [Research index](../../INDEX.md)

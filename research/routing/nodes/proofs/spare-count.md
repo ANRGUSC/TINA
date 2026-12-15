@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-spare", "proof-matching-queue", "proof-spare-circuits"]
-enables: ["oracle-spare", "hybrid-spare-silent"]
+enables: ["oracle-spare", "hybrid-spare-silent", "sea-spare-allocation"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SpareCount.lean", "theorems": ["Routing.SpareCount.slot", "Routing.SpareCount.epoch", "Routing.SpareCount.epochs", "Routing.SpareCount.telescope", "Routing.SpareCount.opener", "Routing.SpareCount.collect", "Routing.SpareCount.short", "Routing.SpareCount.long", "Routing.SpareCount.line", "Routing.SpareCount.longFirst", "Routing.SpareCount.hidden", "Routing.SpareCount.longLast", "Routing.SpareCount.ledger", "Routing.SpareCount.capacity", "Routing.SpareCount.dual", "Routing.SpareCount.support", "Routing.SpareCount.floor", "Routing.SpareCount.denominator", "Routing.SpareCount.longDenominator", "Routing.SpareCount.shortFloor", "Routing.SpareCount.longFloor", "Routing.SpareCount.fairFloor", "Routing.SpareCount.slack", "Routing.SpareCount.threshold", "Routing.SpareCount.fairTen"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H66"]
@@ -123,4 +123,5 @@ separate from this file.
 - Uses [One spare on a graph](spare-circuits.md)
 - Enables [A hidden redraw changes the first corner of the one-spare boundary](../oracles/spare.md)
 - Enables [A hidden redraw can force the last test](../hybrid/spare-silent.md)
+- Enables [Repairing the rows and allocating the last tests](../sea/spare-allocation.md)
 - [Research index](../../INDEX.md)

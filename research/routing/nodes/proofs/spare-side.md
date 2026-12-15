@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-count", "proof-spare-circuits", "hybrid-spare-silent"]
-enables: ["proof-spare-frontier", "proof-spare-biased"]
+enables: ["proof-spare-frontier", "proof-spare-biased", "anchor-multi"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/side.py", "command": "python scripts/experiments/side.py", "last_exit_code": 0}]}
 extension_hooks: ["H67"]
@@ -129,4 +129,5 @@ The fixed lane itself contributes $13/100$ with either information pattern. The 
 - Uses [A hidden redraw can force the last test](../hybrid/spare-silent.md)
 - Enables [Exact delivery and transmission cost on a circuit with one spare relay](spare-frontier.md)
 - Enables [Exact price on every bipartite graph with one spare relay](spare-biased.md)
+- Enables [What can one group learn from another group's retries?](../../anchors/multi.md)
 - [Research index](../../INDEX.md)

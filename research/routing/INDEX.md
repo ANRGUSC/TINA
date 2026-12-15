@@ -15,6 +15,7 @@
 - [Five mixed-age routing examples](anchors/controller.md)
 - [What survives a third relay epoch?](anchors/epochs.md)
 - [Five finite queue graphs](anchors/graphs.md)
+- [What can one group learn from another group's retries?](anchors/multi.md)
 - [What one rare redraw can cost](anchors/rare.md)
 - [When can a private coin save attempts?](anchors/rate.md)
 - [When does a first-slot wait save attempts?](anchors/spare.md)

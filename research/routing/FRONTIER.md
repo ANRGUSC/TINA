@@ -10,11 +10,29 @@ age–capacity theorem for general networks, starting from the
 near-sufficiency of queue feedback, with statistics known first and
 unknown second, starting from the [notification bound](nodes/proofs/return-flag.md).
 
-The cycle-ten ranking below was made before these targets were set and
-is **pending re-triage at the next `G0`**. An item enters the top three
-only if it names the target and ladder rung it advances. Questions that
-only sharpen exactness of the finite price program keep their tests and
-scores but yield their rank.
+The three highest priorities must name their target and rung. All target
+statements are questions pending proof or refutation. Earlier questions
+on price-program exactness remain parked with their scores and tests.
+
+## Cycle ten · G0 priorities
+
+Score unification + blocker removal + falsifiability − redundancy, each from 1 to 5. Admission requires 11 out of 14. Budgets count revisions to the abstraction. Ties favor work that unlocks other tests, then the primary target.
+
+Launch B and H first. One survey covers both targets while the census supplies independent tests for A and E. The earlier finite price questions retain their scores and tests in the archived queue.
+
+| Rank | ID | Target | Rung | Score | Track | Budget | Decisive task |
+|---:|:---:|:---:|:---|:---|:---|---:|:---|
+| 1 | B | 1 | 2 | 5+5+5−1 = 14 | SD / oracle | 2 | Enumerate current and stale splits in downward-closed families. Test the conflict star and a common optimal choice for all stale realizations. |
+| 2 | A | 1 | 1–2 | 5+5+5−1 = 14 | S1 | 3 | Derive held capacity, the greedy order and the circuit criterion for matroids. Prove or refute the replacement criterion beyond matroids. |
+| 3 | C | 1 | 3 | 5+5+4−1 = 13 | SD → S1 | 3 | Compute one buffered path and two parallel paths. Identify when a product of link posteriors predicts delivery and when buffers change the law. |
+| 4 | F | 2 | 2a | 5+5+4−1 = 13 | S1 | 3 | Compare queue feedback with the full mask over the rate–price curve. Test a rank-independent premium for independent and correlated exits. |
+| 5 | E | 1 | 6 | 5+4+5−1 = 13 | SD | 2 | Prove a greedy refresh guarantee on matroids. Use B’s census to test diminishing returns and greedy performance beyond them. |
+| 6 | D | 1 | 4 | 5+4+4−1 = 12 | SD | 2 | Price occupancy signalling, allow held acknowledgements and test finite horizons at fixed redraw probability, varying one assumption at a time. |
+| 7 | H | 1, 2 | 1–4, 6 and 2a–2b | 5+5+3−1 = 12 | SD | 2 | Compare both targets with prior work on delayed scheduling, information age, probing, information prices and stale load balancing. Match assumptions before discussing novelty. |
+| 8 | G | 2 | 2b | 4+4+4−1 = 11 | SD | 2 | Measure loss and delivery-floor violations under misspecified reliability. Identify what a parameter-free queue policy must learn. |
+
+<details>
+<summary>Archived pre-redirect ranking and prior queues</summary>
 
 ## Cycle ten · When do queue observations suffice for exact prices?
 
@@ -1469,6 +1487,8 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+</details>
 
 </details>
 

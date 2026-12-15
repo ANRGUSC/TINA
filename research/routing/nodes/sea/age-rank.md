@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["oracle-age-census", "proof-age-structure"]
-enables: ["proof-age-payoff"]
+enables: ["proof-age-payoff", "causeway-age"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/AgeRank.lean", "theorems": ["Routing.AgeRank.attains", "Routing.AgeRank.upper", "Routing.AgeRank.unitStep", "Routing.AgeRank.modular_of_noPair", "Routing.AgeRank.modular_of_common", "Routing.AgeRank.extremes_of_modular", "Routing.AgeRank.extend_optimum", "Routing.AgeRank.common_iff_extremes", "Routing.AgeRank.common_iff_modular", "Routing.AgeRank.noPair_of_free", "Routing.AgeRank.free_iff_noPair", "Routing.AgeRank.free_iff_extremes", "Routing.AgeRank.held_le_live", "Routing.AgeRank.zeroLoss_iff_free", "Routing.AgeRank.zeroLoss_iff_noPair", "Routing.AgeRank.zeroLoss_iff_extremes", "Routing.AgeRank.strictLoss_iff_witness", "Routing.AgeRank.subset_rank"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H82"]
@@ -71,4 +71,5 @@ Lean 4.19.0 reports only `propext`, `Classical.choice` and `Quot.sound` for all 
 - Uses [When can one choice serve every completion?](../oracles/age-census.md)
 - Uses [When dated reports determine capacity](../proofs/age-structure.md)
 - Enables [An age–capacity theorem for scheduled networks with finite storage](../proofs/age-payoff.md)
+- Enables [When do two stale reports cost a delivery?](../../causeways/age.md)
 - [Research index](../../INDEX.md)

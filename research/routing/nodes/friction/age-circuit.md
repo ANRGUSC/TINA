@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-multi-mixed"]
-enables: ["oracle-age-census"]
+enables: ["oracle-age-census", "causeway-age"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_census.py", "command": "python scripts/experiments/age_census.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -56,4 +56,5 @@ The [exact calculation](../../scripts/experiments/age_census.py) checks 49 indep
 
 - Uses [Which delays actually cost throughput?](../proofs/multi-mixed.md)
 - Enables [When can one choice serve every completion?](../oracles/age-census.md)
+- Enables [When do two stale reports cost a delivery?](../../causeways/age.md)
 - [Research index](../../INDEX.md)

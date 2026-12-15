@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-multi-mixed", "friction-age-circuit"]
-enables: ["proof-age-structure", "sea-age-rank", "proof-age-refresh", "oracle-age-robust"]
+enables: ["proof-age-structure", "sea-age-rank", "proof-age-refresh", "oracle-age-robust", "causeway-age"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_census.py", "command": "python scripts/experiments/age_census.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -97,4 +97,5 @@ The optional file has one JSON line per representative. Omit the `.gz` suffix fo
 - Enables [Four ranks witness a strict information loss](../sea/age-rank.md)
 - Enables [Which reports should be refreshed?](../proofs/age-refresh.md)
 - Enables [Which comparisons survive paid signalling, receipts and short runs?](age-robust.md)
+- Enables [When do two stale reports cost a delivery?](../../causeways/age.md)
 - [Research index](../../INDEX.md)

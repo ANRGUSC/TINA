@@ -4,6 +4,7 @@
 
 ## Verified
 
+- **Start here** · [When do two stale reports cost a delivery?](causeways/age.md)
 - **Start here** · [Can an unchanged queue hide a reason to switch relays?](causeways/return.md)
 - **Start here** · [Can a retry on one route save attempts on a different route?](causeways/multi.md)
 - **Start here** · [Why the best use of a spare relay changes at ten slots](causeways/spare.md)
@@ -14,6 +15,7 @@
 - **Start here** · [When can a local sender lose more often and still deliver more?](causeways/rare.md)
 - **Start here** · [When does backpressure win on both metrics?](causeways/routing.md)
 - [Five paired traces](anchors/ANCHORS.md)
+- [A conflict, a silent entrance and a masked change](anchors/age.md)
 - [Five mixed-age routing examples](anchors/controller.md)
 - [What survives a third relay epoch?](anchors/epochs.md)
 - [Five finite queue graphs](anchors/graphs.md)

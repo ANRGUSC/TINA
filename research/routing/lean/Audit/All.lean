@@ -1672,6 +1672,10 @@ import Routing
 #print axioms Routing.SpareSilent.telescope
 #print axioms Routing.SpareSilent.stagger
 #print axioms Routing.SpareSilent.finite
+#print axioms Routing.AgeExample.gain
+#print axioms Routing.AgeExample.no_common
+#print axioms Routing.AgeExample.dependent
+#print axioms Routing.AgeExample.series_joint
 #print axioms Routing.Burst.hits
 #print axioms Routing.Burst.bad
 #print axioms Routing.Burst.last_copy

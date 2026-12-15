@@ -218,6 +218,7 @@
 - [A finite price certificate for hidden redraws](nodes/sea/spare-drift.md)
 - [Which measurements can influence this command?](nodes/sea/telemetry.md)
 - [How much a held controller loses when a mask is redrawn](nodes/sea/three.md)
+- [The local radio and the two forwarding rules](nodes/sea/tree-model.md)
 
 ## Refuted
 

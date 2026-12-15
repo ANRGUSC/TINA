@@ -6,9 +6,9 @@ track: "hybrid"
 status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-14"
-updated: "2026-12-14"
+updated: "2026-12-16"
 depends_on: ["direct-bypass"]
-enables: ["hybrid-recovery", "hybrid-network"]
+enables: ["hybrid-recovery", "hybrid-network", "sea-tree-model"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/Estimator.lean", "theorems": ["Routing.Estimator.consistent", "Routing.Estimator.pressure_trace", "Routing.Estimator.tree_trace", "Routing.Estimator.live_feedback", "Routing.Estimator.remove_margin"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: []
@@ -56,4 +56,5 @@ or timer sequence has been inferred from those parameters.
 - Uses [A route change has to beat the next admission](../direct/first-hit.md)
 - Enables [What wakes a held queue after interference clears?](recovery.md)
 - Enables [A paired diamond simulation with feedback on both sides](network.md)
+- Enables [The local radio and the two forwarding rules](../sea/tree-model.md)
 - [Research index](../../INDEX.md)

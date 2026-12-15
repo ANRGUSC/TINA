@@ -6,9 +6,9 @@ track: "hybrid"
 status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-14"
-updated: "2026-12-14"
+updated: "2026-12-16"
 depends_on: ["proof-storage", "proof-feedback", "hybrid-estimator", "proof-order", "hybrid-recovery"]
-enables: ["proof-work", "open-attribution"]
+enables: ["proof-work", "open-attribution", "sea-tree-model"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/network.py", "command": "python scripts/experiments/network.py --check", "last_exit_code": 0}]}
 extension_hooks: []
@@ -108,4 +108,5 @@ energy. No inference from 12 paired schedules establishes a field probability.
 - Uses [What wakes a held queue after interference clears?](recovery.md)
 - Enables [Why a lower attempt ratio can coexist with more failures](../proofs/attempts.md)
 - Enables [Which mechanism explains the field advantage?](../friction/attribution.md)
+- Enables [The local radio and the two forwarding rules](../sea/tree-model.md)
 - [Research index](../../INDEX.md)

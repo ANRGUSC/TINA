@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["causeway-age", "proof-age-joint", "proof-age-mask", "proof-age-refresh", "proof-age-transfer", "oracle-age-robust", "oracle-age-literature", "friction-age-history", "friction-age-mask", "friction-age-product"]
-enables: []
+enables: ["sea-tree-model"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_census.py", "command": "python scripts/experiments/age_census.py", "last_exit_code": 0}, {"path": "scripts/experiments/age_series.py", "command": "python scripts/experiments/age_series.py", "last_exit_code": 0}, {"path": "scripts/experiments/age_mask.py", "command": "python scripts/experiments/age_mask.py", "last_exit_code": 0}, {"path": "scripts/experiments/age_joint.py", "command": "python scripts/experiments/age_joint.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -52,4 +52,5 @@ The [rank-independent price claim](../friction/age-mask.md) concerns a sender se
 - Uses [The complete-history optimum is convex in the deterministic survival factors](../friction/age-history.md)
 - Uses [A live mask saves at most a constant divided by the delivery floor](../friction/age-mask.md)
 - Uses [Independent fresh links always give a product of path posteriors](../friction/age-product.md)
+- Enables [The local radio and the two forwarding rules](../sea/tree-model.md)
 - [Research index](../../INDEX.md)

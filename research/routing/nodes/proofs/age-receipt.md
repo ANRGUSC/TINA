@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-payoff", "proof-age-series", "oracle-age-robust", "sea-age-cycles"]
-enables: ["proof-age-scale", "proof-age-joint"]
+enables: ["proof-age-scale", "proof-age-joint", "sea-tree-model"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_receipt.py", "command": "python scripts/experiments/age_receipt.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -98,4 +98,5 @@ Run [age_receipt.py](../../scripts/experiments/age_receipt.py) with Python 3. It
 - Uses [One cycle controls all finite horizons](../sea/age-cycles.md)
 - Enables [Growing the route pool changes the delay threshold and the cost of using it](age-scale.md)
 - Enables [One queue policy beats both held optima below a mean redraw interval](age-joint.md)
+- Enables [The local radio and the two forwarding rules](../sea/tree-model.md)
 - [Research index](../../INDEX.md)

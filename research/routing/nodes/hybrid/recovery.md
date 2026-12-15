@@ -6,9 +6,9 @@ track: "hybrid"
 status: "verified"
 branch_budget_remaining: 2
 created: "2026-12-14"
-updated: "2026-12-14"
+updated: "2026-12-16"
 depends_on: ["hybrid-estimator", "sea-information", "proof-storage"]
-enables: ["causeway-routing", "hybrid-network", "proof-work", "open-attribution", "anchor-graphs", "proof-cycles", "proof-interruptions"]
+enables: ["causeway-routing", "hybrid-network", "proof-work", "open-attribution", "anchor-graphs", "proof-cycles", "proof-interruptions", "sea-tree-model"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Hybrid/Recovery.lean", "theorems": ["Routing.Estimator.hold_forever", "Routing.Estimator.sampled_bounds", "Routing.Estimator.eventual_eligibility", "Routing.Estimator.residue"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/estimator.py", "command": "python scripts/experiments/estimator.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -53,4 +53,5 @@ queue implementation by itself.
 - Enables [Five finite queue graphs](../../anchors/graphs.md)
 - Enables [Every warm burst has the same service limit](../proofs/cycles.md)
 - Enables [The gradient returns after arbitrary interruptions](../proofs/interruptions.md)
+- Enables [The local radio and the two forwarding rules](../sea/tree-model.md)
 - [Research index](../../INDEX.md)

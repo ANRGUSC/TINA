@@ -77,6 +77,7 @@
 - [How much can queues reveal on many parallel routes?](nodes/proofs/age-many.md)
 - [What a live mask saves over queues](nodes/proofs/age-mask.md)
 - [An age–capacity theorem for scheduled networks with finite storage](nodes/proofs/age-payoff.md)
+- [Delayed departure counts cap the effective age of every report](nodes/proofs/age-receipt.md)
 - [Which reports should be refreshed?](nodes/proofs/age-refresh.md)
 - [When do link ages combine along a route?](nodes/proofs/age-series.md)
 - [When dated reports determine capacity](nodes/proofs/age-structure.md)

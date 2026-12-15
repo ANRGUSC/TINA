@@ -273,10 +273,12 @@ def ttsp():
 def main():
     for u, v in product((F(1, 3), HALF, F(3, 4)), repeat=2):
         occupancy(u, v)
+    live = F(sum(int(x & 3 == 3 or x & 12 == 12) for x in range(16)), 16)
+    assert live == F(7, 16)
     assert occupancy(HALF, HALF) == F(25, 72)
     print(json.dumps(dict(
         sweep_trials=sweep_tests(), exact_horizons=check_fixed(),
-        held_mixed=mixed_age(), queue_only=occupancy(HALF, HALF),
+        held_mixed=mixed_age(), live=live, queue_only=occupancy(HALF, HALF),
         shared_relay=shared_relay(), series_parallel=ttsp()),
         indent=2, default=str, sort_keys=True))
 

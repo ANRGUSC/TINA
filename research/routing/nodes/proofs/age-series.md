@@ -8,7 +8,7 @@ branch_budget_remaining: 1
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-payoff", "proof-matching-queue", "proof-age-structure"]
-enables: ["friction-age-product", "proof-age-many", "proof-age-refresh", "proof-age-mask", "oracle-age-robust"]
+enables: ["friction-age-product", "proof-age-many", "proof-age-refresh", "proof-age-mask", "oracle-age-robust", "proof-age-receipt"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_series.py", "command": "python scripts/experiments/age_series.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -183,4 +183,5 @@ Run [age_series.py](../../scripts/experiments/age_series.py) with Python. It che
 - Enables [Which reports should be refreshed?](age-refresh.md)
 - Enables [What a live mask saves over queues](age-mask.md)
 - Enables [Which comparisons survive paid signalling, receipts and short runs?](../oracles/age-robust.md)
+- Enables [Delayed departure counts cap the effective age of every report](age-receipt.md)
 - [Research index](../../INDEX.md)

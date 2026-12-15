@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-payoff", "proof-age-mask", "proof-age-series", "proof-age-refresh", "proof-age-many", "proof-age-transfer", "oracle-age-census"]
-enables: []
+enables: ["proof-age-receipt"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_robust.py", "command": "python scripts/experiments/age_robust.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -141,4 +141,5 @@ For each action sum immediate rewards and continuation maxima over its observati
 - Uses [How much can queues reveal on many parallel routes?](../proofs/age-many.md)
 - Uses [How much does a wrong live probability cost?](../proofs/age-transfer.md)
 - Uses [When can one choice serve every completion?](age-census.md)
+- Enables [Delayed departure counts cap the effective age of every report](../proofs/age-receipt.md)
 - [Research index](../../INDEX.md)

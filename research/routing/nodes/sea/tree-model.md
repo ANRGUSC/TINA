@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["hybrid-estimator", "hybrid-recovery", "hybrid-network", "proof-age-receipt", "oracle-age-audit"]
-enables: ["anchor-tree", "oracle-tree-literature", "proof-tree-ack"]
+enables: ["anchor-tree", "oracle-tree-literature", "proof-tree-ack", "proof-tree-depth"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_kernel.py", "command": "python scripts/experiments/tree_kernel.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -76,4 +76,5 @@ The original channel tape, ordered turns, ACK before admission, queue penalty an
 - Enables [Five checks on a collection tree](../../anchors/tree.md)
 - Enables [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
 - Enables [The value of delayed path receipts on independent link clocks](../proofs/tree-ack.md)
+- Enables [How long a route change takes to reach a fork](../proofs/tree-depth.md)
 - [Research index](../../INDEX.md)

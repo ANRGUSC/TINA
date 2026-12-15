@@ -1,21 +1,21 @@
 {
-  "cycle": 6,
+  "cycle": 7,
   "state": "S9",
   "as_of": "2026-12-15",
   "repository": "ANRGUSC/TINA",
-  "base": "b97596f06dad67b01eadb407441f2ca2b6496d16",
+  "base": "5756573cdf75c700da08088a617b7c75f0518f1a",
   "branch": "research/finite-queue-routing",
-  "reviewed_commit": "c08e9cebc07da601fd7144830a51edfcc2bb72ac",
-  "reviewed_tree": "1e66cee925541e29612db14c92a695294a610d63",
-  "causeway": "causeways/rate.md",
-  "prior_causeway": "causeways/rare.md",
+  "reviewed_commit": "313e201b669f23854acc6ac38b0960cbd726658f",
+  "reviewed_tree": "2b89c1b4def04be40e3a25a2e6718cecb186582c",
+  "causeway": "causeways/spare.md",
+  "prior_causeway": "causeways/rate.md",
   "verification": ".rising-sea/verification.json",
   "replay": "python3 scripts/verify.py --clean",
   "open_proof_gaps": [],
   "active_branches": [],
   "paused_at_cycle_boundary": true,
   "resume_at": "S0",
-  "resume_with": "spare-relay-price",
+  "resume_with": "coupled-circuit-price",
   "rubric": [
     "unification",
     "blocker_removal",
@@ -26,7 +26,7 @@
   "frontier": [
     {
       "rank": 1,
-      "id": "spare-relay-price",
+      "id": "coupled-circuit-price",
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "components": [
@@ -37,16 +37,16 @@
       ],
       "score": 14,
       "depends_on": [
-        "proof-matching-queue",
-        "proof-matching-held",
-        "hybrid-idle",
-        "proof-queue-rate"
+        "proof-spare-circuits",
+        "proof-spare-side",
+        "proof-spare-biased",
+        "proof-spare-frontier"
       ],
       "status": "open"
     },
     {
       "rank": 2,
-      "id": "aged-matching-crossing",
+      "id": "multiple-spare-price",
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "components": [
@@ -57,17 +57,15 @@
       ],
       "score": 13,
       "depends_on": [
-        "proof-aged-graph",
-        "proof-matching-held",
-        "proof-matching-queue",
-        "proof-price-cross",
-        "proof-joint-graph"
+        "proof-spare-circuits",
+        "proof-spare-frontier",
+        "proof-matching-queue"
       ],
       "status": "open"
     },
     {
       "rank": 3,
-      "id": "correlated-matching-price",
+      "id": "held-reservation-limit",
       "next_state": "S1",
       "branch_budget_remaining": 3,
       "components": [
@@ -78,36 +76,17 @@
       ],
       "score": 13,
       "depends_on": [
-        "proof-matching-queue",
+        "proof-spare-held",
+        "proof-aged-graph",
         "proof-matching-held",
-        "proof-rate-frozen",
-        "proof-queue-rate"
+        "proof-spare-plateau",
+        "proof-spare-joint"
       ],
       "status": "open"
     },
     {
       "rank": 4,
-      "id": "finite-scale-idle",
-      "next_state": "S1",
-      "branch_budget_remaining": 2,
-      "components": [
-        5,
-        5,
-        4,
-        2
-      ],
-      "score": 12,
-      "depends_on": [
-        "hybrid-idle",
-        "proof-queue-rate",
-        "proof-held-rate",
-        "proof-price-cross"
-      ],
-      "status": "open"
-    },
-    {
-      "rank": 5,
-      "id": "delivery-slack-price",
+      "id": "finite-recovery-saving",
       "next_state": "SD",
       "branch_budget_remaining": 2,
       "components": [
@@ -118,16 +97,15 @@
       ],
       "score": 12,
       "depends_on": [
-        "proof-held-rate",
-        "proof-rate-frontier",
-        "sea-rate-general",
-        "proof-rate-frozen"
+        "proof-spare-frontier",
+        "proof-matching-queue",
+        "proof-rate-frontier"
       ],
       "status": "open"
     },
     {
-      "rank": 6,
-      "id": "slow-price-plateau",
+      "rank": 5,
+      "id": "three-label-correlation",
       "next_state": "S1",
       "branch_budget_remaining": 2,
       "components": [
@@ -138,10 +116,28 @@
       ],
       "score": 12,
       "depends_on": [
-        "proof-slow-limit",
-        "proof-slow-short",
-        "proof-held-rate",
-        "proof-aged-graph"
+        "proof-spare-corr",
+        "proof-queue-rate",
+        "proof-matching-queue"
+      ],
+      "status": "open"
+    },
+    {
+      "rank": 6,
+      "id": "spare-source-floors",
+      "next_state": "S1",
+      "branch_budget_remaining": 2,
+      "components": [
+        5,
+        4,
+        5,
+        2
+      ],
+      "score": 12,
+      "depends_on": [
+        "proof-spare-frontier",
+        "proof-spare-circuits",
+        "proof-matching-queue"
       ],
       "status": "open"
     },
@@ -197,6 +193,11 @@
       "status": "verified",
       "branch_budget_remaining": 3
     },
+    "anchor-spare": {
+      "path": "anchors/spare.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
     "audit-controller": {
       "path": "nodes/oracles/controller-audit.md",
       "status": "verified",
@@ -234,6 +235,11 @@
     },
     "causeway-routing": {
       "path": "causeways/routing.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
+    "causeway-spare": {
+      "path": "causeways/spare.md",
       "status": "verified",
       "branch_budget_remaining": null
     },
@@ -292,6 +298,11 @@
       "status": "verified",
       "branch_budget_remaining": 2
     },
+    "friction-spare": {
+      "path": "nodes/friction/spare.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
     "hybrid-bracket": {
       "path": "nodes/hybrid/bracket.md",
       "status": "verified",
@@ -331,6 +342,11 @@
       "path": "nodes/hybrid/recovery.md",
       "status": "verified",
       "branch_budget_remaining": 2
+    },
+    "hybrid-spare-silent": {
+      "path": "nodes/hybrid/spare-silent.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
     },
     "hybrid-standby": {
       "path": "nodes/hybrid/standby.md",
@@ -426,6 +442,21 @@
       "path": "nodes/oracles/search.md",
       "status": "verified",
       "branch_budget_remaining": 2
+    },
+    "oracle-spare": {
+      "path": "nodes/oracles/spare.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "oracle-spare-audit": {
+      "path": "nodes/oracles/spare-audit.md",
+      "status": "verified",
+      "branch_budget_remaining": null
+    },
+    "oracle-spare-policy": {
+      "path": "nodes/oracles/spare-policy.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
     },
     "proof-ack": {
       "path": "nodes/proofs/ack.md",
@@ -782,6 +813,61 @@
       "status": "verified",
       "branch_budget_remaining": 3
     },
+    "proof-spare-biased": {
+      "path": "nodes/proofs/spare-biased.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-spare-circuits": {
+      "path": "nodes/proofs/spare-circuits.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-spare-corr": {
+      "path": "nodes/proofs/spare-corr.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-spare-count": {
+      "path": "nodes/proofs/spare-count.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-spare-demo": {
+      "path": "nodes/proofs/spare-demo.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-spare-frontier": {
+      "path": "nodes/proofs/spare-frontier.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-spare-held": {
+      "path": "nodes/proofs/spare-held.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-spare-hidden": {
+      "path": "nodes/proofs/spare-hidden.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-spare-joint": {
+      "path": "nodes/proofs/spare-joint.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-spare-plateau": {
+      "path": "nodes/proofs/spare-plateau.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "proof-spare-side": {
+      "path": "nodes/proofs/spare-side.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
     "proof-stability": {
       "path": "nodes/proofs/stability.md",
       "status": "verified",
@@ -931,6 +1017,16 @@
       "path": "nodes/sea/renewal-flags.md",
       "status": "verified",
       "branch_budget_remaining": 2
+    },
+    "sea-spare-allocation": {
+      "path": "nodes/sea/spare-allocation.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
+    },
+    "sea-spare-drift": {
+      "path": "nodes/sea/spare-drift.md",
+      "status": "verified",
+      "branch_budget_remaining": 3
     },
     "sea-telemetry": {
       "path": "nodes/sea/telemetry.md",

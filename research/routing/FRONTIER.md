@@ -1,6 +1,169 @@
 # Next research questions
 
-[Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
+[Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json) · [Earlier queues](#archived-priorities)
+
+## Cycle eight · How much is a shared observation worth?
+
+Score unification, blocker removal and falsifiability from 1 to 5,
+then subtract redundancy on the same scale. Admission starts at 11.
+The budget counts revisions to the abstraction. S1 starts with a
+structural argument and SD with a direct calculation.
+
+| Rank | Question | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | When two groups of sources compete for their own spare relays, how much does sharing queue observations save? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | On a complete graph with two spare relays, when should the sender try the second spare? | 5+5+4−1 = 13 | S1 | 3 |
+| 3 | At what report delay does reserving a source stop attaining the minimum price, and what replaces it? | 5+4+5−1 = 13 | S1 | 3 |
+| 4 | How long must a finite run last for the ten-slot saving to survive startup and terminal recovery? | 5+4+5−2 = 12 | SD | 2 |
+| 5 | For three correlated fair exits, when is a favorable third observation enough to bring the price below three? | 5+5+4−2 = 12 | S1 | 2 |
+| 6 | When do individual source guarantees change the price on graphs with the same matchable relay sets? | 5+4+5−2 = 12 | S1 | 2 |
+| 7 | At fixed persistence, does the limiting queue cost above half rate have a single linear segment in attempts per offer? | 5+4+4−2 = 11 | SD | 2 |
+
+### Decisive tests
+
+For the graph questions, start with the [one-spare model](causeways/spare.md).
+Use free matching changes, idle sources allowed and mandatory retries.
+Unless specified, use independent fair exit bits on a common redraw,
+$r\to0$ and $Er\to\infty$. Write $y$ for expected deliveries per slot,
+$t$ for attempts per slot and $f=t-2y$, counting terminal recovery.
+
+1. **Two circuits on one clock.** Take two disjoint copies of $K_{2,3}$,
+   ten slots per epoch and one controller. Maximize the total
+   $(63/50)y-f$. By the [partial alarm calculation](nodes/proofs/spare-side.md),
+   the sum of the isolated optima is $67/128$. Test the narrower bracket
+   $$
+   \frac{4191}{8000}\ \le\ \sup_\pi\left(\frac{63}{50}y-f\right)
+   \ \le\ \frac{131}{250}.
+   $$
+   The upper target grants both groups a redraw flag after each opener.
+   For the lower target run the one-failure trigger in each group.
+   Let each group see whether two predetermined tests in the other
+   opener reproduce their old outcomes. Choose the two labels from
+   known outcomes before the fresh bits arrive. Conditional on that
+   choice a redraw is missed with probability $1/4$. Check the two
+   policies jointly, including the case when both openings look
+   unchanged. Recover the upper target when flags are supplied and
+   the isolated value with separate independent redraw clocks.
+
+   Can a third automatic retry in an all-resident opener improve
+   the lower target? Enumerate both groups' tested and failed counts
+   jointly. For a converse, charge a missed test against the information
+   it could have supplied to the other group. Include idling and
+   history-dependent decisions. A policy improving the lower target
+   must give a strict limiting gap after all retries are counted.
+
+2. **Two spares in one group.** Test $K_{2,4}$ at $b=3,9,10,17,18$.
+   The fixed matching gives $y=1$. Three labels suffice for $11/8$
+   and four for $13/8$. On $[1,11/8]$ compare the best
+   [three-label policy](nodes/proofs/spare-frontier.md) with all
+   four-label policies. Above $11/8$ try the line to full search,
+   which tests until two exits work or all four are known. Certify
+   its endpoint cost separately. A strict gain at $5/4$ or $3/2$
+   would locate a rate where the policy needs revision. Price the
+   decision to stop after the third distinct test, including returns
+   to a previously working fourth exit. Compare against question 1
+   to separate the effect of sharing a source from sharing a clock.
+
+3. **A binding reservation.** Keep $K_{2,3}$, $b=3$, floor $5/4$
+   and common integer report age $a$ with $ar\to\alpha$.
+   The [held policy](nodes/proofs/spare-held.md) in the [matching model](nodes/proofs/matching-held.md) attains its lower
+   bound through $\alpha=1/8$. Determine the largest such interval.
+   Put $\beta=(1+e^{-\alpha})/2$. Using only reported-live relays
+   gives at most $11\beta/8$ deliveries per slot in the limit.
+   Thus for $\alpha>\log(11/9)$ some reported-dead selections are
+   necessary, even though [capacity](nodes/proofs/aged-graph.md)
+   exceeds the floor through $\alpha<\log(3/2)$.
+
+   Test $\alpha=1/6,1/4,1/3$ using $a=\lceil\alpha/r\rceil$.
+   Compare shorter reservations, early releases when a competing
+   live report appears, and selections on dead reports. Track the
+   time since last use of each relay. Prove upper and lower price
+   bounds with explicit errors at these integer ages. Separate a
+   failure of one rule from a strict gap for every admissible rule.
+
+4. **Finite recovery.** On $K_{2,3}$ set $r=1/n$, $E=n^2$ and
+   require the actual mean rate $5/4$ at both $b=9$ and $b=10$.
+   The limiting difference in attempts per delivery is
+   $107/35-1083/355=16/2485$. Give an explicit $N$ such that for
+   every $n\ge N$ a legal ten-slot policy beats every nine-slot policy.
+   Bound the transient loss before the first redraw and include the
+   final drain in both counts. Adjust the initial policy mixture to
+   hit the finite floor. Check the signs of both errors against
+   [finite supporting prices](nodes/proofs/rate-frontier.md) on
+   short histories. The case $r=c/E$ has a bounded expected number
+   of redraws and remains a separate question in the archive.
+
+5. **The unresolved interpolation.** Mix independent fair bits with
+   weight $1-\theta$ and the [three-relay law](nodes/proofs/queue-rate.md)
+   of weights $(1,5,5,5,5,5,5,1)/32$ with weight $\theta$.
+   After two failures the third exit works with probability
+   $(4+\theta)/(8-2\theta)$. The [posterior cutoff](nodes/proofs/spare-corr.md)
+   rules out savings through rate one when $\theta\le4/(2b+1)$.
+   Is the reverse strict inequality sufficient at floors $1/2$ and
+   $1$? Test $b=2,3,5$ on both sides of the cutoff. A failed third
+   probe creates a compulsory future test. Price it even when the
+   first two exits later work. Use the six nonconstant masks as a
+   control where the third exit after two failures is certain to work.
+
+6. **Source guarantees.** Compare $K_{2,3}$ with neighborhoods
+   $AB,BC$. The [relay sets](nodes/proofs/spare-circuits.md) agree.
+   At $b=9,10$ require source floors $(3/4,1/2)$, then $(5/8,5/8)$.
+   Both pairs total $5/4$. Test whether the aggregate minimum can
+   still be achieved by choosing a covering assignment after each
+   queue observation. Include the source identity of packets that
+   remain in failed relays. Compare the attainable assignments with
+   the [weighted matching bounds](nodes/proofs/matching-queue.md)
+   and give a separating weight vector for any claimed strict loss.
+
+7. **Fixed persistence.** Retain the original queue menu and take
+   $p=1/2,17/20,63/64$ at feasible floors above $1/2$. Compare
+   mixtures of the [one-lane policy](nodes/proofs/fixed-rate.md)
+   and the cheapest delivery maximizer with the [finite error
+   bounds](nodes/proofs/sharp-fixed.md). A third policy below their
+   line must retain a certified gap as the horizon grows. Use the
+   [short-history oracle](nodes/oracles/rate.md) for candidates.
+
+## What the seventh cycle resolved
+
+* **One spare.** The [complete price curve](nodes/proofs/spare-frontier.md)
+  and [biased observations](nodes/proofs/spare-biased.md) give the global
+  optimum at a limiting total floor on every one-spare graph with
+  independent common-$s$ exits. The [graph reduction](nodes/proofs/spare-circuits.md)
+  identifies the circuit of $d$ labels that can each be left out of
+  a maximum matching. The line from the fixed matching to full search
+  is optimal exactly through $b\le1+s^{-d}$. Beyond the break, the
+  [calculator](scripts/experiments/spare_frontier.py) gives the
+  thresholds and one initial mixing coin. On $K_{2,3}$ at $5/4$,
+  the nine-slot price is $107/35$ and the ten-slot price is $1083/355$.
+* **Observations from fixed lanes.** Each [fair fixed lane](nodes/proofs/spare-side.md)
+  halves the probability that a redraw goes undetected by those lanes.
+  One such lane improves the ten-slot circuit support in question 1
+  by $63/416000$. With biased bits the value depends on the observed
+  auxiliary mask.
+* **Delayed reports.** At $b=3$ and floor $5/4$ the [price crossing](nodes/proofs/spare-held.md)
+  is unique while both controllers are feasible in the interior.
+  The held controller is cheaper below the root of
+  $101e^\alpha+35\alpha=109$, approximately $0.057569$.
+  The exact held price through $1/8$ and a lower bound beyond suffice
+  for this comparison. The [simultaneous threshold](nodes/proofs/spare-joint.md)
+  is about $0.074492$. On arbitrary graphs the [low-floor theorem](nodes/proofs/spare-plateau.md)
+  gives the exact entire price curve in the common age and a finite
+  threshold beyond which reports save no transmissions.
+* **Correlation.** For two jointly matchable fair exits at floor $1/2$,
+  [savings below three](nodes/proofs/spare-corr.md) occur exactly for
+  $|\rho|>1/b$. Three exits can save even when every pair fails that
+  test. The six nonconstant masks at $b=2$ cost $38/13$ at floor one.
+  The simultaneous live-or-dead law has an exact two-segment cost curve.
+
+## Archived priorities
+
+The [previous shortlist](#cycle-seven-working-queue) and earlier queues
+are preserved below. Items 4–7 from cycle seven remain open. Item 7
+also appears in the active queue, and question 5 above carries the
+unresolved part of that cycle's correlation test.
+
+<details>
+<summary>Seventh-cycle shortlist and earlier research queues</summary>
 
 ## Cycle seven working queue
 
@@ -792,6 +955,8 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+</details>
 
 </details>
 

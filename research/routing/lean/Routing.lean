@@ -119,5 +119,6 @@ import Causeway.Recovery
 import Causeway.RemoteCut
 import Causeway.Separation
 import Causeway.Spare
+import Causeway.SpareJoint
 import Causeway.SparePrice
 import Causeway.Storage

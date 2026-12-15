@@ -1625,6 +1625,16 @@ import Routing
 #print axioms Routing.Spare.blocks
 #print axioms Routing.Spare.feasible
 #print axioms Routing.Spare.both
+#print axioms Routing.SpareJoint.signed
+#print axioms Routing.SpareJoint.sign
+#print axioms Routing.SpareJoint.expansion
+#print axioms Routing.SpareJoint.increasing
+#print axioms Routing.SpareJoint.late
+#print axioms Routing.SpareJoint.chord
+#print axioms Routing.SpareJoint.choice
+#print axioms Routing.SpareJoint.saving
+#print axioms Routing.SpareJoint.necessary
+#print axioms Routing.SpareJoint.threshold
 #print axioms Routing.SparePrice.bounded
 #print axioms Routing.SparePrice.probe
 #print axioms Routing.SparePrice.batch

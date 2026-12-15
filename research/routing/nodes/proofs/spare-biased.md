@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-frontier", "proof-spare-side", "sea-spare-allocation", "proof-spare-circuits", "hybrid-spare-silent"]
-enables: ["oracle-spare-policy", "causeway-spare"]
+enables: ["oracle-spare-policy", "causeway-spare", "proof-spare-joint"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/spare_frontier.py", "command": "python scripts/experiments/spare_frontier.py", "last_exit_code": 0}]}
 extension_hooks: ["H68"]
@@ -101,4 +101,5 @@ In order of increasing required rate the intermediate cutoff vectors are $(1,0,0
 - Uses [A hidden redraw can force the last test](../hybrid/spare-silent.md)
 - Enables [Replaying the queue schedules on labelled relays](../oracles/spare-policy.md)
 - Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
+- Enables [When one queue policy beats every eligible held policy on both measures](spare-joint.md)
 - [Research index](../../INDEX.md)

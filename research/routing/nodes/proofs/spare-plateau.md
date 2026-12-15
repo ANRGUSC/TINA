@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-held", "proof-aged-graph", "proof-matching-held", "proof-spare-circuits"]
-enables: ["causeway-spare"]
+enables: ["causeway-spare", "proof-spare-joint"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SparePlateau.lean", "theorems": ["Routing.SparePlateau.increments", "Routing.SparePlateau.strongDiff", "Routing.SparePlateau.strongProbe", "Routing.SparePlateau.step", "Routing.SparePlateau.tight", "Routing.SparePlateau.telescope", "Routing.SparePlateau.determinant", "Routing.SparePlateau.scale", "Routing.SparePlateau.combine", "Routing.SparePlateau.premium", "Routing.SparePlateau.plateau", "Routing.SparePlateau.fixed", "Routing.SparePlateau.reservations", "Routing.SparePlateau.rank"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/spare_plateau.py", "command": "python scripts/experiments/spare_plateau.py", "last_exit_code": 0}]}
 extension_hooks: ["H70"]
@@ -198,4 +198,5 @@ grouped by gaps and mask.
 - Uses [The full cost and delivery boundary for a held matching on any bipartite graph](matching-held.md)
 - Uses [One spare on a graph](spare-circuits.md)
 - Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
+- Enables [When one queue policy beats every eligible held policy on both measures](spare-joint.md)
 - [Research index](../../INDEX.md)

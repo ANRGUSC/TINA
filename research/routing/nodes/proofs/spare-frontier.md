@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-side", "proof-spare-demo", "proof-spare-count", "hybrid-spare-silent", "oracle-spare"]
-enables: ["proof-spare-held", "proof-spare-biased", "proof-spare-hidden", "causeway-spare"]
+enables: ["proof-spare-held", "proof-spare-biased", "proof-spare-hidden", "causeway-spare", "proof-spare-joint"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/spare_frontier.py", "command": "python scripts/experiments/spare_frontier.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -91,4 +91,5 @@ python scripts/experiments/spare_frontier.py --graph 3 6 --slots 10 --floor 5/4
 - Enables [Exact price on every bipartite graph with one spare relay](spare-biased.md)
 - Enables [Ten slots without a redraw announcement](spare-hidden.md)
 - Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
+- Enables [When one queue policy beats every eligible held policy on both measures](spare-joint.md)
 - [Research index](../../INDEX.md)

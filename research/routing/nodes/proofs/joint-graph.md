@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-queue", "proof-matching-held", "proof-aged-graph", "proof-queue-rate"]
-enables: ["causeway-rate", "oracle-rate-audit", "anchor-spare"]
+enables: ["causeway-rate", "oracle-rate-audit", "anchor-spare", "proof-spare-joint"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/Spare.lean", "theorems": ["Routing.Spare.retention", "Routing.Spare.blocks", "Routing.Spare.feasible", "Routing.Spare.both"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/aged_graph.py", "command": "python scripts/experiments/aged_graph.py", "last_exit_code": 0}, {"path": "scripts/experiments/matching_queue.py", "command": "python scripts/experiments/matching_queue.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -201,4 +201,5 @@ imposing the floor on the means.
 - Enables [The price of a delivery guarantee](../../causeways/rate.md)
 - Enables [Replaying the delivery-floor and graph results](../oracles/rate-audit.md)
 - Enables [When does a first-slot wait save attempts?](../../anchors/spare.md)
+- Enables [When one queue policy beats every eligible held policy on both measures](spare-joint.md)
 - [Research index](../../INDEX.md)

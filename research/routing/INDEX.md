@@ -138,6 +138,7 @@
 - [Exact delivery and transmission cost on a circuit with one spare relay](nodes/proofs/spare-frontier.md)
 - [A short reservation gives the exact price crossing for one spare relay](nodes/proofs/spare-held.md)
 - [Ten slots without a redraw announcement](nodes/proofs/spare-hidden.md)
+- [When one queue policy beats every eligible held policy on both measures](nodes/proofs/spare-joint.md)
 - [At a finite report age, stale information stops saving transmissions](nodes/proofs/spare-plateau.md)
 - [What a fixed relay tells the competing sources](nodes/proofs/spare-side.md)
 - [How the five redraw checks connect to packet transitions](nodes/proofs/special.md)

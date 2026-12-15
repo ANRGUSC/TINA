@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-matching-queue", "proof-joint-graph"]
-enables: ["proof-spare-circuits", "sea-spare-drift"]
+enables: ["proof-spare-circuits", "sea-spare-drift", "proof-spare-count"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/spare_anchors.py", "command": "python anchors/scripts/spare_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -151,4 +151,5 @@ an error on a mismatch.
 - Uses [One spare relay gives simultaneous improvements at large report ages](../nodes/proofs/joint-graph.md)
 - Enables [One spare on a graph](../nodes/proofs/spare-circuits.md)
 - Enables [A finite price certificate for hidden redraws](../nodes/sea/spare-drift.md)
+- Enables [What a relay test costs when only one label can be spared](../nodes/proofs/spare-count.md)
 - [Research index](../INDEX.md)

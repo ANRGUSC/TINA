@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-spare", "proof-spare-count", "sea-spare-drift"]
-enables: []
+enables: ["friction-spare"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/spare_oracle.py", "command": "python scripts/experiments/spare_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -189,4 +189,5 @@ add 12 supports, 92,332 decision states and 15,648 paired replays.
 - Uses [When does a first-slot wait save attempts?](../../anchors/spare.md)
 - Uses [What a relay test costs when only one label can be spared](../proofs/spare-count.md)
 - Uses [A finite price certificate for hidden redraws](../sea/spare-drift.md)
+- Enables [What does a redraw announcement buy after the first slot?](../friction/spare.md)
 - [Research index](../../INDEX.md)

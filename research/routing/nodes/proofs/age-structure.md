@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-multi-mixed", "proof-matching-held", "oracle-age-census", "oracle-age-literature"]
-enables: ["friction-age-history", "sea-age-rank"]
+enables: ["friction-age-history", "sea-age-rank", "proof-age-payoff"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_structure.py", "command": "python scripts/experiments/age_structure.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -224,4 +224,5 @@ The second command gives $40322/59049$ with full history and $4466/6561$ with th
 - Uses [Which parts of the age and feedback results follow from prior work?](../oracles/age-literature.md)
 - Enables [The complete-history optimum is convex in the deterministic survival factors](../friction/age-history.md)
 - Enables [Four ranks witness a strict information loss](../sea/age-rank.md)
+- Enables [An age–capacity theorem for scheduled networks with finite storage](age-payoff.md)
 - [Research index](../../INDEX.md)

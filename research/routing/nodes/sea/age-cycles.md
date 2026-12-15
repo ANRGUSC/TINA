@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-matching-held"]
-enables: []
+enables: ["proof-age-payoff"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/AgeCycles.lean", "theorems": ["Routing.AgeCycles.join", "Routing.AgeCycles.splitAtVertex", "Routing.AgeCycles.splitAtTime", "Routing.AgeCycles.countDistinct", "Routing.AgeCycles.erase", "Routing.AgeCycles.edgeSum", "Routing.AgeCycles.upper", "Routing.AgeCycles.tightPrefix", "Routing.AgeCycles.copies", "Routing.AgeCycles.lower", "Routing.AgeCycles.closed", "Routing.AgeCycles.bestInt", "Routing.AgeCycles.meanTrans", "Routing.AgeCycles.bestRatio", "Routing.AgeCycles.shortLoop", "Routing.AgeCycles.run", "Routing.AgeCycles.maximum", "Routing.AgeCycles.finiteHorizon"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H83"]
@@ -49,4 +49,5 @@ For a fixed posterior, let a vertex record the state that would occur under each
 ## Connected nodes
 
 - Uses [The full cost and delivery boundary for a held matching on any bipartite graph](../proofs/matching-held.md)
+- Enables [An age–capacity theorem for scheduled networks with finite storage](../proofs/age-payoff.md)
 - [Research index](../../INDEX.md)

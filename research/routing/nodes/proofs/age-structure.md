@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-multi-mixed", "proof-matching-held", "oracle-age-census", "oracle-age-literature"]
-enables: ["friction-age-history", "sea-age-rank", "proof-age-payoff", "proof-age-series", "proof-age-refresh"]
+enables: ["friction-age-history", "sea-age-rank", "proof-age-payoff", "proof-age-series", "proof-age-refresh", "direct-tree-hard"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_structure.py", "command": "python scripts/experiments/age_structure.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -227,4 +227,5 @@ The second command gives $40322/59049$ with full history and $4466/6561$ with th
 - Enables [An age–capacity theorem for scheduled networks with finite storage](age-payoff.md)
 - Enables [When do link ages combine along a route?](age-series.md)
 - Enables [Which reports should be refreshed?](age-refresh.md)
+- Enables [Which stale reports cost throughput under interference?](../direct/tree-hard.md)
 - [Research index](../../INDEX.md)

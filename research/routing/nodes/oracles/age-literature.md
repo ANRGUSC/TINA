@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-multi-mixed", "proof-return-flag"]
-enables: ["proof-age-structure", "proof-age-refresh", "oracle-age-audit", "oracle-tree-literature", "proof-tree-fix", "proof-tree-ack"]
+enables: ["proof-age-structure", "proof-age-refresh", "oracle-age-audit", "oracle-tree-literature", "proof-tree-fix", "proof-tree-ack", "proof-tree-clk"]
 refuted_by: []
 artifacts: {"lean": [], "python": []}
 extension_hooks: []
@@ -125,4 +125,5 @@ The search covered public papers and preprints indexed by the web and arXiv, inc
 - Enables [What CTP, BCP and quickest detection already establish](tree-literature.md)
 - Enables [Which delays cost deliveries through finite buffers?](../proofs/tree-fix.md)
 - Enables [The value of delayed path receipts on independent link clocks](../proofs/tree-ack.md)
+- Enables [Independent clocks let queues approach live service](../proofs/tree-clk.md)
 - [Research index](../../INDEX.md)

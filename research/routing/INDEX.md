@@ -190,6 +190,7 @@
 - [How often can the held policy catch up?](nodes/proofs/tail.md)
 - [Deferring transfers can cost an unbounded factor](nodes/proofs/timing.md)
 - [The value of delayed path receipts on independent link clocks](nodes/proofs/tree-ack.md)
+- [Independent clocks let queues approach live service](nodes/proofs/tree-clk.md)
 - [Delivery and radio price switch at different coherence times](nodes/proofs/tree-cross.md)
 - [How long a route change takes to reach a fork](nodes/proofs/tree-depth.md)
 - [How many failures before the first switch?](nodes/proofs/tree-detect.md)
@@ -254,6 +255,7 @@
 
 ## Partial
 
+- [Which stale reports cost throughput under interference?](nodes/direct/tree-hard.md)
 - [Which parts of the age and feedback results follow from prior work?](nodes/oracles/age-literature.md)
 - [What CTP, BCP and quickest detection already establish](nodes/oracles/tree-literature.md)
 

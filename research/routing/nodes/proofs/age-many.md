@@ -8,7 +8,7 @@ branch_budget_remaining: 1
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-series"]
-enables: ["oracle-age-robust", "proof-age-log", "proof-age-scale", "proof-age-joint"]
+enables: ["oracle-age-robust", "proof-age-log", "proof-age-scale", "proof-age-joint", "proof-tree-clk"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_many.py", "command": "python scripts/experiments/age_many.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -106,4 +106,5 @@ These are finite-clock policy rates. The upper bound and attainment proof establ
 - Enables [The queue price near the entrance ceiling](age-log.md)
 - Enables [Growing the route pool changes the delay threshold and the cost of using it](age-scale.md)
 - Enables [One queue policy beats both held optima below a mean redraw interval](age-joint.md)
+- Enables [Independent clocks let queues approach live service](tree-clk.md)
 - [Research index](../../INDEX.md)

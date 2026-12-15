@@ -8,7 +8,7 @@ branch_budget_remaining: 1
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-structure", "sea-age-rank", "sea-age-cycles", "sea-age-store"]
-enables: ["proof-age-series", "oracle-age-robust", "causeway-age", "proof-age-receipt", "proof-tree-lag", "proof-tree-rate"]
+enables: ["proof-age-series", "oracle-age-robust", "causeway-age", "proof-age-receipt", "proof-tree-lag", "proof-tree-rate", "direct-tree-hard"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/AgeDecision.lean", "theorems": ["Routing.AgeDecision.split", "Routing.AgeDecision.zero_iff", "Routing.AgeDecision.common", "Routing.AgeDecision.obstruction", "Routing.AgeDecision.hit", "Routing.AgeDecision.sandwich"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/age_payoff.py", "command": "python scripts/experiments/age_payoff.py", "last_exit_code": 0}]}
 extension_hooks: ["H81"]
@@ -125,4 +125,5 @@ Columns are masks numbered from zero with the first label in the low bit. Entrie
 - Enables [Delayed departure counts cap the effective age of every report](age-receipt.md)
 - Enables [What one noisy acknowledgement buys between two report ages](tree-lag.md)
 - Enables [When learning from departures costs a square root](tree-rate.md)
+- Enables [Which stale reports cost throughput under interference?](../direct/tree-hard.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 1
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-scale", "proof-age-many"]
-enables: ["proof-age-joint"]
+enables: ["proof-age-joint", "proof-tree-clk"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_log.py", "command": "python scripts/experiments/age_log.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -83,4 +83,5 @@ For the lower bound take a convergent subsequence of rates and failed exit count
 - Uses [Growing the route pool changes the delay threshold and the cost of using it](age-scale.md)
 - Uses [How much can queues reveal on many parallel routes?](age-many.md)
 - Enables [One queue policy beats both held optima below a mean redraw interval](age-joint.md)
+- Enables [Independent clocks let queues approach live service](tree-clk.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-receipt", "proof-age-series", "sea-tree-model", "oracle-age-literature", "proof-tree-lag"]
-enables: []
+enables: ["oracle-tree-remote"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_ack.py", "command": "python scripts/experiments/tree_ack.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -139,4 +139,5 @@ The [prior comparison](../oracles/age-literature.md) discusses delayed feedback 
 - Uses [The local radio and the two forwarding rules](../sea/tree-model.md)
 - Uses [Which parts of the age and feedback results follow from prior work?](../oracles/age-literature.md)
 - Uses [What one noisy acknowledgement buys between two report ages](tree-lag.md)
+- Enables [Stress tests for delayed feedback and occupancy histories](../oracles/tree-remote.md)
 - [Research index](../../INDEX.md)

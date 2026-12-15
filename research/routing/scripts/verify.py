@@ -14,7 +14,9 @@ from validate_graph import lean_source, validate
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
-SCRIPTS = ["scripts/experiments/tree_hard.py",
+SCRIPTS = ["scripts/experiments/tree_remote.py",
+           "scripts/experiments/tree_oracle.py",
+           "scripts/experiments/tree_hard.py",
            "scripts/experiments/tree_clk.py",
            "scripts/experiments/tree_rate.py",
            "scripts/experiments/tree_depth.py",

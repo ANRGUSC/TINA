@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["anchor-tree", "oracle-tree-literature", "proof-age-receipt", "proof-age-payoff"]
-enables: ["friction-tree-lag", "proof-tree-ack", "proof-tree-cross"]
+enables: ["friction-tree-lag", "proof-tree-ack", "proof-tree-cross", "oracle-tree-oracle"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/TreeLag.lean", "theorems": ["Routing.TreeLag.equal_signs", "Routing.TreeLag.opposite_signs", "Routing.TreeLag.table_exact", "Routing.TreeLag.high_contrast_iff", "Routing.TreeLag.strict_q", "Routing.TreeLag.table_delivery", "Routing.TreeLag.strict_delivery", "Routing.TreeLag.reversal_margin", "Routing.TreeLag.gap_mono", "Routing.TreeLag.mismatch_bounds", "Routing.TreeLag.feedback_optimal"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tree_lag.py", "command": "python scripts/experiments/tree_lag.py", "last_exit_code": 0}]}
 extension_hooks: ["H88"]
@@ -134,4 +134,5 @@ It enumerates 3,616 weighted histories through the [packet simulator](../../scri
 - Enables [Even the oldest reports can beat the tree controller](../friction/tree-lag.md)
 - Enables [The value of delayed path receipts on independent link clocks](tree-ack.md)
 - Enables [Delivery and radio price switch at different coherence times](tree-cross.md)
+- Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)
 - [Research index](../../INDEX.md)

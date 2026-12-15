@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["oracle-age-robust", "proof-age-receipt", "oracle-age-literature", "oracle-tree-literature"]
-enables: []
+enables: ["oracle-tree-remote"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_fix.py", "command": "python scripts/experiments/tree_fix.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -123,4 +123,5 @@ The [prior-work discussion](../oracles/age-literature.md) and [two-channel prece
 - Uses [Delayed departure counts cap the effective age of every report](age-receipt.md)
 - Uses [Which parts of the age and feedback results follow from prior work?](../oracles/age-literature.md)
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
+- Enables [Stress tests for delayed feedback and occupancy histories](../oracles/tree-remote.md)
 - [Research index](../../INDEX.md)

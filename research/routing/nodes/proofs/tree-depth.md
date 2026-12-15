@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["sea-tree-model", "oracle-tree-literature", "anchor-tree"]
-enables: []
+enables: ["oracle-tree-oracle"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_depth.py", "command": "python scripts/experiments/tree_depth.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -142,4 +142,5 @@ Run [tree_depth.py](../../scripts/experiments/tree_depth.py) with Python 3. It s
 - Uses [The local radio and the two forwarding rules](../sea/tree-model.md)
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
 - Uses [Five checks on a collection tree](../../anchors/tree.md)
+- Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)
 - [Research index](../../INDEX.md)

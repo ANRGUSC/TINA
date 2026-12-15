@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["anchor-tree", "oracle-tree-sweep", "hybrid-recovery", "proof-tree-cross", "oracle-tree-literature"]
-enables: []
+enables: ["oracle-tree-oracle"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/TreeSilence.lean", "theorems": ["Sea.TreeSilence.blend_mono", "Sea.TreeSilence.floor_cost", "Sea.TreeSilence.fail_valid", "Sea.TreeSilence.clear", "Sea.TreeSilence.empty_run", "Sea.TreeSilence.run_succ", "Sea.TreeSilence.initial_cost", "Sea.TreeSilence.clean_lower", "Sea.TreeSilence.run_add", "Sea.TreeSilence.bound", "Sea.TreeSilence.shutdown", "Sea.TreeSilence.no_more"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/TreeExample.lean", "theorems": ["Routing.TreeExample.crossing", "Routing.TreeExample.clean_block", "Routing.TreeExample.silent_exit", "Routing.TreeExample.tight_window"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tree_silence.py", "command": "python scripts/experiments/tree_silence.py", "last_exit_code": 0}]}
 extension_hooks: ["H86"]
@@ -70,4 +70,5 @@ The [BCP experiments](../oracles/tree-literature.md) included overhearing, float
 - Uses [What wakes a held queue after interference clears?](../hybrid/recovery.md)
 - Uses [Delivery and radio price switch at different coherence times](tree-cross.md)
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
+- Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)
 - [Research index](../../INDEX.md)

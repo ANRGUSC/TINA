@@ -99,11 +99,11 @@ def group(policy):
     return rows, count
 
 
-def expected(rows, common=False, entry=F(49, 50), reverse=F(24, 25)):
+def expected(rows, common=False, spread=9, entry=F(49, 50), reverse=F(24, 25)):
     answer = [ZERO]*(1+len(METRICS))
     for (n, k, c, a, b), row in rows.items():
         mass = entry**k * (1-entry)**(n-k) * reverse**c * (1-reverse)**(2-c)
-        poly = joint(a,b) if common else mul(weight(a, F(1, 20), F(19, 20)), weight(b, F(4, 5), F(19, 20)))
+        poly = joint(a,b) if common else mul(weight(a, F(10-spread, 20), F(10+spread, 20)), weight(b, F(4, 5), F(19, 20)))
         for i, v in enumerate(row):
             answer[i] = add(answer[i], mul(poly, (mass*v,)))
     assert answer[0] == (1,)
@@ -168,6 +168,19 @@ def example(y,r):
     return {key:round(float(x),7) for key,x in v.items()}
 
 
+def verify_inputs(signs):
+    # The Lean theorem assumes these exact integer lists. Compare every
+    # entry and the positive scale, not just the two endpoints.
+    from pathlib import Path
+    import re
+    source = (Path(__file__).resolve().parents[2] / "lean/Sea/TreeCross.lean").read_text()
+    for name,key in (("delivery","delivery"),("price","attempts"),("delay","delay_sum")):
+        scale = int(re.search(r"def "+name+r"Scale : Int := (\d+)", source)[1])
+        block = re.search(r"def "+name+r" : List Int :=\s*\[([^]]+)\]", source)[1]
+        assert scale > 0
+        assert [F(int(x),scale) for x in block.split(',')] == list(map(F,signs[key]['bernstein']))
+
+
 if __name__ == '__main__':
     data = [group(p) for p in ('tree','local')]
     assert [n for _,n in data] == [17700,4563]
@@ -189,4 +202,12 @@ if __name__ == '__main__':
             signs=tests, metrics=[{k:list(map(str,v)) for k,v in y.items()} for y in (t,q)],
             samples={str(r):[example(y,r) for y in (t,q)] for r,_ in checks})
     assert result["independent"] == result["common"]
-    print(json.dumps(dict(outcome_counts=[n for _,n in data], clocks=result), sort_keys=True))
+    verify_inputs(result['independent']['signs'])
+    # Same stationary mean and autocorrelation at every lag, smaller contrast on AD.
+    quiet = [expected(m,spread=1) for m,_ in data]
+    signs = {name:bernstein(p) for name,p in differences(*quiet).items()}
+    assert max(signs['delivery']) < -F(35,100)
+    assert max(signs['attempts']) < -F(69,10)
+    assert min(signs['delay_sum']) > F(36,10)
+    comparison = {name:list(map(str,v)) for name,v in signs.items()}
+    print(json.dumps(dict(low_contrast=comparison, outcome_counts=[n for _,n in data], clocks=result), sort_keys=True))

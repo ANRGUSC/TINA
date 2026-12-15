@@ -8,10 +8,10 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-tree-lag", "anchor-tree", "oracle-tree-literature", "oracle-tree-sweep"]
-enables: ["proof-tree-silence"]
+enables: ["friction-tree-cross", "oracle-tree-oracle", "proof-tree-silence"]
 refuted_by: []
-artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_cross.py", "command": "python scripts/experiments/tree_cross.py", "last_exit_code": 0}]}
-extension_hooks: []
+artifacts: {"lean": [{"path": "lean/Sea/TreeCross.lean", "theorems": ["Sea.TreeCross.blend_strict", "Sea.TreeCross.blend_rows", "Sea.TreeCross.adjacent", "Sea.TreeCross.row_strict", "Sea.TreeCross.value_strict", "Sea.TreeCross.row_scale", "Sea.TreeCross.value_scale", "Sea.TreeCross.rational_strict", "Sea.TreeCross.rational_le", "Sea.TreeCross.rational_tie_unique", "Sea.TreeCross.positive_below", "Sea.TreeCross.negative_above", "Sea.TreeCross.delivery_increasing", "Sea.TreeCross.delivery_bracket", "Sea.TreeCross.price_increasing", "Sea.TreeCross.price_bracket", "Sea.TreeCross.delay_increasing", "Sea.TreeCross.delay_start", "Sea.TreeCross.scales_positive", "Sea.TreeCross.rational_signs"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tree_cross.py", "command": "python scripts/experiments/tree_cross.py", "last_exit_code": 0}]}
+extension_hooks: ["H89"]
 ---
 
 # Delivery and radio price switch at different coherence times
@@ -70,11 +70,13 @@ For independent exits, write $x=1-r$. Maintain each exit's total likelihood $a$ 
 $$
  (a,d)\gets (ma+ud,ua+md).
 $$
-Multiply the final total masses and the probabilities of observed control and entrance trials. These likelihoods apply to a **fixed leaf**, whose actions are prescribed by its own past. For the common clock propagate four masses instead, replacing the vector across a gap by $x^k$ times itself plus $(1-x^k)$ times its mass spread uniformly. The script checks total probability one, stock conservation as polynomial identities and both clocks' complete coefficient vectors. Their equality here is specific to this example.
+Multiply the final total masses and the probabilities of observed control and entrance trials. These likelihoods apply to a **fixed leaf**, whose actions are prescribed by its own past. For the common clock propagate four masses instead, replacing the vector across a gap by $x^k$ times itself plus $(1-x^k)$ times its mass spread uniformly. The script checks total probability one, stock conservation as polynomial identities and both clocks' complete coefficient vectors. Their equality here is specific to this example. Only A can supply exit evidence before the broadcast. There are no earlier reports, the first three source attempts cannot trigger an estimate update before the third, and B has no data turn in frame 3. After the broadcast, source decisions use no further exit information. Conditional on the prefix and the entrance and reverse coins, the source commands for the rest of the burst are fixed. B still has its stationary sign at the broadcast even given the previous redraw flags. Each exit's future marginal evolution is the same on either clock. All six expected totals add over the nodes. This argument does not give the same distribution of their sum.
 
 For a polynomial $\sum_{j=0}^n a_j x^j$, the degree-$n$ Bernstein coefficients are $b_i=\sum_{j\le i} a_j {i\choose j}/{n\choose j}$ by expanding $(x+(1-x))^{n-j}$. Its derivative has coefficients $n(b_{i+1}-b_i)$ at degree $n-1$. The rational checks give strictly increasing coefficients on all three comparisons, of degrees 6, 10 and 11 in order. The delay comparison starts positive. The other two start negative and end positive. Opposite signs at the displayed rational endpoints and strict monotonicity certify the unique roots. JSON includes all powers and coefficients for independent inspection. The polynomial argument is written mathematics. The leaf and sign computations are Python, without Monte Carlo or root fitting.
 
 The burst was selected to expose both reversals. The same expectations per block hold if every seven frames a deadline discards residual inventory and resets the protocol state, while the hidden channels continue in stationarity. This follows by linearity without any independence between blocks. There is no such reset in the [longer paired runs](../oracles/tree-sweep.md). The [testbed comparisons](../oracles/tree-literature.md) motivate testing airtime, interference and alternate paths. They did not impose this burst, these probabilities or this reset. These roots have no interpretation as deployed CTP or BCP constants.
+
+**Lean boundary.** [TreeCross](../../lean/Sea/TreeCross.lean) checks monotonicity by iterated linear interpolation and the indicated signs outside the open brackets at every rational redraw rate, given the three lists of integer coefficients. The script compares every input and scale with its own computation. The real-root argument is written. For evidence that contrast matters, see [the same clocks at a smaller amplitude](../friction/tree-cross.md).
 
 ## Connected nodes
 
@@ -82,5 +84,7 @@ The burst was selected to expose both reversals. The same expectations per block
 - Uses [Five checks on a collection tree](../../anchors/tree.md)
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
 - Uses [When the queue stops sampling its own route](../oracles/tree-sweep.md)
+- Enables [Same coherence and mean, opposite winners](../friction/tree-cross.md)
+- Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)
 - Enables [When the queue sender stops learning, and how to keep it transmitting](tree-silence.md)
 - [Research index](../../INDEX.md)

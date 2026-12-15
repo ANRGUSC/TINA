@@ -111,6 +111,7 @@ import Sea.Telemetry
 import Sea.Three
 import Sea.Tight
 import Sea.Timing
+import Sea.TreeCross
 import Sea.TreeDetect
 import Sea.TreeLag
 import Sea.TreeSilence

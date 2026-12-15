@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-tree-rate"]
-enables: []
+enables: ["oracle-tree-remote"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_rate.py", "command": "python scripts/experiments/tree_rate.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -46,4 +46,5 @@ Run [tree_rate.py](../../scripts/experiments/tree_rate.py) with Python 3. It com
 ## Connected nodes
 
 - Uses [When learning from departures costs a square root](../proofs/tree-rate.md)
+- Enables [Stress tests for delayed feedback and occupancy histories](../oracles/tree-remote.md)
 - [Research index](../../INDEX.md)

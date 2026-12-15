@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-tree-detect"]
-enables: []
+enables: ["oracle-tree-oracle"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_detect.py", "command": "python scripts/experiments/tree_detect.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -49,4 +49,5 @@ The [script](../../scripts/experiments/tree_detect.py) checks $m=5$ against [pac
 ## Connected nodes
 
 - Uses [How many failures before the first switch?](../proofs/tree-detect.md)
+- Enables [Independent checks on local feedback and the crossover](../oracles/tree-oracle.md)
 - [Research index](../../INDEX.md)

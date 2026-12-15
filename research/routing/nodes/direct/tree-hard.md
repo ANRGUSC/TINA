@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["sea-age-rank", "proof-age-payoff", "proof-age-structure"]
-enables: []
+enables: ["oracle-tree-remote"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_hard.py", "command": "python scripts/experiments/tree_hard.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -143,4 +143,5 @@ The script tests finite instances. The reductions, complexity bounds, common-clo
 - Uses [Four ranks witness a strict information loss](../sea/age-rank.md)
 - Uses [An age–capacity theorem for scheduled networks with finite storage](../proofs/age-payoff.md)
 - Uses [When dated reports determine capacity](../proofs/age-structure.md)
+- Enables [Stress tests for delayed feedback and occupancy histories](../oracles/tree-remote.md)
 - [Research index](../../INDEX.md)

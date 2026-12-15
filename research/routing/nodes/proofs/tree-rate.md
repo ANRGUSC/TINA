@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-payoff", "proof-age-receipt", "oracle-tree-literature"]
-enables: ["friction-tree-rate"]
+enables: ["friction-tree-rate", "oracle-tree-remote"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_rate.py", "command": "python scripts/experiments/tree_rate.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -123,4 +123,5 @@ Run [tree_rate.py](../../scripts/experiments/tree_rate.py) with Python 3. It sol
 - Uses [Delayed departure counts cap the effective age of every report](age-receipt.md)
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
 - Enables [Older route reports and receipts can be worth more together](../friction/tree-rate.md)
+- Enables [Stress tests for delayed feedback and occupancy histories](../oracles/tree-remote.md)
 - [Research index](../../INDEX.md)

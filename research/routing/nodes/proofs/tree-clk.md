@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-many", "proof-age-series", "proof-age-log", "oracle-age-literature"]
-enables: []
+enables: ["oracle-tree-remote"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_clk.py", "command": "python scripts/experiments/tree_clk.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -194,4 +194,5 @@ The [prior comparison](../oracles/age-literature.md) covers Markov channels with
 - Uses [When do link ages combine along a route?](age-series.md)
 - Uses [The queue price near the entrance ceiling](age-log.md)
 - Uses [Which parts of the age and feedback results follow from prior work?](../oracles/age-literature.md)
+- Enables [Stress tests for delayed feedback and occupancy histories](../oracles/tree-remote.md)
 - [Research index](../../INDEX.md)

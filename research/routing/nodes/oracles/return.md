@@ -141,6 +141,44 @@ loses $1/8000$ if required as the first probe. Each of $C,E,F$
 is tight. Finite tests of individual probes or returns leave the
 general stationary return question open.
 
+## When a return probe can fit in the hold
+
+For an example with a strict need to recheck under a particular hold,
+take $AB,C$ with independent success probabilities $(3/4,3/4,1/6)$,
+$b=6$ and $\lambda=4$. The same checker verifies a stationary solution
+with gain $703/208$. At $(\varnothing,ABC)$ the schedule $A$ once,
+then $AC$ five times is tight. After silence it falls short by
+$$
+ V(\varnothing,AC)-V(\varnothing,ABC)=16481/68094.
+$$
+The only tight action at $(\varnothing,AC)$ probes $B$. On success
+the same hold is tight again. Equivalently, send to $BC$ instead
+of $AC$ in the final slot of the original hold. This schedule is
+also tight and its union already includes every working mark.
+
+In fact on any loopless matroid with $d$ labels and $b\ge d$, every
+tight hold with a [return witness](../proofs/multi-graph.md) can be
+replaced by a tight hold needing no recheck after silence. This uses
+only the probe equalities and works even with dependent labels.
+
+Write $P$ for the original union. Keep each slot with a new live test,
+and always keep the opener if $F\ne\varnothing$. Move the other slots
+to the end and fill them from a basis of $P$. An empty opener with
+$F=\varnothing$ reveals nothing and can move too. Service cannot fall,
+and the fresh observations are unchanged. At most
+$|P|+\mathbf1_{F\ne\varnothing}$ slots were kept. Thus at least
+$|L\setminus P|$ final slots remain.
+
+For each successive witness label $i$, use one such slot to serve a
+basis of $P\cup\{i\}$ containing $i$, possible by augmentation. On
+agreement this tests only $i$ for the first time. A failure stops the
+fresh transition. The expected continuation is unchanged by the tight
+probe equalities, and copy service cannot fall. The original hold was
+tight, so the new one is tight too. Its union is $P\cup W$ for the
+witness set $W$. The original hold is tight at $(F,P\cup W)$ by the
+witness assumption, giving $V(F,P\cup W)=V(F,L)$. This equality
+transfers the new hold to its own silent successor.
+
 ## Connected nodes
 
 - Uses [Does a silent redraw reveal too much to the optimizer?](multi-return.md)

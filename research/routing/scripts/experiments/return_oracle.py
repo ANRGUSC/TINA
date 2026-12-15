@@ -309,6 +309,45 @@ def check_matroids(n):
     return {'matroids': len(menus), 'matching': len(menus)-len(other), **counts}
 
 
+def recheck():
+    """A tight hold may require a return probe that fits in a repeat slot."""
+    law = (Q(3, 4), Q(3, 4), Q(1, 6))
+    b, price, gain = 6, Q(4), Q(703, 208)
+    game = Forward(3, matching_menu((3, 4)))
+    mass = product(law)
+    weights = (0, 337851, 337851, 337851, 681363, 737988, 737988, 606140,
+               -1013553, -332613, 511488, 1133532, -1013553, -332613, 511488,
+               1133532, -3056373, -1354644, -2549901, -2218258, -2218258,
+               -2218258, -3544830, -2863890, -3544830, -2863890, -5587650)
+    bias = [0] * len(mass)
+    for (x, _, _), w in zip(sorted(game.states), weights, strict=True):
+        bias[x] = Q(w, 544752)
+    weighted = [b*w*m/mass[0] for w, m in zip(bias, mass)]
+    counts, tight = Counter(), {}
+    nxt = game.step(weighted, mass, b, price, 1, counts,
+                    [(1-u)/u for u in law], tight=tight)
+    for x, _, _ in game.states:
+        assert nxt[x] == b*mass[x]*(bias[x] + gain)
+    assert tight[7] == ([], [7, 6, 5])
+    assert tight[5] == ([7], []) and tight[6] == ([7], [])
+    assert counts['return_violations'] == 2
+    loss = bias[5] - bias[7]
+    assert loss == Q(16481, 68094) and bias[6] == bias[5]
+    for last in (5, 6):
+        schedule = (1,) + (5,)*4 + (last,)
+        total = price*sum(a.bit_count() for a in schedule)/b
+        for dead in subsets(7):
+            seen = 0
+            for a in schedule:
+                seen |= a
+                if seen & dead:
+                    break
+            x = ((dead & seen) << 3) | (seen & ~dead)
+            total += bias[x]*mass[(dead << 3) | (7 ^ dead)]/mass[0]
+        assert total == gain + bias[7]
+    return {'gain': str(gain), 'loss_without_recheck': str(loss)}
+
+
 def main():
     assert len(list(matroids(4))) == 9
     ab, gaps = initial_losses((3, 12, 21))  # AB, CD, ACE
@@ -327,7 +366,7 @@ def main():
     print(json.dumps({'common': {n: check_matroids(n) for n in (5, 6)},
                       'AB_CD_ACE': {'value': str(ab), 'E_loss': str(gaps[-1])},
                       'DEF_BCF_ACE': {'value': str(score), 'losses': list(map(str, losses))},
-                      'stationary_unequal': unequal(), 'zero_price': zero}, sort_keys=True))
+                      'stationary_unequal': unequal(), 'recheck': recheck(), 'zero_price': zero}, sort_keys=True))
 
 
 if __name__ == '__main__':

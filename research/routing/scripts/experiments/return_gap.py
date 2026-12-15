@@ -204,6 +204,51 @@ def check_charge():
                 gap=COST * trigger)
 
 
+def price_at_ten():
+    """A labelled policy. Verify its transition row for each of the 16 holds,
+    compress to (zero, one, two AB failures), and price a common floor.
+    """
+    b = 10
+    holds = {(x, p) for f in MASKS for live in MASKS if not f & live
+             for x in [(f, live)] for p in expected_holds(f, live, b)}
+    assert len(holds) == 16
+    for (f, live), plan in holds:
+        for m in MASKS:
+            seen = f
+            for action in plan:
+                seen |= action
+                if seen & ~m != f:
+                    break
+            assert seen & AB
+            if not seen & AB & m:
+                seen |= AB  # look for service on the remaining label
+            if (seen & ~m, seen & m) != X:
+                seen |= C
+            child = seen & ~m, seen & m
+            assert expected_holds(*child, b)
+            assert (child == X) == ((f, live) == D and m & AB == AB)
+            assert (child == D) == (m == C)
+            # Group transitions depend only on the number of opening tests.
+            first = (f | plan[0]) & AB
+            expected = 0 if first.bit_count() == 1 and first & m else (AB & ~m).bit_count()
+            assert first.bit_count() == (2 if f & AB == AB else 1)
+            assert (child[0] & AB).bit_count() == expected
+
+    base = queue(b)
+    trigger = Q(WEIGHT[C], 32)
+    y = base["deliveries"] - trigger * (Q(1, b) + Q(WEIGHT[ABC], 32))
+    f = base["failures"] - trigger * Q(WEIGHT[AB], 32)
+    assert (y, f, 2*y - f) == (Q(7809, 5120), Q(843, 1024), Q(11403, 5120))
+    labelled = 2 + f/y
+    floor_bound = 2 + (2*y - base["support"])/y
+    exact = 2 + base["failures"]/base["deliveries"]
+    assert (labelled, floor_bound, exact) == (Q(6611, 2603), Q(348, 137), Q(664, 261))
+    assert floor_bound - labelled == Q(1, 2603)
+    return dict(floor=y, labelled_price=labelled, queue_price_at_least=floor_bound,
+                higher_floor=base["deliveries"], higher_floor_queue_price=exact)
+
+
+
 def main():
     result = {}
     for b in range(2, 11):
@@ -213,6 +258,7 @@ def main():
         gap = cert["support"] - policy["support"]
         if b == 10:
             result[b]["charge"] = check_charge()
+            result[b]["price"] = price_at_ten()
             assert gap == result[b]["charge"]["gap"] == Q(3, 5120)
         else:
             assert not gap

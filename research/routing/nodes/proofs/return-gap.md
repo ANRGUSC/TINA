@@ -254,6 +254,21 @@ question separate.
 
 [ReturnFlag](../../lean/Sea/ReturnFlag.lean) checks the two probability margins and final separation arithmetic after clearing denominators. [ReturnExample](../../lean/Causeway/ReturnExample.lean) checks the separate two-round obstruction. The conditional allocation to disjoint intervals and the rare-redraw limit are written arguments.
 
+## A strict price error at a specified delivery floor
+
+The difference in score translates into a difference in **attempts per delivery at the same floor**. At ten slots the labelled program predicts $6611/2603$ at $\rho=7809/5120$. Every queue policy at that floor costs at least $348/137$, a gap of at least $1/2603$.
+
+To compute the labelled point, keep the three-state policy for the pair $A,B$. Delay $C$ by one slot at $U$ and omit it at $X$ only. To settle on a new draw, complete the required tests through the first mismatch. Test the remaining label of the pair if no working one has been found. Then test $C$ if still unknown, except at $X$. This last choice uses the true reset of the marks after silence, information unavailable to a queue sender. The [script](../../scripts/experiments/return_gap.py) checks all 16 holds against all eight fresh masks.
+
+The count of failures in the pair has the same transition law as before. The new settled state is $U$ exactly on mask $\{C\}$, of probability $1/32$. It is $X$ exactly after $U$ followed by a draw with $A,B$ live. Thus the missed deliveries are one tenth per visit to $U$, plus one at $X$ if $C$ actually works. The avoided failures occur at $X$ when $C$ is blocked. This gives
+$$
+ y_L=\frac{783}{512}-\frac1{32}\left(\frac1{10}+\frac1{32}\right)
+     =\frac{7809}{5120},\qquad
+ f_L=\frac{213}{256}-\frac1{32}\frac9{32}=\frac{843}{1024}.
+$$
+Here $2y_L-f_L=11403/5120$, so the labelled support bound is tight.
+For any upper bound $2y-f\le g$ with $g>0$, price at $y\ge\rho$ is at least $4-g/\rho$. Apply this first with the labelled gain and then with the true gain $285/128$. At the slightly higher floor $783/512$ the true policy itself attains equality, so **the exact queue price there is $664/261$**. We have only a lower bound on the true price at $7809/5120$.
+
 ## Connected nodes
 
 - Uses [Can a sender keep the same schedule after silence?](../../anchors/return.md)

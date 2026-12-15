@@ -190,6 +190,7 @@
 - [How often can the held policy catch up?](nodes/proofs/tail.md)
 - [Deferring transfers can cost an unbounded factor](nodes/proofs/timing.md)
 - [How many failures before the first switch?](nodes/proofs/tree-detect.md)
+- [Which delays cost deliveries through finite buffers?](nodes/proofs/tree-fix.md)
 - [What one noisy acknowledgement buys between two report ages](nodes/proofs/tree-lag.md)
 - [Which reports are enough to reverse the ranking?](nodes/proofs/visibility.md)
 - [Two directed walks certify the storage at a vertex](nodes/proofs/walks.md)

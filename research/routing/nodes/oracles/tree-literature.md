@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["sea-tree-model", "oracle-age-literature"]
-enables: ["proof-tree-detect", "proof-tree-lag", "oracle-tree-sweep"]
+enables: ["proof-tree-detect", "proof-tree-lag", "oracle-tree-sweep", "proof-tree-fix"]
 refuted_by: []
 artifacts: {"lean": [], "python": []}
 extension_hooks: []
@@ -92,4 +92,5 @@ These are checks on possible explanations. The experiments vary load, topology, 
 - Enables [How many failures before the first switch?](../proofs/tree-detect.md)
 - Enables [What one noisy acknowledgement buys between two report ages](../proofs/tree-lag.md)
 - Enables [When the queue stops sampling its own route](tree-sweep.md)
+- Enables [Which delays cost deliveries through finite buffers?](../proofs/tree-fix.md)
 - [Research index](../../INDEX.md)

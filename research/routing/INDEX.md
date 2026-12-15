@@ -54,6 +54,7 @@
 - [Raising the delivery floor can reverse the cost ranking](nodes/oracles/rate.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)
+- [A hidden redraw changes the first corner of the one-spare boundary](nodes/oracles/spare.md)
 - [Three sharp limits on optimal service with a finite buffer](nodes/proofs/ack.md)
 - [Exact admission against arbitrary legal transfer choices](nodes/proofs/admission.md)
 - [A graph scaling law for stale reports](nodes/proofs/aged-graph.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph", "sea-multi-drift", "anchor-return", "friction-return-low"]
-enables: ["oracle-return", "sea-return-compare", "proof-return-flag"]
+enables: ["oracle-return", "sea-return-compare", "proof-return-flag", "proof-return-rank", "proof-return-spares", "proof-return-unequal", "sea-return-rank"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/ReturnProbe.lean", "theorems": ["Routing.ReturnProbe.opener", "Routing.ReturnProbe.Model.exchange", "Routing.ReturnProbe.Cover.extend", "Routing.ReturnProbe.transport", "Routing.ReturnProbe.force", "Routing.ReturnProbe.Step.branches", "Routing.ReturnProbe.Step.propagate", "Routing.ReturnProbe.Step.preserve", "Routing.ReturnProbe.Step.stationary", "Routing.ReturnProbe.Rounds.bounds", "Routing.ReturnProbe.Rounds.loss"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H76"]
@@ -101,4 +101,8 @@ above.
 - Enables [When a failed resident is worth more than a working relay](../oracles/return.md)
 - Enables [Comparing a failed mark, no mark and a working mark](return-compare.md)
 - Enables [How much can perfect change notifications save on an arbitrary graph?](../proofs/return-flag.md)
+- Enables [A return theorem through rank five for fair exits](../proofs/return-rank.md)
+- Enables [Exact hidden prices with few extra relays](../proofs/return-spares.md)
+- Enables [An exact price criterion with unequal exit probabilities](../proofs/return-unequal.md)
+- Enables [Paying for additional tests with a saved retry](return-rank.md)
 - [Research index](../../INDEX.md)

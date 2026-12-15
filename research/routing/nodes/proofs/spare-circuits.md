@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-spare", "proof-matching-queue"]
-enables: ["proof-spare-count", "proof-spare-side", "proof-spare-biased", "proof-spare-plateau", "anchor-multi", "proof-multi-cross", "proof-multi-graph", "proof-multi-alarm", "proof-multi-mixed", "proof-return-flag"]
+enables: ["proof-spare-count", "proof-spare-side", "proof-spare-biased", "proof-spare-plateau", "anchor-multi", "proof-multi-cross", "proof-multi-graph", "proof-multi-alarm", "proof-multi-mixed", "proof-return-flag", "proof-return-unequal"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/circuits.py", "command": "python scripts/experiments/circuits.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -73,4 +73,5 @@ The [graph calculator](../../scripts/experiments/circuits.py) enumerates every g
 - Enables [How much can a whole graph gain from being told that interference changed?](multi-alarm.md)
 - Enables [Which delays actually cost throughput?](multi-mixed.md)
 - Enables [How much can perfect change notifications save on an arbitrary graph?](return-flag.md)
+- Enables [An exact price criterion with unequal exit probabilities](return-unequal.md)
 - [Research index](../../INDEX.md)

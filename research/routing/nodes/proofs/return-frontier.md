@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-return", "proof-multi-graph", "proof-multi-complete", "proof-multi-limit", "proof-multi-uniform", "friction-multi-basis"]
-enables: ["proof-return-flag"]
+enables: ["proof-return-flag", "proof-return-delay", "proof-return-rank"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_frontier.py", "command": "python scripts/experiments/return_frontier.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -277,4 +277,6 @@ also checks legality for 8,000 physical slots with frequent changes.
 - Uses [Two counts price every complete matching graph](multi-uniform.md)
 - Uses [Every matchable first probe is tight](../friction/multi-basis.md)
 - Enables [How much can perfect change notifications save on an arbitrary graph?](return-flag.md)
+- Enables [Adding a relay can more than double the delay needed for a joint win](return-delay.md)
+- Enables [A return theorem through rank five for fair exits](return-rank.md)
 - [Research index](../../INDEX.md)

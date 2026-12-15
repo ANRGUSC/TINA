@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-return", "proof-multi-graph", "oracle-multi-return", "proof-multi-uniform"]
-enables: ["sea-return-probe", "oracle-return"]
+enables: ["sea-return-probe", "oracle-return", "proof-return-unequal"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_low.py", "command": "python scripts/experiments/return_low.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -115,4 +115,5 @@ tight actions everywhere at every slope.
 - Uses [Two counts price every complete matching graph](../proofs/multi-uniform.md)
 - Enables [The loss from forcing a single probe](../sea/return-probe.md)
 - Enables [When a failed resident is worth more than a working relay](../oracles/return.md)
+- Enables [An exact price criterion with unequal exit probabilities](../proofs/return-unequal.md)
 - [Research index](../../INDEX.md)

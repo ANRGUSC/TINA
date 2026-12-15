@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph", "sea-return-probe"]
-enables: ["proof-return-flag"]
+enables: ["proof-return-flag", "sea-return-rank"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/ReturnCompare.lean", "theorems": ["Routing.ReturnCompare.Omit.bounds", "Routing.ReturnCompare.Flagged.update", "Routing.ReturnCompare.Flagged.finite", "Routing.ReturnCompare.Flagged.compare", "Routing.ReturnCompare.Flagged.stationary", "Routing.ReturnCompare.Flagged.path", "Routing.ReturnCompare.Flagged.lower", "Routing.ReturnCompare.Flagged.forget"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H78"]
@@ -93,4 +93,5 @@ verify these hypotheses for the announced matching model.
 - Uses [An exact certificate for hidden changes on a matching graph](../proofs/multi-graph.md)
 - Uses [The loss from forcing a single probe](return-probe.md)
 - Enables [How much can perfect change notifications save on an arbitrary graph?](../proofs/return-flag.md)
+- Enables [Paying for additional tests with a saved retry](return-rank.md)
 - [Research index](../../INDEX.md)

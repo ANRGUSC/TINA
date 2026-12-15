@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph", "proof-multi-alarm", "proof-multi-limit", "proof-spare-circuits", "proof-matching-queue", "sea-return-mass", "sea-return-probe", "sea-return-compare", "proof-return-frontier"]
-enables: []
+enables: ["proof-return-spares"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/ReturnFlag.lean", "theorems": ["Routing.ReturnFlag.Batch.sum", "Routing.ReturnFlag.silent", "Routing.ReturnFlag.advance", "Routing.ReturnFlag.extend", "Routing.ReturnFlag.Mean.sum", "Routing.ReturnFlag.constant", "Routing.ReturnFlag.floor", "Routing.ReturnFlag.trigger", "Routing.ReturnFlag.separation"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/return_flag.py", "command": "python scripts/experiments/return_flag.py", "last_exit_code": 0}]}
 extension_hooks: ["H79"]
@@ -144,4 +144,5 @@ python scripts/experiments/return_flag.py --graph 3 12 21 --slots 18 --floor 71/
 - Uses [The loss from forcing a single probe](../sea/return-probe.md)
 - Uses [Comparing a failed mark, no mark and a working mark](../sea/return-compare.md)
 - Uses [When a fifth relay first lowers the price on an asymmetric graph](return-frontier.md)
+- Enables [Exact hidden prices with few extra relays](return-spares.md)
 - [Research index](../../INDEX.md)

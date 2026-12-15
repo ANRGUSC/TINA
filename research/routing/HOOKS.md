@@ -146,3 +146,15 @@ The [two-group example](causeways/multi.md) instantiates [MultiTwin](lean/Causew
 | H73 | [MultiCross](lean/Sea/MultiCross.lean) · `deficit`, `retained`, `search`, `interval` | General rank increments, retention, and cleared price inequalities. Sharpen the bound of one mean interval or track constraints that bind near capacity. |
 | H74 | [MultiAlarm](lean/Sea/MultiAlarm.lean) · `thinning`, `survival`, `threshold`, `bounded` | Biased bit words, latent alarms and residual packets over arbitrary interval lengths. Replace a dedicated set of monitors by tests a sender makes anyway. |
 | H75 | [MultiMixed](lean/Sea/MultiMixed.lean) · `criterion`, `witness`, `order`, `optimal`, `reveal`, `diminishing` | Hereditary feasibility with minimal obstructions and nested ranks. Test unequal live probabilities and characterize which report orders retain simultaneous optimality. |
+
+## Silent changes and transmission prices
+
+The [three-relay calculation](nodes/proofs/return-gap.md) uses [ReturnExample](lean/Causeway/ReturnExample.lean) alone. The following comparisons apply to much larger schedules.
+
+| ID | Declaration | Generalization and next use |
+|---|---|---|
+| H76 | [ReturnProbe](lean/Sea/ReturnProbe.lean) · `force`, `Step.stationary`, `Rounds.loss` | Commuting marks with unequal odds and arbitrary compulsory subtrees. Bound a test made partway through a staggered redraw. |
+| H77 | [ReturnMass](lean/Sea/ReturnMass.lean) · `Tree.potential`, `Tree.live`, `Tree.attenuation` | Finite adaptive stopping at any leaf, with a lower bound on depth. Seek a uniform exponential estimate as the slope approaches break-even. |
+| H78 | [ReturnCompare](lean/Sea/ReturnCompare.lean) · `Omit.bounds`, `Flagged.stationary`, `lower`, `forget` | Compare failed and working marks by deleting tests and pricing replacements. Extend to a signal that identifies only one of several refreshed regions. |
+| H79 | [ReturnFlag](lean/Sea/ReturnFlag.lean) · `silent`, `advance`, `extend`, `constant`, `floor`, `trigger`, `separation` | Charge conditional loss to a compulsory batch or a forced sequence of indistinguishable actions. Seek a sharper last supporting slope and exact prices under correlated draws. |
+| H80 | [ReturnRank](lean/Sea/ReturnRank.lean) · `Batch.later`, `Pair.payment`, `Extension.signs`, `Extension.forget` | Align observations across different slot positions and assign branch-dependent test costs. Extend the matroid construction to six simultaneous sends at fair exits or exhibit a necessary recheck. |

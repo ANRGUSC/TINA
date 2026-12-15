@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-limit", "sea-multi-drift", "proof-spare-circuits"]
-enables: ["proof-multi-uniform", "friction-multi-basis", "oracle-multi-return", "proof-multi-alarm", "proof-multi-complete", "causeway-multi", "anchor-return", "friction-return-low", "proof-return-gap", "sea-return-probe", "proof-return-frontier", "sea-return-compare", "sea-return-mass", "friction-return-completion", "proof-return-flag"]
+enables: ["proof-multi-uniform", "friction-multi-basis", "oracle-multi-return", "proof-multi-alarm", "proof-multi-complete", "causeway-multi", "anchor-return", "friction-return-low", "proof-return-gap", "sea-return-probe", "proof-return-frontier", "sea-return-compare", "sea-return-mass", "friction-return-completion", "proof-return-flag", "proof-return-rank", "proof-return-spares", "proof-return-unequal", "sea-return-rank"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MultiDrift.lean", "theorems": ["Routing.MultiDrift.Plan.simultaneous", "Routing.MultiDrift.Mean.fair", "Routing.MultiDrift.combine", "Routing.MultiDrift.Certificate.ceiling", "Routing.MultiDrift.Certificate.probes", "Routing.MultiDrift.Certificate.discovery", "Routing.MultiDrift.Certificate.reset", "Routing.MultiDrift.Certificate.redraw", "Routing.MultiDrift.Certificate.flag", "Routing.MultiDrift.Certificate.drift", "Routing.MultiDrift.Certificate.range", "Routing.MultiDrift.Certificate.horizon", "Routing.MultiDrift.Certificate.finite"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H71"]
@@ -110,4 +110,8 @@ See [MultiDrift](../../lean/Sea/MultiDrift.lean) for the finite batch and histor
 - Enables [How many working marks survive a fresh draw?](../sea/return-mass.md)
 - Enables [Every costless test set can be extended to a basis at no loss](../friction/return-completion.md)
 - Enables [How much can perfect change notifications save on an arbitrary graph?](return-flag.md)
+- Enables [A return theorem through rank five for fair exits](return-rank.md)
+- Enables [Exact hidden prices with few extra relays](return-spares.md)
+- Enables [An exact price criterion with unequal exit probabilities](return-unequal.md)
+- Enables [Paying for additional tests with a saved retry](../sea/return-rank.md)
 - [Research index](../../INDEX.md)

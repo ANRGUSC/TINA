@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-spare-count", "hybrid-spare-silent"]
-enables: []
+enables: ["proof-spare-biased"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/SpareAllocation.lean", "theorems": ["Routing.SpareAllocation.row", "Routing.SpareAllocation.repair", "Routing.SpareAllocation.accumulate", "Routing.SpareAllocation.average", "Routing.SpareAllocation.topUp", "Routing.SpareAllocation.adjust", "Routing.SpareAllocation.prefixes", "Routing.SpareAllocation.increments", "Routing.SpareAllocation.dominates", "Routing.SpareAllocation.marginal", "Routing.SpareAllocation.chunk", "Routing.SpareAllocation.priced", "Routing.SpareAllocation.allocation"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H68"]
@@ -118,4 +118,5 @@ mathematical arguments outside this Lean file.
 
 - Uses [What a relay test costs when only one label can be spared](../proofs/spare-count.md)
 - Uses [A hidden redraw can force the last test](../hybrid/spare-silent.md)
+- Enables [Exact price on every bipartite graph with one spare relay](../proofs/spare-biased.md)
 - [Research index](../../INDEX.md)

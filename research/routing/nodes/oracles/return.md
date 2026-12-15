@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["oracle-multi-return", "friction-multi-basis", "sea-return-probe", "friction-return-low"]
-enables: []
+enables: ["friction-return-completion"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_oracle.py", "command": "python scripts/experiments/return_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -147,4 +147,5 @@ general stationary return question open.
 - Uses [Every matchable first probe is tight](../friction/multi-basis.md)
 - Uses [The loss from forcing a single probe](../sea/return-probe.md)
 - Uses [Every tight solution can be monotone in the live marks](../friction/return-low.md)
+- Enables [Every costless test set can be extended to a basis at no loss](../friction/return-completion.md)
 - [Research index](../../INDEX.md)

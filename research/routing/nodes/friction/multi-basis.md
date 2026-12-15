@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph"]
-enables: ["anchor-return", "proof-return-frontier", "oracle-return"]
+enables: ["anchor-return", "proof-return-frontier", "oracle-return", "friction-return-completion"]
 refuted_by: ["oracle-multi-return"]
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/multi_oracle.py", "command": "python scripts/experiments/multi_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -73,5 +73,6 @@ in limiting support from requiring just that one startup test.
 - Enables [Can a sender keep the same schedule after silence?](../../anchors/return.md)
 - Enables [When a fifth relay first lowers the price on an asymmetric graph](../proofs/return-frontier.md)
 - Enables [When a failed resident is worth more than a working relay](../oracles/return.md)
+- Enables [Every costless test set can be extended to a basis at no loss](return-completion.md)
 - Refuted by [Does a silent redraw reveal too much to the optimizer?](../oracles/multi-return.md)
 - [Research index](../../INDEX.md)

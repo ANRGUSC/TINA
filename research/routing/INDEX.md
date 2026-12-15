@@ -219,7 +219,7 @@
 
 ## Partial
 
-None in this cycle.
+- [Which parts of the age and feedback results follow from prior work?](nodes/oracles/age-literature.md)
 
 ## Conjectural
 

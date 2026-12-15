@@ -16,6 +16,34 @@ The three highest priorities must name their target and rung. All target
 statements are questions pending proof or refutation. Earlier questions
 on price-program exactness remain parked with their scores and tests.
 
+## Cycle eleven · G0 intake after the owner update
+
+| Rank | ID | Target | Rung | Score | Track | Budget | Question |
+|---:|:---:|:---:|:---|:---|:---|---:|:---|
+| 1 | TREE | 3 | 1 | 5+5+5−1 = 14 | S0 | — | Which lossy-link model reproduces the original trace and gives each sender a win under the same radio costs? |
+| 2 | FIX | 1 | 4–5 | 5+5+5−2 = 13 | SD | 2 | Which hidden buffer states cost the remote controller deliveries or attempts at capacity at fixed redraw probability? |
+| 3 | LAG | 3 | 2 | 5+5+4−1 = 13 | S1 | 3 | Can explicit ages for two remote controllers bound the tree controller’s deliveries when only the chosen link returns acknowledgements? |
+| 4 | ACK | 1 | 3–4 | 5+5+4−1 = 13 | S1 | 3 | What throughput can a remote controller recover from delayed path receipts on independent link clocks? |
+| 5 | DETECT | 3 | 3 | 5+4+5−1 = 13 | SD + S1 | 3 | At equal false-alarm rates, how many failures do a window, a backlog rule and an optimal detector incur before switching? |
+| 6 | CLK | 1, 2 | 3–4 and 2a | 5+4+4−1 = 12 | S1 | 3 | On many parallel routes with independent clocks, how close does an occupancy-only queue sender get to live service? |
+| 7 | RATE | 1 | 7 | 5+5+3−1 = 12 | S1 | 3 | At fixed redraw rate, what does a remote controller lose with aggregate departures instead of equally delayed per-route reports? |
+| 8 | DEPTH | 3 | 4 | 4+4+5−1 = 12 | SD | 2 | How long does a cost change take to travel $k$ hops with and without timer resets, and how many deliveries do loops cost? |
+| 9 | CROSS | 3 | 5–6 | 5+4+4−1 = 12 | S1 | 3 | When do delivery and attempts per delivery both favor the tree controller or the local queue sender after charging signalling and capping retries? |
+| 10 | HARD | 1 | 8 | 4+3+5−1 = 11 | SD | 2 | How hard are throughput and zero-loss tests under interference, including on perfect graphs and graphs of bounded treewidth? |
+| 11 | FIT | 2 | 2b | 4+3+4−1 = 10 | SD | 2 | Can a queue sender learn a low-cost mixture and meet its rate floor without knowing the redraw law? |
+| 12 | SCALE | 1 | 3–4 | 4+3+4−1 = 10 | S1 | 3 | How does throughput of the remote controller change when storage grows with the mean redraw interval? |
+| 13 | SET | 1 | 3, 6 | 3+3+4−1 = 9 | SD | 2 | Can a fixed refresh budget be allocated efficiently across series and parallel branches? |
+
+Scores add unification, blocker removal and falsifiability, then subtract redundancy. Each component runs from 1 to 5. **The cutoff is 11 of 14.** Budgets count revisions. TREE is the S0 prerequisite for every branch. Its source checks and the S3 checks on the detection comparison belong to those tests.
+
+TREE fixes the observations and costs shared by both senders. Among the ties at 13, FIX supplies exact finite checks, LAG connects the two controller models, ACK isolates independent clocks and DETECT compares switching rules. TREE and LAG occupy two of the first three places. FIX retains its penalty for familiar finite control machinery. The original FIX, ACK and CLK tests stand in full.
+
+CLK separates the effect of clocks from the choice of sender. RATE tests a harder converse. DEPTH measures one source of delay before CROSS combines it with estimation and signalling. HARD clears the cutoff because a small conflict graph can decide whether a proposed test fails. FIT and SCALE each address one follow-up with an existing fallback or endpoint bounds. SET concerns a narrower allocation problem. All three keep their tests below the cutoff.
+
+
+<details>
+<summary>Original intake and earlier tests</summary>
+
 ## Owner intake · score at the next `G0`
 
 These items were added by the owner after the cycle-eleven ranking and
@@ -1569,6 +1597,8 @@ Keep the original models and the complete drain as special benchmarks. Separate 
 | Recover a quantitative bound for early refusals via residual reachable space | 5+4+5−1 = 13 | S1 | 2 |
 | One feasible finite selection optimal at every priority threshold | 5+4+5−1 = 13 | SD | 2 |
 | Replace subset enumeration with a grouped flow network and residual search | 5+5+5−1 = 14 | SD | 2 |
+
+</details>
 
 </details>
 

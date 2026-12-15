@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-ledger", "proof-queue-rate"]
-enables: ["proof-aged-graph", "proof-matching-held", "causeway-rate", "proof-joint-graph", "oracle-rate-audit", "anchor-spare", "proof-spare-circuits"]
+enables: ["proof-aged-graph", "proof-matching-held", "causeway-rate", "proof-joint-graph", "oracle-rate-audit", "anchor-spare", "proof-spare-circuits", "sea-spare-drift"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MatchTests.lean", "theorems": ["Routing.MatchTests.sum_eq", "Routing.MatchTests.tested", "Routing.MatchTests.identity", "Routing.MatchTests.omission_cost", "Routing.MatchTests.telescope", "Routing.MatchTests.copies", "Routing.MatchTests.additions", "Routing.MatchTests.stretch", "Routing.MatchTests.competition", "Routing.MatchTests.vector", "Routing.MatchTests.premium", "Routing.MatchTests.strict", "Routing.MatchTests.aggregate", "Routing.MatchTests.complete"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/matching_queue.py", "command": "python scripts/experiments/matching_queue.py", "last_exit_code": 0}]}
 extension_hooks: ["H62"]
@@ -314,4 +314,5 @@ limits are proved in prose.
 - Enables [Replaying the delivery-floor and graph results](../oracles/rate-audit.md)
 - Enables [When does a first-slot wait save attempts?](../../anchors/spare.md)
 - Enables [One spare on a graph](spare-circuits.md)
+- Enables [A finite price certificate for hidden redraws](../sea/spare-drift.md)
 - [Research index](../../INDEX.md)

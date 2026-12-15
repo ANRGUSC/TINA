@@ -82,6 +82,8 @@ import Sea.Saturation
 import Sea.Schedule
 import Sea.SharpRate
 import Sea.SlowLimit
+import Sea.SpareAge
+import Sea.SpareDrift
 import Sea.StrictForecast
 import Sea.Subset
 import Sea.SwitchBudget
@@ -99,6 +101,7 @@ import Hybrid.PairPrice
 import Hybrid.RareBracket
 import Hybrid.RareStandby
 import Hybrid.Recovery
+import Hybrid.SpareSilent
 import Causeway.Burst
 import Causeway.Delay
 import Causeway.EpochExamples

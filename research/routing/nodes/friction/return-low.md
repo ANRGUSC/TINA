@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-return", "proof-multi-graph", "oracle-multi-return", "proof-multi-uniform"]
-enables: []
+enables: ["sea-return-probe"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_low.py", "command": "python scripts/experiments/return_low.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -113,4 +113,5 @@ tight actions everywhere at every slope.
 - Uses [An exact certificate for hidden changes on a matching graph](../proofs/multi-graph.md)
 - Uses [Does a silent redraw reveal too much to the optimizer?](../oracles/multi-return.md)
 - Uses [Two counts price every complete matching graph](../proofs/multi-uniform.md)
+- Enables [The loss from forcing a single probe](../sea/return-probe.md)
 - [Research index](../../INDEX.md)

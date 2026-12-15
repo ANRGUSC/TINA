@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-multi", "proof-matching-queue", "sea-spare-drift"]
-enables: ["proof-multi-twin", "proof-multi-graph", "causeway-multi"]
+enables: ["proof-multi-twin", "proof-multi-graph", "causeway-multi", "sea-return-probe"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MultiDrift.lean", "theorems": ["Routing.MultiDrift.Plan.simultaneous", "Routing.MultiDrift.Mean.fair", "Routing.MultiDrift.combine", "Routing.MultiDrift.Certificate.ceiling", "Routing.MultiDrift.Certificate.probes", "Routing.MultiDrift.Certificate.discovery", "Routing.MultiDrift.Certificate.reset", "Routing.MultiDrift.Certificate.redraw", "Routing.MultiDrift.Certificate.flag", "Routing.MultiDrift.Certificate.drift", "Routing.MultiDrift.Certificate.range", "Routing.MultiDrift.Certificate.horizon", "Routing.MultiDrift.Certificate.finite"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H71"]
@@ -145,4 +145,5 @@ real-valued limit are mathematical arguments above.
 - Enables [The value of a third automatic retry on a shared clock](../proofs/multi-twin.md)
 - Enables [An exact certificate for hidden changes on a matching graph](../proofs/multi-graph.md)
 - Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
+- Enables [The loss from forcing a single probe](return-probe.md)
 - [Research index](../../INDEX.md)

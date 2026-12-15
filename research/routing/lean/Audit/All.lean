@@ -1146,6 +1146,17 @@ import Routing
 #print axioms Pressure.topUp_input
 #print axioms Pressure.residual_room
 #print axioms Pressure.Input.residual_finite
+#print axioms Routing.ReturnProbe.opener
+#print axioms Routing.ReturnProbe.Model.exchange
+#print axioms Routing.ReturnProbe.Cover.extend
+#print axioms Routing.ReturnProbe.transport
+#print axioms Routing.ReturnProbe.force
+#print axioms Routing.ReturnProbe.Step.branches
+#print axioms Routing.ReturnProbe.Step.propagate
+#print axioms Routing.ReturnProbe.Step.preserve
+#print axioms Routing.ReturnProbe.Step.stationary
+#print axioms Routing.ReturnProbe.Rounds.bounds
+#print axioms Routing.ReturnProbe.Rounds.loss
 #print axioms Review.mass_pos
 #print axioms Review.value_gap
 #print axioms Review.recursion

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-16"
 depends_on: ["proof-ledger", "proof-matching-queue", "proof-held-rate"]
-enables: ["proof-aged-graph", "causeway-rate", "proof-joint-graph", "oracle-rate-audit", "proof-spare-held", "proof-spare-plateau", "proof-multi-mixed", "proof-return-delay", "proof-age-structure"]
+enables: ["proof-aged-graph", "causeway-rate", "proof-joint-graph", "oracle-rate-audit", "proof-spare-held", "proof-spare-plateau", "proof-multi-mixed", "proof-return-delay", "proof-age-structure", "sea-age-cycles"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MatchFlow.lean", "theorems": ["Routing.MatchFlow.boundary", "Routing.MatchFlow.packet", "Routing.MatchFlow.marginal", "Routing.MatchFlow.history", "Routing.MatchFlow.telescope", "Routing.MatchFlow.aggregate", "Routing.MatchFlow.lower", "Routing.MatchFlow.upper", "Routing.MatchFlow.packet_totals", "Routing.MatchFlow.flags", "Routing.MatchFlow.prices", "Routing.MatchFlow.lane_prices", "Routing.MatchFlow.matched", "Routing.MatchFlow.matched_total", "Routing.MatchFlow.drain", "Routing.MatchFlow.rescale"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/matching_held.py", "command": "python scripts/experiments/matching_held.py", "last_exit_code": 0}]}
 extension_hooks: ["H63"]
@@ -261,4 +261,5 @@ action and estimates on tracking errors belong to the application.
 - Enables [Which delays actually cost throughput?](multi-mixed.md)
 - Enables [Adding a relay can more than double the delay needed for a joint win](return-delay.md)
 - Enables [When dated reports determine capacity](age-structure.md)
+- Enables [One cycle controls all finite horizons](../sea/age-cycles.md)
 - [Research index](../../INDEX.md)

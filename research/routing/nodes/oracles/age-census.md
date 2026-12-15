@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-multi-mixed", "friction-age-circuit"]
-enables: ["proof-age-structure"]
+enables: ["proof-age-structure", "sea-age-rank"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_census.py", "command": "python scripts/experiments/age_census.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -94,4 +94,5 @@ The optional file has one JSON line per representative. Omit the `.gz` suffix fo
 - Uses [Which delays actually cost throughput?](../proofs/multi-mixed.md)
 - Uses [A three-link conflict breaks the circuit converse](../friction/age-circuit.md)
 - Enables [When dated reports determine capacity](../proofs/age-structure.md)
+- Enables [Four ranks witness a strict information loss](../sea/age-rank.md)
 - [Research index](../../INDEX.md)

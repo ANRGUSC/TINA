@@ -176,6 +176,8 @@
 - [Deferring transfers can cost an unbounded factor](nodes/proofs/timing.md)
 - [Which reports are enough to reverse the ranking?](nodes/proofs/visibility.md)
 - [Two directed walks certify the storage at a vertex](nodes/proofs/walks.md)
+- [One cycle controls all finite horizons](nodes/sea/age-cycles.md)
+- [Four ranks witness a strict information loss](nodes/sea/age-rank.md)
 - [How a missed slot becomes a loss](nodes/sea/capacity.md)
 - [What is a complete transcript worth?](nodes/sea/decisions.md)
 - [What one held relay command costs](nodes/sea/epoch.md)

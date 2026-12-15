@@ -57,6 +57,7 @@
 - [Raising the delivery floor can reverse the cost ranking](nodes/oracles/rate.md)
 - [Independent recovery of all five anchors](nodes/oracles/recovery.md)
 - [Independent search over schedules and information sets](nodes/oracles/search.md)
+- [Independent replay of the waiting rules and price thresholds](nodes/oracles/spare-audit.md)
 - [Replaying the queue schedules on labelled relays](nodes/oracles/spare-policy.md)
 - [A hidden redraw changes the first corner of the one-spare boundary](nodes/oracles/spare.md)
 - [Three sharp limits on optimal service with a finite buffer](nodes/proofs/ack.md)

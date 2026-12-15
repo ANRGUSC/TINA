@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-joint-graph", "proof-spare-frontier", "proof-spare-biased", "proof-spare-held", "proof-spare-plateau", "proof-aged-graph"]
-enables: ["causeway-spare"]
+enables: ["causeway-spare", "oracle-spare-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/SpareJoint.lean", "theorems": ["Routing.SpareJoint.signed", "Routing.SpareJoint.sign", "Routing.SpareJoint.expansion", "Routing.SpareJoint.increasing", "Routing.SpareJoint.late", "Routing.SpareJoint.chord", "Routing.SpareJoint.choice", "Routing.SpareJoint.saving", "Routing.SpareJoint.necessary", "Routing.SpareJoint.threshold"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/spare_joint.py", "command": "python scripts/experiments/spare_joint.py", "last_exit_code": 0}]}
 extension_hooks: ["H69", "H70"]
@@ -108,4 +108,5 @@ relation between age and survival are inputs to this arithmetic.
 - Uses [At a finite report age, stale information stops saving transmissions](spare-plateau.md)
 - Uses [A graph scaling law for stale reports](aged-graph.md)
 - Enables [Why the best use of a spare relay changes at ten slots](../../causeways/spare.md)
+- Enables [Independent replay of the waiting rules and price thresholds](../oracles/spare-audit.md)
 - [Research index](../../INDEX.md)

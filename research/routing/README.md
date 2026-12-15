@@ -1,124 +1,55 @@
-# How stale reports change the price of delivery
+# When queue feedback beats an optimal controller with delayed reports
 
-**A single queue policy can deliver more and spend fewer transmissions
-per delivery than every held controller meeting the target.** The
-[graph theorem](nodes/proofs/joint-graph.md) gives sufficient conditions,
-an explicit age threshold and a finite example. When reports arrive
-quickly, the cost ranking can reverse at exactly the same load.
+**What does it cost to keep delivering packets during interference?** In a model with two sources and three relays, queue feedback becomes cheaper at one report age. It takes a little more delay before a single queue policy can also outdeliver every eligible centralized policy.
 
-[Worked packet example](causeways/rate.md) · [Simultaneous comparison](nodes/proofs/joint-graph.md) · [Proof index](INDEX.md) · [Next questions](FRONTIER.md)
+[Worked example](causeways/spare.md) · [Two thresholds](nodes/proofs/spare-joint.md) · [All one-spare graphs](nodes/proofs/spare-biased.md) · [Delay law](nodes/proofs/spare-plateau.md) · [Proof index](INDEX.md)
 
-## Two sources, three relays, one target
+## Two sources, three relays
 
-Each source offers one packet per slot and can reach every relay.
-Each relay holds one packet. Exits retry every slot, including setup.
-A mask of working exits persists for a three-slot epoch. It is redrawn
-independently with probability $r$ at each boundary, otherwise copied.
-On a redraw the exits work independently with probability $1/2$.
-The **queue** sender coordinates from pre-slot occupancies and its own
-history. The **held** controller gets every link report after $a$
-epochs, can optimize using all previous reports and commands, and
-holds a matching for the whole epoch. It gets no additional undelayed
-queue or service feedback. Both can idle. Changing a route may consume
-one offer.
+Each source offers one packet per slot. Each relay holds at most one packet and retries its exit every slot until it works. The **queue sender** can coordinate from all queue occupancies and its own history, changing the matching every slot. The **held controller** gets all link reports after $a$ epochs, knows the statistics and can use any randomized history-dependent algorithm. It installs one matching per epoch. It gets no other service feedback. Both may idle. There is no extra setup charge in these results.
 
-Require **1.25 deliveries per slot** in expectation across the two
-sources. Count both hops, rejections, failed retries and one final
-recovery. The price is expected data attempts divided by expected
-deliveries. Take $E\to\infty$, $r\to0$ and $Er\to\infty$.
+Any two relays can be assigned to distinct sources. Each epoch lasts three slots. At each boundary, with probability $r$, redraw the three working states as independent fair bits. Otherwise copy them. The two controllers must each deliver at least **1.25 packets per slot in expectation**. Count every first hop, rejection, successful exit, failed retry and terminal drain. Price is expected attempts divided by expected deliveries.
 
-| Scaled age $ar$ | Held controller | Queue-only controller |
-|---|---|---|
-| Tends to zero | Can deliver $11/8$ at price $3$ | Every eligible policy costs at least $3+1/35$ in the limit |
-| Tends to $\log(4/3)$ | At most $41/32$ deliveries per slot and price at least $22/7$ | One policy delivers $11/8$ at price at most $34/11$ |
+Measure age in units of the mean time between redraws, so $\alpha=ar$ in the limit. For example, a report ten epochs old when the mean redraw interval is 100 epochs has scaled age 0.1. The following are limiting results as $r\to0$ and the expected number of draws grows without bound.
 
-Both controllers can meet the target in both rows. In the second row
-the same queue policy gains at least $3/32$ deliveries per slot and
-saves at least $4/77$ attempts per delivery in the limit. These are
-bounds. The exact cost under intermediate delay is still open.
+| Scaled report age | What an optimal policy can do |
+|---|---|
+| Below $0.0575689362\ldots$ | The held controller meets the target more cheaply. |
+| Between $0.0575689362\ldots$ and $0.0744918750\ldots$ | Queue feedback costs less at the target. No one queue policy can beat every eligible held policy on both metrics. |
+| Above $0.0744918750\ldots$ and below $\log(3/2)$ | One queue policy delivers more than the fastest held policy and costs less per delivery than the cheapest eligible one. |
+| Above $\log(3/2)$ | Even the best held controller falls short of the target. |
 
-The [finite proof](lean/Causeway/Spare.lean) checks the implications
-of explicit packet and observation bounds for $r=1/65536$, age
-19,000 epochs and $E\ge268435456$. This is a sufficient horizon for the proof. Deployment thresholds
-would need separate measurements.
+The first two thresholds mark equality of the respective benchmarks. At $\log(3/2)$ limiting held capacity equals the floor. Finite feasibility there needs a separate argument.
 
-## What generalizes
+![At the five-quarter floor the price lines cross at 0.05757. At held capacity they cross at 0.07449. At lower floors on arbitrary matching graphs the held price reaches four at 1.30656.](spare.svg)
 
-* On a finite bipartite source–relay graph let $m$ be maximum
-  matching size, $s$ the common live probability and $U$ the mean
-  maximum matching size into the live set. For common scaled age
-  $ar\to\alpha$, [optimal held throughput](nodes/proofs/aged-graph.md)
-  tends to $sm+e^{-\alpha}(U-sm)$. The excess above $sm$ halves
-  every $\log(2)/r$ additional epochs of delay to leading order.
-  A finite calculation handles unequal ages and correlated failures.
-* With independent common-$s$ exits, [queue feedback](nodes/proofs/matching-queue.md)
-  buys exactly $sm$ aggregate deliveries per slot at limiting
-  price $1+1/s$. The result also describes the vector of source
-  guarantees. [Timely held matching](nodes/proofs/matching-held.md)
-  can pay that price up to $U$. A prefix calculation gives the full
-  cost curve for unequal exit availabilities.
-* With more than $m$ usable relays, common $0<s<1$ and all singleton
-  live sets possible, [one spare suffices](nodes/proofs/joint-graph.md)
-  for a persistent simultaneous advantage at large enough scaled age.
-  This result allows correlated exits.
-* [Finite information states](nodes/sea/rate-general.md) give an
-  approximation of the entire achievable region under separate
-  regularity assumptions. At $r=c/E$ the error is $O(E^{-1/3})$.
-  Interior delivery floors inherit that bound. The top feasible
-  rate can behave differently.
+At **$\alpha=0.10$**, flip one coin before traffic. With probability $14/15$ always fill as many vacancies as possible, preferring the previous pair. Otherwise operate a fixed pair. This policy delivers **1.35 per slot at $83/27\approx3.0741$ attempts per delivery**. Every held policy delivers less than 1.34, and every eligible one costs more than 3.098 attempts per delivery. The [proof and rational bounds](nodes/proofs/spare-joint.md) compare against the two best held values separately. The [held policy](nodes/proofs/spare-held.md) explains why reserving a position for a recently used relay is worth the lost opportunities when reports are fresh.
 
-![Two experiments on delivery prices and delay](rate.svg)
+## Which effects survive changes of graph?
 
-## One source and the original command menu
+**One extra relay.** Remove isolated relays. Let $M$ be the largest number of simultaneous first hops to distinct relays. If there are $M+1$ usable relays, let $d$ count the labels that can individually be removed without lowering $M$. Under independent redraw bits of common success probability $s$, the least queue price is $2+(1-s)/s$ through rate $sM$. Capacity is $sM+s-s^d$. Between these rates the minimum **attempts per slot** follows a straight line exactly when
+$$
+ b\le1+s^{-d}.
+$$
+For longer holds a queue sender can profitably wait in the opening slot. The [calculator](scripts/experiments/spare_frontier.py) returns every corner, an optimal schedule and the mixing probabilities for the requested floor. On three fair competing relays the transition is from nine to ten slots. At $5/4$ the optimum moves from $107/35$ to $1083/355$. The change is small. The structural result is knowing exactly when the old policy stops being optimal, even when the interference change is hidden.
 
-The left plot uses the earlier three-relay law, with mask weights
-1 on empty and full and 5 otherwise. A sender must choose a relay.
-There is no free idle. The [optimal queue schedule](nodes/proofs/queue-rate.md)
-allocates time to waiting by changing routes, using one lane and
-searching. The [optimal held cost](nodes/proofs/held-rate.md) is
-independent of the fixed positive delivery floor below $31/32$
-in the rare-redraw limit with fixed positive ages.
+**A shared clock.** A relay on a separate route can reveal that the link states were redrawn. Each fair relay monitored this way halves the chance of missing a redraw through those observations. The [price calculation](nodes/proofs/spare-side.md) shows a strict benefit even with independent link states at the instant of redraw. With biased bits, [which queue pattern recurs](nodes/proofs/spare-biased.md) matters. Separately, for two jointly matchable fair exits with correlated states, [the price at floor one half](nodes/proofs/spare-corr.md) beats three exactly when the absolute correlation exceeds $1/b$.
 
-* For a floor below $3107936/5651407\approx54.994\%$ the
-  [limiting price curves cross once](nodes/proofs/price-cross.md)
-  as $c=Er$ grows. At half rate the crossing lies between
-  64.99554532 and 64.99554533. At or above the critical floor,
-  held is cheaper at every finite $c$. A [fixed-probability
-  comparison](nodes/proofs/fixed-rate.md) and [finite bounds](nodes/proofs/sharp-fixed.md)
-  cover other regimes.
-* [Giving only the queue policy a true idle](nodes/hybrid/idle.md)
-  moves the many-redraw cost boundary to about 83.256%. This
-  asymmetric diagnostic shows why the menu matters. The graph
-  comparison above gives **both** classes the option to idle.
-* For **delivery** instead of price, with two age-one reports,
-  the scaled crossing drops from 0.185318 to 0.172201 when the
-  third report reaches [age two](nodes/proofs/slow-short.md).
-  It stays there for all larger sublinear ages, then falls with
-  [proportional delay](nodes/proofs/slow-limit.md) until it reaches
-  the no-report plateau near 0.099667.
+**An age limit on the value of information.** On any bipartite matching graph with common success probability $s$ and common delay, the optimal held price at every floor below $s^2M$ rises from $2+(1-s)/s$ to $2/s$, then stays there. With fair exits it reaches four at $\alpha\approx1.30656$. At that point delayed reports may still help deliver more packets. The [age law](nodes/proofs/spare-plateau.md) allows correlated redraws, gives mixed-age bounds and states the conditions for growing networks. The [joint crossing](nodes/proofs/spare-joint.md) applies on every one-spare graph with independent redraw bits at these low floors.
 
-## Reproduce and inspect
+## Interpretation and verification
+
+These theorems isolate queue feedback, stale reports and mandatory commitment. They leave out control traffic and use unit relay buffers. Aggregate delivery includes terminal recovery. A missed offer, an overflow rejection and a failed exit are different events. The comparison does not identify all losses as tail drops or prove universal dominance of BCP over CTP. The queue sender can coordinate across nodes. A deployed protocol would have to realize that information pattern.
 
 From `research/routing` with Python 3.12 and Lean 4.19.0 run
 
 ```sh
-python3 scripts/experiments/rate_frontier.py --epochs 2 --copy 1/2 --floor 1/2
-python3 scripts/experiments/queue_rate.py --scale 65 --floor 1/2
-python3 scripts/experiments/aged_graph.py
+python scripts/experiments/spare_frontier.py --graph 3 6 --slots 10 --floor 5/4
+python scripts/experiments/spare_joint.py
+python scripts/experiments/spare_plateau.py
 uv run python scripts/verify.py --clean
 ```
 
-The [finite optimizer](nodes/proofs/rate-frontier.md) returns
-feasibility, the minimum pooled price and the attaining program keys and
-mixing probabilities. The [independent replay](nodes/oracles/rate-audit.md)
-and [verification receipt](.rising-sea/verification.json) distinguish
-Lean-checked implications and packet proofs, exact numerical checks
-and written proofs of the stochastic and limiting arguments.
+The graph arguments, stochastic conditioning and limiting constructions are written proofs. Lean verifies finite count identities, continuation arguments, bounds and arithmetic implications under explicit hypotheses. The [independent audit](nodes/oracles/spare-audit.md), [labelled packet replay](nodes/oracles/spare-policy.md) and [verification receipt](.rising-sea/verification.json) give the scope and checks.
 
-These are controlled routing models. A packet lost to setup, a full
-buffer rejection and a failed exit are different events. A higher
-delivery rate need not mean fewer tail drops alone. Queue-only
-matching here allows coordination. It does not establish a universal
-ordering of BCP, CTP and centralized deployments.
-
-[Reusable results](HOOKS.md) · [Research workflow](skills/rising-sea-research-engine/SKILL.md) · [Checkpoint](.rising-sea/state.json) · [Previous delay results](cycle-five.md) · [Three metrics](cycle-four.md) · [Controller information](cycle-three.md) · [Admission on graphs](cycle-two.md) · [Initial routing comparisons](cycle-one.md)
+[Next questions](FRONTIER.md) · [Reusable lemmas](HOOKS.md) · [Research workflow](skills/rising-sea-research-engine/SKILL.md) · [Checkpoint](.rising-sea/state.json) · [Earlier work on delivery floors](cycle-six.md) · [Earlier delay results](cycle-five.md)

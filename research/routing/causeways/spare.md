@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-spare", "proof-spare-hidden", "proof-spare-count", "proof-spare-demo", "proof-spare-frontier", "proof-spare-biased", "proof-spare-held", "proof-spare-plateau", "proof-spare-corr", "oracle-spare-policy", "oracle-spare", "proof-spare-joint"]
-enables: []
+enables: ["oracle-spare-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/HiddenTen.lean", "theorems": ["Routing.HiddenTen.shadow", "Routing.HiddenTen.marks", "Routing.HiddenTen.supports", "Routing.HiddenTen.relaxed", "Routing.HiddenTen.fixed", "Routing.HiddenTen.mixed", "Routing.HiddenTen.either_failure", "Routing.HiddenTen.search", "Routing.HiddenTen.interpolate", "Routing.HiddenTen.floor_five_quarters", "Routing.HiddenTen.at_five_quarters", "Routing.HiddenTen.floor_six_fifths", "Routing.HiddenTen.at_six_fifths", "Routing.HiddenTen.announced", "Routing.HiddenTen.announced_floor", "Routing.HiddenTen.flag_gap"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/SparePrice.lean", "theorems": ["Routing.SparePrice.bounded", "Routing.SparePrice.probe", "Routing.SparePrice.batch", "Routing.SparePrice.fresh", "Routing.SparePrice.short_rows", "Routing.SparePrice.ten_rows", "Routing.SparePrice.up_to_nine", "Routing.SparePrice.floor_short", "Routing.SparePrice.at_ten", "Routing.SparePrice.floor_ten"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/spare_plot.py", "command": "python scripts/experiments/spare_plot.py", "last_exit_code": 0}, {"path": "scripts/experiments/spare_frontier.py", "command": "python scripts/experiments/spare_frontier.py", "last_exit_code": 0}, {"path": "scripts/experiments/spare_policy.py", "command": "python scripts/experiments/spare_policy.py", "last_exit_code": 0}, {"path": "scripts/experiments/spare_oracle.py", "command": "python scripts/experiments/spare_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -84,7 +84,7 @@ At ten slots each adjacent pair meets one of the three lines with equality. Choo
 
 ## Reproduce the example
 
-The masks 3 and 6 encode $AB$ and $BC$. Schedules `[1]` and `[2]` denote Mixed and Either. The output `t` is attempts per slot. Use Python 3.10 or newer and the pinned Lean 4.19.0 from the routing directory.
+In the [frontier calculator](../scripts/experiments/spare_frontier.py), the masks 3 and 6 encode $AB$ and $BC$. Schedules `[1]` and `[2]` denote Mixed and Either. The output `t` is attempts per slot. Use Python 3.10 or newer and the pinned Lean 4.19.0 from the routing directory.
 
 ```sh
 python scripts/experiments/spare_frontier.py --graph 3 6 --slots 10 --floor 5/4
@@ -95,7 +95,7 @@ lake build
 lake env lean -DwarningAsError=true Audit/All.lean
 ```
 
-[HiddenTen.lean](../lean/Causeway/HiddenTen.lean) proves the three lines from the counts, checks the four rows given their count equations and verifies the optimal coin and prices. [SparePrice.lean](../lean/Causeway/SparePrice.lean) gives finite bounds including the short case. [The replay](../scripts/experiments/spare_policy.py) counts actual attempts from labelled queues. [The independent calculation](../scripts/experiments/spare_oracle.py) maximizes one-epoch certificate residuals over small action trees. The probability arguments and limiting constructions here are mathematical proofs in prose. The [general solution](../nodes/proofs/spare-biased.md) handles arbitrary common success probability and all one-spare graphs. The [held comparison](../nodes/proofs/spare-held.md) prices arbitrary centralized decisions made with delayed reports.
+[HiddenTen.lean](../lean/Causeway/HiddenTen.lean) proves the three lines from the counts, checks the four rows given their count equations and verifies the optimal coin and prices. [SparePrice.lean](../lean/Causeway/SparePrice.lean) gives finite bounds including the short case. [The replay](../scripts/experiments/spare_policy.py) counts actual attempts from labelled queues. [The independent calculation](../scripts/experiments/spare_oracle.py) maximizes one-epoch certificate residuals over small action trees. The probability arguments and limiting constructions here are mathematical proofs in prose. The [general solution](../nodes/proofs/spare-biased.md) handles arbitrary common success probability and all one-spare graphs. The [held comparison](../nodes/proofs/spare-held.md) prices arbitrary centralized decisions with delayed reports and a required hold. The [figure generator](../scripts/experiments/spare_plot.py) draws both delay thresholds.
 
 ## Connected nodes
 
@@ -111,4 +111,5 @@ lake env lean -DwarningAsError=true Audit/All.lean
 - Uses [Replaying the queue schedules on labelled relays](../nodes/oracles/spare-policy.md)
 - Uses [A hidden redraw changes the first corner of the one-spare boundary](../nodes/oracles/spare.md)
 - Uses [When one queue policy beats every eligible held policy on both measures](../nodes/proofs/spare-joint.md)
+- Enables [Independent replay of the waiting rules and price thresholds](../nodes/oracles/spare-audit.md)
 - [Research index](../INDEX.md)

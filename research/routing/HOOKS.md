@@ -117,3 +117,20 @@ questions beyond those two examples.
 | H62 | [MatchTests](lean/Sea/MatchTests.lean) · `omission_cost`, `vector`, `premium` | Common availability and arbitrary graph counts. Sharpen the premium above the least-cost vector region on graphs with one spare relay. |
 | H63 | [MatchFlow](lean/Sea/MatchFlow.lean) · `packet`, `telescope`, `prices`, `lane_prices` | Arbitrary holds of at least two slots and heterogeneous relay marginals. Add differentiated source guarantees or first-hop costs. |
 | H64 | [AgedGraph](lean/Sea/AgedGraph.lean) · `silent`, `optimum`, `premium` | Mixed-age gaps, weighted histories and a matching extension hypothesis. Close the remaining cost interval for positive scaled age or replace the common clock with separate clocks. |
+
+## From one spare relay to a delay threshold
+
+The [worked example](causeways/spare.md) takes the path through
+[HiddenTen](lean/Causeway/HiddenTen.lean). [SparePrice](lean/Causeway/SparePrice.lean)
+provides an independent short-epoch certificate. [SpareJoint](lean/Causeway/SpareJoint.lean)
+handles simultaneous strict comparisons. The following results can also
+be used without specializing to two sources, three relays or fair bits.
+
+| ID | Declaration | Generalization and next use |
+|---|---|---|
+| H65 | [SpareDrift](lean/Sea/SpareDrift.lean) · `probes`, `Certificate.drift`, `Certificate.finite` | Bound adaptive batches and arbitrary partial openings with a potential. Search for a certificate when two spare labels can be tested in sequence. |
+| H66 | [SpareCount](lean/Sea/SpareCount.lean) · `ledger`, `epochs`, `line`, `longFloor` | Retain recovery, redraw and finite boundary charges with arbitrary success weights. Compute when a strict cost gap survives on a finite run. |
+| H67 | [SpareSilent](lean/Hybrid/SpareSilent.lean) · `Rule.coupled`, `Rule.dichotomy`, `finite` | Couple indistinguishable tests with arbitrary history updates. Permit changing evidence from another circuit and measure the value of exposing its final bit. |
+| H68 | [SpareAllocation](lean/Sea/SpareAllocation.lean) · `repair`, `topUp`, `dominates`, `allocation` | Weighted repairs and allocation with tied gains for many conditional rows. Test source-specific rewards or noisy monitors whose probabilities depend on earlier decisions. |
+| H69 | [SpareAge](lean/Sea/SpareAge.lean) · `Table.probe`, `Table.step`, `Table.tight` | A bounded waiting table to price the option of returning to a relay. Add an explicit resource cost for every position reserved on a dead report. |
+| H70 | [SparePlateau](lean/Sea/SparePlateau.lean) · `strongProbe`, `combine`, `premium`, `rank` | Separate live and dead transition weights, cap a signed price and retain protected matching rank. Test relay-specific marginals or report ages at the boundary of attainable load. |

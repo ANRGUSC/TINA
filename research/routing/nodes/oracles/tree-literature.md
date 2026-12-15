@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["sea-tree-model", "oracle-age-literature"]
-enables: []
+enables: ["proof-tree-detect", "proof-tree-lag"]
 refuted_by: []
 artifacts: {"lean": [], "python": []}
 extension_hooks: []
@@ -89,4 +89,6 @@ These are checks on possible explanations. The experiments vary load, topology, 
 
 - Uses [The local radio and the two forwarding rules](../sea/tree-model.md)
 - Uses [Which parts of the age and feedback results follow from prior work?](age-literature.md)
+- Enables [How many failures before the first switch?](../proofs/tree-detect.md)
+- Enables [What one noisy acknowledgement buys between two report ages](../proofs/tree-lag.md)
 - [Research index](../../INDEX.md)

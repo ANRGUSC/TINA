@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["sea-tree-model", "anchor-five"]
-enables: []
+enables: ["proof-tree-detect", "proof-tree-lag"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_sim.py", "command": "python scripts/experiments/tree_sim.py", "last_exit_code": 0}, {"path": "anchors/scripts/tree_anchors.py", "command": "python anchors/scripts/tree_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -51,4 +51,6 @@ Use `K=16, R=2, W=1, gain=10, mode="fixed", delay=2`. Offer packets in frames 0 
 
 - Uses [The local radio and the two forwarding rules](../nodes/sea/tree-model.md)
 - Uses [Five paired traces](ANCHORS.md)
+- Enables [How many failures before the first switch?](../nodes/proofs/tree-detect.md)
+- Enables [What one noisy acknowledgement buys between two report ages](../nodes/proofs/tree-lag.md)
 - [Research index](../INDEX.md)

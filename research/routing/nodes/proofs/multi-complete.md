@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-uniform", "proof-multi-graph", "proof-multi-four"]
-enables: ["causeway-multi"]
+enables: ["causeway-multi", "oracle-multi-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/multi_complete.py", "command": "python scripts/experiments/multi_complete.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -159,4 +159,5 @@ with no finite-horizon approximation guarantee from this calculator.
 - Uses [An exact certificate for hidden changes on a matching graph](multi-graph.md)
 - Uses [When to try the fourth relay](multi-four.md)
 - Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
+- Enables [Independent replay of the shared and mixed observations](../oracles/multi-audit.md)
 - [Research index](../../INDEX.md)

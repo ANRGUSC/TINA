@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-multi-drift", "anchor-multi", "proof-spare-side", "proof-matching-queue"]
-enables: ["proof-multi-four", "oracle-multi-return", "proof-multi-alarm", "causeway-multi"]
+enables: ["proof-multi-four", "oracle-multi-return", "proof-multi-alarm", "causeway-multi", "oracle-multi-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/MultiTwin.lean", "theorems": ["Routing.MultiTwin.capacity", "Routing.MultiTwin.advance", "Routing.MultiTwin.length", "Routing.MultiTwin.initial", "Routing.MultiTwin.bounded", "Routing.MultiTwin.probe", "Routing.MultiTwin.mixed", "Routing.MultiTwin.allRows", "Routing.MultiTwin.tight", "Routing.MultiTwin.counts", "Routing.MultiTwin.copy_bound", "Routing.MultiTwin.exceptional", "Routing.MultiTwin.finite", "Routing.MultiTwin.strict"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/multi_twin.py", "command": "python scripts/experiments/multi_twin.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -280,4 +280,5 @@ argument are supplied by the mathematical proof and packet replay.
 - Enables [Does a silent redraw reveal too much to the optimizer?](../oracles/multi-return.md)
 - Enables [How much can a whole graph gain from being told that interference changed?](multi-alarm.md)
 - Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
+- Enables [Independent replay of the shared and mixed observations](../oracles/multi-audit.md)
 - [Research index](../../INDEX.md)

@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-multi", "proof-multi-twin", "proof-multi-cross", "proof-multi-alarm", "proof-multi-limit", "proof-multi-uniform", "proof-multi-graph", "proof-multi-four", "proof-multi-complete", "oracle-multi-return", "sea-multi-drift"]
-enables: []
+enables: ["oracle-multi-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/MultiTwin.lean", "theorems": ["Routing.MultiTwin.capacity", "Routing.MultiTwin.advance", "Routing.MultiTwin.length", "Routing.MultiTwin.initial", "Routing.MultiTwin.bounded", "Routing.MultiTwin.probe", "Routing.MultiTwin.mixed", "Routing.MultiTwin.allRows", "Routing.MultiTwin.tight", "Routing.MultiTwin.counts", "Routing.MultiTwin.copy_bound", "Routing.MultiTwin.exceptional", "Routing.MultiTwin.finite", "Routing.MultiTwin.strict"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/multi_plot.py", "command": "python scripts/experiments/multi_plot.py", "last_exit_code": 0}, {"path": "scripts/experiments/multi_twin.py", "command": "python scripts/experiments/multi_twin.py", "last_exit_code": 0}, {"path": "scripts/experiments/multi_complete.py", "command": "python scripts/experiments/multi_complete.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -85,6 +85,8 @@ lake build Causeway.MultiTwin
 
 The [general graph comparison](../nodes/proofs/multi-cross.md) uses the entire price curve to locate an age beyond which both rate and price favor queues. The [monitor bound](../nodes/proofs/multi-alarm.md) quantifies how close many queues can come to a perfect announcement.
 
+The [mixed-age test](../nodes/proofs/multi-mixed.md) identifies which reports matter to the held capacity. For the separate four-relay example, [rebuild the plot](../scripts/experiments/multi_plot.py) or [compute the price curve](../scripts/experiments/multi_complete.py).
+
 ## Connected nodes
 
 - Uses [What can one group learn from another group's retries?](../anchors/multi.md)
@@ -98,4 +100,5 @@ The [general graph comparison](../nodes/proofs/multi-cross.md) uses the entire p
 - Uses [An exact price calculator for any complete matching graph](../nodes/proofs/multi-complete.md)
 - Uses [Does a silent redraw reveal too much to the optimizer?](../nodes/oracles/multi-return.md)
 - Uses [A finite upper bound from the first slot that reveals a redraw](../nodes/sea/multi-drift.md)
+- Enables [Independent replay of the shared and mixed observations](../nodes/oracles/multi-audit.md)
 - [Research index](../INDEX.md)

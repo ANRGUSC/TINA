@@ -134,3 +134,15 @@ be used without specializing to two sources, three relays or fair bits.
 | H68 | [SpareAllocation](lean/Sea/SpareAllocation.lean) · `repair`, `topUp`, `dominates`, `allocation` | Weighted repairs and allocation with tied gains for many conditional rows. Test source-specific rewards or noisy monitors whose probabilities depend on earlier decisions. |
 | H69 | [SpareAge](lean/Sea/SpareAge.lean) · `Table.probe`, `Table.step`, `Table.tight` | A bounded waiting table to price the option of returning to a relay. Add an explicit resource cost for every position reserved on a dead report. |
 | H70 | [SparePlateau](lean/Sea/SparePlateau.lean) · `strongProbe`, `combine`, `premium`, `rank` | Separate live and dead transition weights, cap a signed price and retain protected matching rank. Test relay-specific marginals or report ages at the boundary of attainable load. |
+
+## From shared retries to arbitrary matching graphs
+
+The [two-group example](causeways/multi.md) instantiates [MultiTwin](lean/Causeway/MultiTwin.lean). These reusable arguments are independent of the particular potential table.
+
+| ID | Declaration | Generalization and next use |
+|---|---|---|
+| H71 | [MultiDrift](lean/Sea/MultiDrift.lean) · `Plan.simultaneous`, `Certificate.probes`, `Certificate.finite` | Arbitrary state, test and action types, compulsory batches and adaptive histories. Price a probe whose status is hidden by simultaneous observations on another route. |
+| H72 | [MultiBlock](lean/Sea/MultiBlock.lean) · `decode`, `Trial.lastHistory`, `Trial.excess`, `budget` | Label predicates, branching trials and separate virtual and physical occupancies. Couple a skipped observation to a later queue report under overlapping interference. |
+| H73 | [MultiCross](lean/Sea/MultiCross.lean) · `deficit`, `retained`, `search`, `interval` | General rank increments, retention, and cleared price inequalities. Sharpen the bound of one mean interval or track constraints that bind near capacity. |
+| H74 | [MultiAlarm](lean/Sea/MultiAlarm.lean) · `thinning`, `survival`, `threshold`, `bounded` | Biased bit words, latent alarms and residual packets over arbitrary interval lengths. Replace a dedicated set of monitors by tests a sender makes anyway. |
+| H75 | [MultiMixed](lean/Sea/MultiMixed.lean) · `criterion`, `witness`, `order`, `optimal`, `reveal`, `diminishing` | Hereditary feasibility with minimal obstructions and nested ranks. Test unequal live probabilities and characterize which report orders retain simultaneous optimality. |

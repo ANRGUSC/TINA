@@ -193,6 +193,10 @@ opening tests already suffice, since either $m$ work or every label
 was tested. This realizes the chain by the return argument above. For
 $K_{2,4}$ its stationary mean is $1377/728$.
 
+## Replaying finite instances
+
+The argument for arbitrary rank is a written proof. The [four-relay checker](../../scripts/experiments/multi_four.py) expands the small case into individual schedules. The [complete-graph calculator](../../scripts/experiments/multi_complete.py) checks the reduced inequalities and stationary rates at each requested size. Its [instructions](multi-complete.md) give examples and complexity limits.
+
 ## Connected nodes
 
 - Uses [An exact certificate for hidden changes on a matching graph](multi-graph.md)

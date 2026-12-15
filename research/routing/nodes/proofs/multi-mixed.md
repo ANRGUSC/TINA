@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-cross", "proof-aged-graph", "proof-matching-held", "proof-spare-circuits"]
-enables: []
+enables: ["oracle-multi-audit"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MultiMixed.lean", "theorems": ["Routing.MultiMixed.combine", "Routing.MultiMixed.criterion", "Routing.MultiMixed.witness", "Routing.MultiMixed.fair", "Routing.MultiMixed.order", "Routing.MultiMixed.optimal", "Routing.MultiMixed.reveal", "Routing.MultiMixed.diminishing"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/multi_mixed.py", "command": "python scripts/experiments/multi_mixed.py", "last_exit_code": 0}]}
 extension_hooks: ["H75"]
@@ -22,7 +22,7 @@ extension_hooks: ["H75"]
 
 Use [held matchings](matching-held.md) on any fixed finite bipartite graph, with $d$ usable relays, maximum matching size $M$, one offer per source per slot, unit relay buffers, automatic retries and a final successful drain. At each boundary independently redraw the whole mask with probability $r$, copying otherwise. A redraw gives independent live bits with common probability $0<s<1$. Put $q=1-s$. Use stationary monitoring. Hold one matching for all $b\ge2$ slots of each epoch, with free changes at the boundary. Every selected edge attempts every slot. Both controllers may idle. The held controller receives only reports, remembers its commands and may use independent coins. The queue policy can coordinate on all occupancies every slot. Rates count expected deliveries per traffic slot, prices divide expected total attempts by expected deliveries.
 
-Each report has its own positive integer age $a_i$, fixed during a run. Sort by increasing age, breaking ties consistently. As $r\to0$ and $Er\to\infty$, write $\alpha_i=\lim r a_i\in[0,\infty]$ and $z_i=e^{-\alpha_i}$. The case $\alpha_i=0$ still excludes feedback from the current epoch. It describes a delay negligible compared with the mean interval between redraws.
+Each report has its own positive integer age $a_i$, fixed during a run. In epoch $n$ the report on relay $i$ gives its live bit at epoch $n-a_i$, including any date before traffic began. Sort by increasing age, breaking ties consistently. As $r\to0$ and $Er\to\infty$, write $\alpha_i=\lim r a_i\in[0,\infty]$ and $z_i=e^{-\alpha_i}$. The case $\alpha_i=0$ still excludes feedback from the current epoch. It describes a delay negligible compared with the mean interval between redraws.
 
 **Optimal held rule for throughput.** Visit reported-live labels from youngest report to oldest. Then visit reported-dead labels from oldest to youngest. Keep a label whenever the accumulated labels can still be covered by some matching. Rematching sources as the list grows is permitted. Install a matching covering the final set. No posterior or change detector is needed. The result is exact for expected live opportunities at finite ages and asymptotically exact for deliveries. A throughput optimizer can spend more attempts than a policy aimed at a lower rate.
 
@@ -68,7 +68,7 @@ $$
  Y-H\ \ge\ (1-e^{-\alpha_*})s^{|C|-1}q^{d-|C|+1}>0.
 $$
 
-Conversely suppose no two labels of positive scaled age lie in a common circuit. Use just the reports with scaled age zero. They all agree with the current bits with probability tending to one. Take a basis $B$ of their live labels and include **every** remaining unreported label that is individually matchable together with $B$. The union is matchable. Otherwise a minimal obstruction would have to contain at least two of these remaining labels. On every completion the omitted observed successes and the excluded unreported labels are already spanned by $B$. The live part of the chosen set therefore has full live rank. This achieves $Y$. Labels here can share a source and still belong to different circuits, so testing for a shared neighbor alone would be insufficient.
+Conversely suppose no two labels of positive scaled age lie in a common circuit. Use just the reports with scaled age zero. They all agree with the current bits with probability tending to one. Take a basis $B$ of their live labels and include **every** remaining unreported label that is individually matchable together with $B$. The union is matchable. Otherwise a minimal obstruction would have to contain at least two of these remaining labels. On every completion the omitted observed successes and the excluded unreported labels are already spanned by $B$. The live part of the chosen set therefore has full live rank. This achieves $Y$. Sharing a source does not imply sharing a circuit. With source neighborhoods $\{0,1,2\}$ and $\{2\}$, relays zero and two share a source. The only circuit is $\{0,1\}$.
 
 ## Simultaneous gains when some reports remain fast
 
@@ -99,7 +99,7 @@ Indeed until the elapsed scaled time reaches $\log16$ only the fast labels can c
 
 ## Reproduce a graph
 
-The [calculator](../../scripts/experiments/multi_mixed.py) accepts one neighborhood bit mask per source, with relay zero the low bit. Supply the survival factors $e^{-\alpha_i}$ as fractions in label order. Optional `--reports` is a bit mask of reported-live labels. It returns a throughput-maximizing relay set. Ties in scaled age are broken in label order. Use the actual age order for the finite live-opportunity result. The calculation enumerates subsets, so it is intended for small inputs.
+The [calculator](../../scripts/experiments/multi_mixed.py) accepts one neighborhood bit mask per source, with relay zero the low bit. Supply the survival factors $e^{-\alpha_i}$ as fractions in label order. Optional `--reports` is a bit mask of reported-live labels. It returns a throughput-maximizing relay set. The age order breaks ties by increasing index. The reported-dead pass reverses that order. Use the actual age order for the finite live-opportunity result. The calculation enumerates subsets, so it is intended for small inputs.
 
 ```sh
 python scripts/experiments/multi_mixed.py --graph 7 7 --survival 1 1/2 0 --reports 1
@@ -146,4 +146,5 @@ $286/93<17/5$.
 - Uses [A graph scaling law for stale reports](aged-graph.md)
 - Uses [The full cost and delivery boundary for a held matching on any bipartite graph](matching-held.md)
 - Uses [One spare on a graph](spare-circuits.md)
+- Enables [Independent replay of the shared and mixed observations](../oracles/multi-audit.md)
 - [Research index](../../INDEX.md)

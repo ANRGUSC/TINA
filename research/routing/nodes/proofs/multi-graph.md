@@ -88,13 +88,15 @@ For a delivery target $\rho$ the least failed exits per slot are bounded below b
 
 If a hold certificate fails the test, its bound still applies. The failure alone does not prove a strict gap. The distinction matters on asymmetric graphs, where labels of equal cardinality can have quite different continuation values.
 
+See [MultiDrift](../../lean/Sea/MultiDrift.lean) for the finite batch and history inequalities with common independent bit weights. The general conditional laws and return construction are proved here in prose.
+
 ## Connected nodes
 
 - Uses [A convergent finite optimization for arbitrary queue histories](multi-limit.md)
 - Uses [A finite upper bound from the first slot that reveals a redraw](../sea/multi-drift.md)
 - Uses [One spare on a graph](spare-circuits.md)
 - Enables [Two counts price every complete matching graph](multi-uniform.md)
-- Enables [A matchable first probe can have a strict cost](../friction/multi-basis.md)
+- Enables [Every matchable first probe is tight](../friction/multi-basis.md)
 - Enables [Does a silent redraw reveal too much to the optimizer?](../oracles/multi-return.md)
 - Enables [How much can a whole graph gain from being told that interference changed?](multi-alarm.md)
 - Enables [An exact price calculator for any complete matching graph](multi-complete.md)

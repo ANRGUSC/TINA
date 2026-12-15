@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-multi", "proof-multi-graph", "proof-multi-twin", "proof-multi-four", "friction-multi-basis"]
-enables: ["causeway-multi"]
+enables: ["causeway-multi", "oracle-multi-audit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/multi_oracle.py", "command": "python scripts/experiments/multi_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -146,6 +146,7 @@ that a controller observes the end of an actual redraw stretch.
 - Uses [An exact certificate for hidden changes on a matching graph](../proofs/multi-graph.md)
 - Uses [The value of a third automatic retry on a shared clock](../proofs/multi-twin.md)
 - Uses [When to try the fourth relay](../proofs/multi-four.md)
-- Uses [A matchable first probe can have a strict cost](../friction/multi-basis.md)
+- Uses [Every matchable first probe is tight](../friction/multi-basis.md)
 - Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
+- Enables [Independent replay of the shared and mixed observations](multi-audit.md)
 - [Research index](../../INDEX.md)

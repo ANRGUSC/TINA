@@ -1,6 +1,6 @@
 ---
 id: "friction-multi-basis"
-title: "A matchable first probe can have a strict cost"
+title: "Every matchable first probe is tight"
 state: "S5"
 track: "hybrid"
 status: "refuted"
@@ -14,7 +14,7 @@ artifacts: {"lean": [], "python": [{"path": "scripts/experiments/multi_oracle.py
 extension_hooks: []
 ---
 
-# A matchable first probe can have a strict cost
+# Every matchable first probe is tight
 
 **Refuted claim.** At empty marks, every singleton covered by a
 matching is a tight probe in the hidden-redraw Bellman equations.

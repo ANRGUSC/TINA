@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph"]
-enables: []
+enables: ["proof-return-flag"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/ReturnMass.lean", "theorems": ["Routing.ReturnMass.Law.factor", "Routing.ReturnMass.Law.score", "Routing.ReturnMass.Tree.potential", "Routing.ReturnMass.Tree.live", "Routing.ReturnMass.Tree.attenuation"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H77"]
@@ -79,4 +79,5 @@ given above.
 ## Connected nodes
 
 - Uses [An exact certificate for hidden changes on a matching graph](../proofs/multi-graph.md)
+- Enables [How much can perfect change notifications save on an arbitrary graph?](../proofs/return-flag.md)
 - [Research index](../../INDEX.md)

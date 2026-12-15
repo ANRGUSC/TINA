@@ -138,6 +138,7 @@
 - [From packet transitions to two optimal private coins](nodes/proofs/rate-special.md)
 - [Is it worth changing routes for a single hold?](nodes/proofs/reconfigure.md)
 - [Measure the cost of refusing before queues settle](nodes/proofs/residual.md)
+- [How much can perfect change notifications save on an arbitrary graph?](nodes/proofs/return-flag.md)
 - [When a fifth relay first lowers the price on an asymmetric graph](nodes/proofs/return-frontier.md)
 - [A strict gap after a silent redraw on three correlated relays](nodes/proofs/return-gap.md)
 - [Which future reviews change the decision now?](nodes/proofs/review.md)

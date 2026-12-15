@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-return", "proof-multi-graph", "proof-multi-complete", "proof-multi-limit", "proof-multi-uniform", "friction-multi-basis"]
-enables: []
+enables: ["proof-return-flag"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_frontier.py", "command": "python scripts/experiments/return_frontier.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -276,4 +276,5 @@ also checks legality for 8,000 physical slots with frequent changes.
 - Uses [A convergent finite optimization for arbitrary queue histories](multi-limit.md)
 - Uses [Two counts price every complete matching graph](multi-uniform.md)
 - Uses [Every matchable first probe is tight](../friction/multi-basis.md)
+- Enables [How much can perfect change notifications save on an arbitrary graph?](return-flag.md)
 - [Research index](../../INDEX.md)

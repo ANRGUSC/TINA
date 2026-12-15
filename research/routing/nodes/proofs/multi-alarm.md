@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph", "proof-multi-cross", "proof-spare-circuits", "proof-multi-twin"]
-enables: ["causeway-multi"]
+enables: ["causeway-multi", "proof-return-flag"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MultiAlarm.lean", "theorems": ["Routing.MultiAlarm.heaviest", "Routing.MultiAlarm.constant", "Routing.MultiAlarm.separate", "Routing.MultiAlarm.thinning", "Routing.MultiAlarm.entry", "Routing.MultiAlarm.survival", "Routing.MultiAlarm.average", "Routing.MultiAlarm.support", "Routing.MultiAlarm.price", "Routing.MultiAlarm.bernoulli", "Routing.MultiAlarm.halve", "Routing.MultiAlarm.threshold", "Routing.MultiAlarm.fair", "Routing.MultiAlarm.bounded"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/multi_alarm.py", "command": "python scripts/experiments/multi_alarm.py", "last_exit_code": 0}]}
 extension_hooks: ["H74"]
@@ -187,4 +187,5 @@ the groups' alarms to be dependent.
 - Uses [One spare on a graph](spare-circuits.md)
 - Uses [The value of a third automatic retry on a shared clock](multi-twin.md)
 - Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
+- Enables [How much can perfect change notifications save on an arbitrary graph?](return-flag.md)
 - [Research index](../../INDEX.md)

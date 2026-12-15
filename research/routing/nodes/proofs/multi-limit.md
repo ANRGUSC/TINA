@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-multi", "proof-matching-queue"]
-enables: ["proof-multi-cross", "proof-multi-graph", "causeway-multi", "proof-return-frontier"]
+enables: ["proof-multi-cross", "proof-multi-graph", "causeway-multi", "proof-return-frontier", "proof-return-flag"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MultiBlock.lean", "theorems": ["Routing.MultiBlock.decode", "Routing.MultiBlock.Trial.retain", "Routing.MultiBlock.Trial.replay", "Routing.MultiBlock.Trial.repeatTrial", "Routing.MultiBlock.Trial.reports", "Routing.MultiBlock.Trial.lastHistory", "Routing.MultiBlock.Trial.quietCopy", "Routing.MultiBlock.Trial.oneChange", "Routing.MultiBlock.Trial.excess", "Routing.MultiBlock.stay", "Routing.MultiBlock.clock", "Routing.MultiBlock.counts", "Routing.MultiBlock.geometric", "Routing.MultiBlock.clockScale", "Routing.MultiBlock.rare", "Routing.MultiBlock.budget"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/multi_limit.py", "command": "python scripts/experiments/multi_limit.py", "last_exit_code": 0}]}
 extension_hooks: ["H72"]
@@ -141,4 +141,5 @@ are the mathematical arguments above.
 - Enables [An exact certificate for hidden changes on a matching graph](multi-graph.md)
 - Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
 - Enables [When a fifth relay first lowers the price on an asymmetric graph](return-frontier.md)
+- Enables [How much can perfect change notifications save on an arbitrary graph?](return-flag.md)
 - [Research index](../../INDEX.md)

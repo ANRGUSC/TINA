@@ -129,6 +129,7 @@
 - [Why a third report of age two already moves the crossing](nodes/proofs/slow-short.md)
 - [An old third report can move the limiting crossing](nodes/proofs/slow.md)
 - [One spare on a graph](nodes/proofs/spare-circuits.md)
+- [When do fair but correlated exits cost less than three attempts?](nodes/proofs/spare-corr.md)
 - [What a relay test costs when only one label can be spared](nodes/proofs/spare-count.md)
 - [Two sources at five quarters, with the flag after slot one](nodes/proofs/spare-demo.md)
 - [How the five redraw checks connect to packet transitions](nodes/proofs/special.md)

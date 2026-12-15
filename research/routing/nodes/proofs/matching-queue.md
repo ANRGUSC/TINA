@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-ledger", "proof-queue-rate"]
-enables: ["proof-aged-graph", "proof-matching-held", "causeway-rate", "proof-joint-graph", "oracle-rate-audit", "anchor-spare", "proof-spare-circuits", "sea-spare-drift", "proof-spare-count", "proof-spare-demo"]
+enables: ["proof-aged-graph", "proof-matching-held", "causeway-rate", "proof-joint-graph", "oracle-rate-audit", "anchor-spare", "proof-spare-circuits", "sea-spare-drift", "proof-spare-count", "proof-spare-demo", "proof-spare-corr"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MatchTests.lean", "theorems": ["Routing.MatchTests.sum_eq", "Routing.MatchTests.tested", "Routing.MatchTests.identity", "Routing.MatchTests.omission_cost", "Routing.MatchTests.telescope", "Routing.MatchTests.copies", "Routing.MatchTests.additions", "Routing.MatchTests.stretch", "Routing.MatchTests.competition", "Routing.MatchTests.vector", "Routing.MatchTests.premium", "Routing.MatchTests.strict", "Routing.MatchTests.aggregate", "Routing.MatchTests.complete"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/matching_queue.py", "command": "python scripts/experiments/matching_queue.py", "last_exit_code": 0}]}
 extension_hooks: ["H62"]
@@ -317,4 +317,5 @@ limits are proved in prose.
 - Enables [A finite price certificate for hidden redraws](../sea/spare-drift.md)
 - Enables [What a relay test costs when only one label can be spared](spare-count.md)
 - Enables [Two sources at five quarters, with the flag after slot one](spare-demo.md)
+- Enables [When do fair but correlated exits cost less than three attempts?](spare-corr.md)
 - [Research index](../../INDEX.md)

@@ -2,6 +2,22 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json)
 
+## Cycle seven working queue
+
+The admission rule is unchanged. Add unification, blocker removal and falsifiability, then subtract redundancy. Admit at 11. The budget counts revisions to the abstraction.
+
+| Rank | Question | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | On a complete graph with one spare relay, is there a sharp epoch length above which waiting breaks the straight cost boundary? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | At what report age do queue observations become cheaper while both senders can still serve the required rate? | 5+5+4−1 = 13 | S1 | 3 |
+| 3 | Which correlations within a redraw change the lowest cost on a graph, even when every exit works half the time? | 5+4+5−1 = 13 | S1 | 3 |
+
+1. **Price a first-slot omission.** On a constant stretch let $h$ count failed residents and $l$ tested successes. Grant a redraw signal after slot one. For a support objective $\lambda y-f$, price a first test set of size $h+a$ by the *best* stopping rule after its iid outcomes, including zero additional probes. Charge at least $(\min(l,m)-a)_+/b$ in lost rate when the first matching is trimmed. Telescope a potential in $h$ across redraws and check every choice of $a$, including zero. Test $m=1,2,3$, biased bits and both sides of $b=1+s^{-(m+1)}$. At $m=2,s=1/2$, verify the two transition rows and the $1/224$ gap at ten slots. Beyond the first break allow several resident counts to trigger waiting. Require a rule with only observed queues that settles after any draw, including an undetectable one.
+
+   For topology replace matchings by their covered relay sets. A rank-$m$ matroid on $m+1$ usable labels has one circuit plus forced labels. Compare the overlapping neighborhoods $AB,BC$ against $AB,C$ to test whether circuit size controls the threshold. Price independent summands at the same support slope and handle the common redraw clock explicitly.
+2. **Compare at a feasible rate.** Fix $b=3$, $K_{2,3}$ and $y\ge5/4$. With $z=e^{-\alpha}$, the capacity check is $z>2/3$. The rejection-only premium $(1-z)/(1+z)$ meets $2/35$ at $z=33/37$. Price a switch by the retries since the last selection, conditioning on all reports up to the current dated mask. Test policies that retain old reported-live routes first, then fill vacancies. A strict extra charge at $33/37$ moves the crossing earlier. To infer uniqueness, compare support bounds at distinct ages, allowing idling, intermittent use and setups.
+3. **Separate correlation from capacity.** At floors $1/2$ and $1$ retain the fixed matching baseline. For each untested omitted label compute the posterior from the observed tested outcomes. In the fair negatively correlated mixture, inspect the third exit after two successes and after two failures. Check whether savings from selectively skipping a low posterior survive unavoidable resident retries and first-slot omissions. Simultaneous live/dead draws give the opposite information ordering and capacity exactly $1$. Use direct conditional balances or a signed-price certificate to exclude cheaper alternatives.
+
 ## Cycle seven · What does a spare relay cost when sources compete?
 
 Scores add unification, blocker removal and falsifiability, then

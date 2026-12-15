@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["anchor-tree", "oracle-tree-literature", "proof-age-receipt", "proof-age-payoff"]
-enables: ["friction-tree-lag"]
+enables: ["friction-tree-lag", "proof-tree-ack", "proof-tree-cross"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_lag.py", "command": "python scripts/experiments/tree_lag.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -130,4 +130,6 @@ It enumerates 3,616 weighted histories through the [packet simulator](../../scri
 - Uses [Delayed departure counts cap the effective age of every report](age-receipt.md)
 - Uses [An age–capacity theorem for scheduled networks with finite storage](age-payoff.md)
 - Enables [Even the oldest reports can beat the tree controller](../friction/tree-lag.md)
+- Enables [The value of delayed path receipts on independent link clocks](tree-ack.md)
+- Enables [Delivery and radio price switch at different coherence times](tree-cross.md)
 - [Research index](../../INDEX.md)

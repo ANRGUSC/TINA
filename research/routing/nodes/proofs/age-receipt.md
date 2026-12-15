@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-payoff", "proof-age-series", "oracle-age-robust", "sea-age-cycles"]
-enables: ["proof-age-scale", "proof-age-joint", "sea-tree-model", "proof-tree-lag", "proof-tree-fix"]
+enables: ["proof-age-scale", "proof-age-joint", "sea-tree-model", "proof-tree-lag", "proof-tree-fix", "proof-tree-ack"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_receipt.py", "command": "python scripts/experiments/age_receipt.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -101,4 +101,5 @@ Run [age_receipt.py](../../scripts/experiments/age_receipt.py) with Python 3. It
 - Enables [The local radio and the two forwarding rules](../sea/tree-model.md)
 - Enables [What one noisy acknowledgement buys between two report ages](tree-lag.md)
 - Enables [Which delays cost deliveries through finite buffers?](tree-fix.md)
+- Enables [The value of delayed path receipts on independent link clocks](tree-ack.md)
 - [Research index](../../INDEX.md)

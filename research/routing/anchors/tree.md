@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["sea-tree-model", "anchor-five"]
-enables: ["proof-tree-detect", "proof-tree-lag", "oracle-tree-sweep"]
+enables: ["proof-tree-detect", "proof-tree-lag", "oracle-tree-sweep", "proof-tree-cross"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_sim.py", "command": "python scripts/experiments/tree_sim.py", "last_exit_code": 0}, {"path": "anchors/scripts/tree_anchors.py", "command": "python anchors/scripts/tree_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -54,4 +54,5 @@ Use `K=16, R=2, W=1, gain=10, mode="fixed", delay=2`. Offer packets in frames 0 
 - Enables [How many failures before the first switch?](../nodes/proofs/tree-detect.md)
 - Enables [What one noisy acknowledgement buys between two report ages](../nodes/proofs/tree-lag.md)
 - Enables [When the queue stops sampling its own route](../nodes/oracles/tree-sweep.md)
+- Enables [Delivery and radio price switch at different coherence times](../nodes/proofs/tree-cross.md)
 - [Research index](../INDEX.md)

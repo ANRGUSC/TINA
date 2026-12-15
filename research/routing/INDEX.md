@@ -189,6 +189,8 @@
 - [How much storage can backpressure actually use?](nodes/proofs/storage.md)
 - [How often can the held policy catch up?](nodes/proofs/tail.md)
 - [Deferring transfers can cost an unbounded factor](nodes/proofs/timing.md)
+- [The value of delayed path receipts on independent link clocks](nodes/proofs/tree-ack.md)
+- [Delivery and radio price switch at different coherence times](nodes/proofs/tree-cross.md)
 - [How many failures before the first switch?](nodes/proofs/tree-detect.md)
 - [Which delays cost deliveries through finite buffers?](nodes/proofs/tree-fix.md)
 - [What one noisy acknowledgement buys between two report ages](nodes/proofs/tree-lag.md)

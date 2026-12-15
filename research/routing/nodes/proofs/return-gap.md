@@ -10,7 +10,7 @@ updated: "2026-12-15"
 depends_on: ["anchor-return", "proof-multi-graph", "proof-matching-queue"]
 enables: []
 refuted_by: []
-artifacts: {"lean": [], "python": [{"path": "scripts/experiments/return_gap.py", "command": "python scripts/experiments/return_gap.py", "last_exit_code": 0}]}
+artifacts: {"lean": [{"path": "lean/Sea/ReturnFlag.lean", "theorems": ["Routing.ReturnFlag.Batch.sum", "Routing.ReturnFlag.silent", "Routing.ReturnFlag.advance", "Routing.ReturnFlag.extend", "Routing.ReturnFlag.Mean.sum", "Routing.ReturnFlag.constant", "Routing.ReturnFlag.floor", "Routing.ReturnFlag.trigger", "Routing.ReturnFlag.separation"], "sorry_count": 0, "axioms_checked": true}, {"path": "lean/Causeway/ReturnExample.lean", "theorems": ["Routing.ReturnExample.positive", "Routing.ReturnExample.roundOne", "Routing.ReturnExample.roundTwo", "Routing.ReturnExample.atPair", "Routing.ReturnExample.failedReturn", "Routing.ReturnExample.losses"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/return_gap.py", "command": "python scripts/experiments/return_gap.py", "last_exit_code": 0}]}
 extension_hooks: []
 ---
 
@@ -34,11 +34,14 @@ including the whole schedule if nothing changes.
 
 | Slots | Labelled bound | Queue optimum | Gap |
 |---:|---:|---:|---:|
-| 2 | $377/176$ | $377/176$ | $0$ |
+| $2\le b\le4$ | $377/176$ | $377/176$ | $0$ |
+| $5\le b\le9$ | $(587b-170)/(256b)$ | $(587b-170)/(256b)$ | $0$ |
 | 10 | $11403/5120$ | $285/128$ | $3/5120$ |
 
-Both cases fail the same local return test. At two slots the offending
-state has no tight predecessor. At ten slots an optimal queue sender
+**Ten is the first integer epoch length with a strict gap for this graph,
+law and reward.** The same local return test fails at every length
+checked here. Through nine slots the offending state has no tight
+predecessor. At ten slots an optimal queue sender
 uses $C$ on opening even when delaying it would improve the labelled
 score. The upper bound below applies to arbitrary histories, private
 coins and time-dependent rules.
@@ -50,8 +53,8 @@ when vacant. In the first group let $h$ count full relays at the start of
 the epoch.
 
 * If $h=0$, test one remembered working label, starting with $A$.
-* If $h=1$, the resident retries. At two slots also send to the
-  other label on opening. At ten slots leave that position idle.
+* If $h=1$, the resident retries. For $b\le4$ also send to the
+  other label on opening. For $5\le b\le10$ leave that position idle.
 * If $h=2$, both retry.
 
 If just one label was tested and it failed, try the other in slot two.
@@ -75,7 +78,7 @@ factor below one through its common mass at $h=2$. With copies the
 mean transient error is $O(1/(Er))$. Charge bounded errors on the
 initial and redraw epochs. In settled epochs
 $$
- y=5/8+1-\pi_2-\mathbf1_{b=10}\pi_1/b,\qquad
+ y=5/8+1-\pi_2-\mathbf1_{b\ge5}\pi_1/b,\qquad
  f=3/8+\pi_1+2\pi_2 .
 $$
 The first terms use the unconditional marginal of $C$. No independence
@@ -83,8 +86,10 @@ between the two groups is required.
 
 | Slots | $\pi$ | $y$ | $f$ |
 |---:|---:|---:|---:|
-| 2 | $(80,85,11)/176$ | $25/16$ | $173/176$ |
-| 10 | $(155,85,16)/256$ | $783/512$ | $213/256$ |
+| $2\le b\le4$ | $(80,85,11)/176$ | $25/16$ | $173/176$ |
+| $5\le b\le10$ | $(155,85,16)/256$ | $25/16-85/(256b)$ | $213/256$ |
+
+In particular the ten-slot point is $(783/512,213/256)$.
 
 ## Exact labelled certificates
 
@@ -101,8 +106,9 @@ $$
 $$
 
 The [exact check](../../scripts/experiments/return_gap.py) gives the
-18 bias entries up to interchanging $A,B$ in units of $1/2640$ at
-two slots and $1/15360$ at ten. All slacks are nonnegative and every
+18 bias entries up to interchanging $A,B$. It uses $2640V$ for
+$b\le4$, a pair $u,w$ with $3840V=u+w/b$ for $5\le b\le9$,
+and $15360V$ for ten slots. All slacks are nonnegative and every
 state has a tight row. These equalities give the optimum of the
 labelled program by its invariant-flow argument. To check every tie,
 the script computes the best **two distinct** hold scores with their
@@ -113,10 +119,11 @@ the agreement path. At the end include the remaining agreement mass.
 After fixing an action the score shift is constant, so a third distinct
 suffix score cannot enter the top two. The script compares the count
 of tight strings with a list replayed directly on all eight masks.
-This covers all 174 strings across states at two slots and 64,790,874
-at ten, including arbitrary switching and idle positions.
+It does this for every integer $2\le b\le10$, from 174 strings across
+states at two slots to 64,790,874 at ten. The check includes arbitrary
+switching and idle positions.
 
-At $X=(0,AB)$ the only tight rows in both calculations repeat $A$
+At $X=(0,AB)$ the only tight rows for each length repeat $A$
 or repeat $B$. A silent redraw under repeated $A$ leaves $Z=(0,A)$.
 At $Z$ the only tight row probes $C$. Interchange $A,B$ for the other
 choice.
@@ -128,14 +135,22 @@ choice.
 | Least hold slack at $Z$ | $1/2$ | $1/2$ |
 | Least positive hold slack at $X$ | $83/352$ | $5/32$ |
 
-At two slots all tight holds outside $X$ observe $C$ in the opener.
-The two tight holds at $X$ each observe just one label. No tight probe
-enters $X$ either, by the row for $D(Z,B)$ and symmetry. This explains
-why failure of the local test is consistent with equality for the
-two-slot policy.
+For every $2\le b\le9$ all tight holds outside $X$ observe $C$ in
+the opener. The two tight holds at $X$ each observe just one label.
+No tight probe enters $X$ either. The slack $D(Z,B)$ is $83/220$
+through four slots and $3/20+1/b$ from five through ten, and the
+other possible predecessor is symmetric. Thus the local failure
+does not affect these shorter epochs.
+
+At $U=(AB,C)$ delaying the send to $C$ until slot two has slack
+$2/b-7/32$ for $2\le b\le9$. At nine slots this is just $1/288$.
+The gain $7/32$ in the fresh continuation is the probability $10/32$
+that both retries succeed times $D(X,C)=7/10$. With one successful
+retry the subsequent probe of $C$ is tight, and with none the delayed
+schedule observes $C$ anyway. The cost of the missed send is $2/b$.
 
 At ten slots, suppose the old live mask is exactly $\{C\}$. Among
-the eight compatible mark states only $U=(AB,C)$ has a tight hold.
+the eight compatible mark states only $U$ has a tight hold.
 Its unique tight plan lets both residents retry alone on opening,
 then sends to $C$ in all nine remaining slots. Opening with $C$ as
 well has slack
@@ -236,6 +251,8 @@ $$
 The queue policy attains this value. Dependence within a fresh mask
 is essential to this example. It leaves the independent-bit return
 question separate.
+
+[ReturnFlag](../../lean/Sea/ReturnFlag.lean) checks the two probability margins and final separation arithmetic after clearing denominators. [ReturnExample](../../lean/Causeway/ReturnExample.lean) checks the separate two-round obstruction. The conditional allocation to disjoint intervals and the rare-redraw limit are written arguments.
 
 ## Connected nodes
 

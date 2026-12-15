@@ -183,6 +183,8 @@
 - [What can a sender know about the next relay?](nodes/sea/relays.md)
 - [What a fixed set of redraw dates guarantees](nodes/sea/renewal-flags.md)
 - [One copy inequality and one redraw inequality control every horizon](nodes/sea/renewal.md)
+- [Comparing a failed mark, no mark and a working mark](nodes/sea/return-compare.md)
+- [How many working marks survive a fresh draw?](nodes/sea/return-mass.md)
 - [The loss from forcing a single probe](nodes/sea/return-probe.md)
 - [Repairing the rows and allocating the last tests](nodes/sea/spare-allocation.md)
 - [A finite price certificate for hidden redraws](nodes/sea/spare-drift.md)

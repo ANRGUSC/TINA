@@ -81,6 +81,9 @@ import Sea.RemoteControl
 import Sea.Renewal
 import Sea.RenewalFlags
 import Sea.Residual
+import Sea.ReturnCompare
+import Sea.ReturnFlag
+import Sea.ReturnMass
 import Sea.ReturnProbe
 import Sea.Review
 import Sea.ReviewLink
@@ -124,6 +127,7 @@ import Causeway.Rare
 import Causeway.Rate
 import Causeway.Recovery
 import Causeway.RemoteCut
+import Causeway.ReturnExample
 import Causeway.Separation
 import Causeway.Spare
 import Causeway.SpareJoint

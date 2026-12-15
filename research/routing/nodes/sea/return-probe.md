@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph", "sea-multi-drift", "anchor-return", "friction-return-low"]
-enables: ["oracle-return"]
+enables: ["oracle-return", "sea-return-compare"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/ReturnProbe.lean", "theorems": ["Routing.ReturnProbe.opener", "Routing.ReturnProbe.Model.exchange", "Routing.ReturnProbe.Cover.extend", "Routing.ReturnProbe.transport", "Routing.ReturnProbe.force", "Routing.ReturnProbe.Step.branches", "Routing.ReturnProbe.Step.propagate", "Routing.ReturnProbe.Step.preserve", "Routing.ReturnProbe.Step.stationary", "Routing.ReturnProbe.Rounds.bounds", "Routing.ReturnProbe.Rounds.loss"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H76"]
@@ -99,4 +99,5 @@ above.
 - Uses [Can a sender keep the same schedule after silence?](../../anchors/return.md)
 - Uses [Every tight solution can be monotone in the live marks](../friction/return-low.md)
 - Enables [When a failed resident is worth more than a working relay](../oracles/return.md)
+- Enables [Comparing a failed mark, no mark and a working mark](return-compare.md)
 - [Research index](../../INDEX.md)

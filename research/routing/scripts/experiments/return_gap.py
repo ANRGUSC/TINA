@@ -18,17 +18,28 @@ X, D = (0, AB), (AB, C)
 PRICE = 2
 COST = Q(3, 160)
 
-# Rows under A/B interchange. Columns are 2640 V for two slots and
-# 15360 V for ten. Normalization is V(empty, empty) = 0.
+# Rows under A/B interchange. The first two columns are 2640 V for
+# b = 2,3,4 and 15360 V for b = 10. The last two give u,w with
+# 3840 V = u + w/b for b = 5 through 9. V(empty, empty) = 0.
 BIAS = {
-    (0, 0): (0, 0), (0, A): (945, 4191), (0, AB): (-375, -3489),
-    (0, C): (2589, 15591), (0, A | C): (4905, 27231),
-    (0, ABC): (4905, 27231), (A, 0): (-1575, -6985), (A, B): (273, 4191),
-    (A, C): (273, 3951), (A, B | C): (1065, 8799),
-    (AB, 0): (-10815, -62865), (AB, C): (-6855, -39681),
-    (C, 0): (-4315, -25985), (C, A): (-3015, -18849),
-    (C, AB): (-3015, -18849), (A | C, 0): (-10815, -61665),
-    (A | C, B): (-6855, -37281), (ABC, 0): (-14775, -86049)
+    (0, 0): (0, 0, 0, 0),
+    (0, A): (945, 4191, 795, 2550),
+    (0, AB): (-375, -3489, -1125, 2550),
+    (0, C): (2589, 15591, 3999, -1026),
+    (0, A | C): (4905, 27231, 6555, 2550),
+    (0, ABC): (4905, 27231, 6555, 2550),
+    (A, 0): (-1575, -6985, -1325, -4250),
+    (A, B): (273, 4191, 1563, -5130),
+    (A, C): (273, 3951, 1443, -4602),
+    (A, B | C): (1065, 8799, 2715, -5130),
+    (AB, 0): (-10815, -62865, -15765, 150),
+    (AB, C): (-6855, -39681, -10005, 150),
+    (C, 0): (-4315, -25985, -6665, 1710),
+    (C, A): (-3015, -18849, -4965, 2550),
+    (C, AB): (-3015, -18849, -4965, 2550),
+    (A | C, 0): (-10815, -61665, -15165, -2490),
+    (A | C, B): (-6855, -37281, -8805, -5130),
+    (ABC, 0): (-14775, -86049, -21525, 150)
 }
 
 
@@ -52,16 +63,22 @@ def expected_holds(f, live, b):
         return [(opener,) + (sends,) * (b - 1)]
     if not (live & AB):
         return []
-    opener_wait = b == 10 and (f & AB).bit_count() == 1
+    opener_wait = b >= 5 and (f & AB).bit_count() == 1
     return [(sends if opener_wait else sends | i,) + (sends | i,) * (b - 1)
             for i in (A, B) if live & i]
 
 
 def certificate(b):
-    col, scale, gain = {2: (0, 2640, Q(377, 176)), 10: (1, 15360, Q(11403, 5120))}[b]
+    assert 2 <= b <= 10
+    if b <= 4:
+        col, scale, gain = 0, 2640, Q(377, 176)
+    elif b <= 9:
+        col, scale, gain = None, 3840 * b, Q(587 * b - 170, 256 * b)
+    else:
+        col, scale, gain = 1, 15360, Q(11403, 5120)
     v = {}
     for (f, live), values in BIAS.items():
-        v[f, live] = v[swap(f), swap(live)] = values[col]
+        v[f, live] = v[swap(f), swap(live)] = values[col] if col is not None else b * values[2] + values[3]
     assert set(v) == {(f, live) for f in MASKS for live in MASKS if not f & live}
     assert sum(WEIGHT) == 32 and scale % b == 0
     unit = scale * 32
@@ -125,14 +142,16 @@ def certificate(b):
         assert all(replay(x, plan) == 0 for plan in patterns)
         assert patterns or any(y == x and z == 0 for (y, i), z in probe.items())
         ties += len(patterns)
-        if b == 2 and x != X:
+        if b <= 9 and x != X:
             assert all((f | plan[0]) & C for plan in patterns)
 
     assert probe[X, C] == Q(7, 10)
     for i, j in ((A, B), (B, A)):
         assert minimum[0, i] == Q(1, 2)
-        assert probe[(0, i), C] == 0
-        assert probe[(0, i), j] == (Q(83, 220) if b == 2 else Q(1, 4))
+        assert probe[(0, i), C] == probe[(i, j), C] == 0
+        assert probe[(0, i), j] == (Q(83, 220) if b <= 4 else Q(3, 20) + Q(1, b))
+    if b <= 9:
+        assert replay(D, (0,) + (C,) * (b - 1)) == Q(2, b) - Q(7, 32)
     if b == 10:
         possible = [x for x in v if x[0] & C == 0 and x[1] & AB == 0]
         assert [x for x in possible if not minimum[x]] == [D]
@@ -147,7 +166,7 @@ def certificate(b):
 
 def queue(b):
     """Three settled counts of A/B failures. C always tests itself or receives a send."""
-    prior = [Q(80, 176), Q(85, 176), Q(11, 176)] if b == 2 else [
+    prior = [Q(80, 176), Q(85, 176), Q(11, 176)] if b <= 4 else [
         Q(155, 256), Q(85, 256), Q(16, 256)]
     assert sum(prior) == 1
     law = []
@@ -157,13 +176,13 @@ def queue(b):
             # The first single test can be either relay by symmetry. On
             # failure the other is tried in slot two. Two simultaneous
             # opening tests always leave both outcomes known.
-            single = h == 0 or (h == 1 and b == 10)
+            single = h == 0 or (h == 1 and b >= 5)
             k = 0 if single and m & A else (AB & ~m).bit_count()
             counts[k] += w
         law.append([Q(c, 32) for c in counts])
     assert [sum(u * p for u, p in zip(prior, column)) for column in zip(*law)] == prior
     success = Q(mass(0, C), 32)
-    y = success + 1 - prior[2] - (prior[1] / b if b == 10 else 0)
+    y = success + 1 - prior[2] - (prior[1] / b if b >= 5 else 0)
     f = 1 - success + prior[1] + 2 * prior[2]
     return dict(stationary=prior, deliveries=y, failures=f, support=PRICE * y - f)
 
@@ -187,7 +206,7 @@ def check_charge():
 
 def main():
     result = {}
-    for b in (2, 10):
+    for b in range(2, 11):
         cert = certificate(b)
         policy = queue(b)
         result[b] = dict(labelled=cert, queue=policy)

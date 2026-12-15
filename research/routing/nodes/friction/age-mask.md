@@ -18,7 +18,7 @@ extension_hooks: []
 
 **Refuted at Target 2, stage 2a.** Consider the conjecture that a constant $c$ independent of rank and network size bounds the price premium of queues over a sender seeing the current mask by $c/(s_*\rho)$ at every feasible delivery floor $\rho$. Even independent fair bits violate this on disjoint routes. With full-support correlated bits the conjecture fails at rank one as well.
 
-Use the [mask comparison](../proofs/age-mask.md) with saturated sources, optional idling, free changes, automatic retries, unit buffers and terminal drain. The mask is available **before the first slot** to the informed sender. The [redraw notification](../proofs/return-flag.md) after the first slot supplies much less information. The independent-bit notification theorem remains valid. Throughout $b\ge2$ is fixed, $r\to0$ and $Er\to\infty$ on each fixed instance before growing the family.
+Switching from the failed rank-independent coefficient to a conditional success floor costs one revision on F, leaving two. Use the [mask comparison](../proofs/age-mask.md) with saturated sources, optional idling, free changes, automatic retries, unit buffers and terminal drain. The mask is available **before the first slot** to the informed sender. The [redraw notification](../proofs/return-flag.md) after the first slot supplies much less information. The independent-bit notification theorem remains valid. Throughout $b\ge2$ is fixed, $r\to0$ and $Er\to\infty$ on each fixed instance before growing the family.
 
 ## Independent bits require linear growth in rank
 

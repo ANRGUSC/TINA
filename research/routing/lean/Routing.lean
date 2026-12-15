@@ -121,6 +121,7 @@ import Hybrid.RareStandby
 import Hybrid.Recovery
 import Hybrid.SpareSilent
 import Causeway.AgeExample
+import Causeway.AgeJoint
 import Causeway.Burst
 import Causeway.Delay
 import Causeway.EpochExamples

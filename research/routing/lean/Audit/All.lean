@@ -1676,6 +1676,11 @@ import Routing
 #print axioms Routing.AgeExample.no_common
 #print axioms Routing.AgeExample.dependent
 #print axioms Routing.AgeExample.series_joint
+#print axioms Routing.AgeJoint.baseline
+#print axioms Routing.AgeJoint.service
+#print axioms Routing.AgeJoint.queue
+#print axioms Routing.AgeJoint.held_price
+#print axioms Routing.AgeJoint.joint
 #print axioms Routing.Burst.hits
 #print axioms Routing.Burst.bad
 #print axioms Routing.Burst.last_copy

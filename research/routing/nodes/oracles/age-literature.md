@@ -1,7 +1,7 @@
 ---
 id: "oracle-age-literature"
 title: "Which parts of the age and feedback results follow from prior work?"
-state: "SD"
+state: "S3"
 track: "oracle"
 status: "partial"
 branch_budget_remaining: 2

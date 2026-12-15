@@ -8,7 +8,7 @@ branch_budget_remaining: 1
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-many", "proof-age-receipt", "oracle-age-robust"]
-enables: ["proof-age-log"]
+enables: ["proof-age-log", "proof-age-joint"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_scale.py", "command": "python scripts/experiments/age_scale.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -20,7 +20,7 @@ extension_hooks: []
 
 ## One simultaneous limit
 
-Use the [parallel two-link model](age-many.md). At each common redraw the $d$ independent routes have independent entry and exit bits with probabilities $u,v$ strictly between zero and one. The mask copies between draws. Each route has a private unit store. At most one entrance is attempted per slot, before all residents try their exits, including new residents. A rejected send counts as an attempt. Entrances have saturated supply. Start empty and count a final successful drain, so deliveries equal admissions. Count all first-hop attempts, exit attempts and drain transmissions.
+Use the [parallel two-link model](age-many.md). At each common redraw the $d$ independent routes have independent entry and exit bits with probabilities $u,v$ strictly between zero and one. Boundary flags are independent Bernoulli draws of parameter $r$, independent of fresh masks and private coins. Every flagged redraw starts a stretch even if it reproduces the previous mask. The mask copies between draws. Each route has a private unit store. At most one entrance is attempted per slot, before all residents try their exits, including new residents. A rejected send counts as an attempt. Entrances have saturated supply. Start empty and count a final successful drain, so deliveries equal admissions. Count all first-hop attempts, exit attempts and drain transmissions.
 
 The held sender chooses one route or idles for each whole epoch of $b\ge2$ slots. It receives the entire stationary link history at a common delay $A$, without receipts or queue readings. The queue sender observes only pre-slot occupancies and its own actions and may change offers each slot. Both have independent coins. Switching at allowed times is free. Take **any** sequence
 $$
@@ -64,7 +64,7 @@ $$
 $$
 The last error vanishes uniformly, using $\tau\le1$, $r\to0$ and $Er\to\infty$. A held command can trap at most one packet per epoch, giving $m_j\le1/(rv)$ for that sender.
 
-If $P$ is expected attempts divided by expected deliveries, then $2y+f\le yP\le 1+y+f$. There is exactly one successful exit per delivery including recovery, and the entrance uses at most one attempt per slot. Thus (1) also determines $rP$ whenever $y$ stays positive.
+If $P$ is expected attempts divided by expected deliveries, then $2y+f\le yP\le 1+y+f$. There is exactly one successful exit per delivery including recovery, and the entrance uses at most one attempt per slot. Thus (1) also determines $rP$ whenever $y$ stays bounded away from zero.
 
 ## Queue ceiling and its price
 
@@ -150,4 +150,5 @@ Indeed $\tau\ge y-L_r$ and the right side is increasing in the rate. Apply (1) a
 - Uses [Delayed departure counts cap the effective age of every report](age-receipt.md)
 - Uses [Which comparisons survive paid signalling, receipts and short runs?](../oracles/age-robust.md)
 - Enables [The queue price near the entrance ceiling](age-log.md)
+- Enables [One queue policy beats both held optima below a mean redraw interval](age-joint.md)
 - [Research index](../../INDEX.md)

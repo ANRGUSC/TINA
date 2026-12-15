@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-age-payoff", "proof-age-series", "oracle-age-robust", "sea-age-cycles"]
-enables: ["proof-age-scale"]
+enables: ["proof-age-scale", "proof-age-joint"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_receipt.py", "command": "python scripts/experiments/age_receipt.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -76,7 +76,7 @@ An occupancy-only sender at $25/72$ beats this exactly when $\min\{\alpha,\delta
 
 **Independent clocks give a strict counterexample.** Take two unbuffered two-link paths, each succeeding only when both links work. Omit all link reports. Every bit has its own independent copy-or-redraw clock of probability $r$ with fair draws. Choose one path per epoch and learn its success $\ell$ epochs later. Suppose $0<\delta<\infty$ and set $z=(1-r)^\ell$.
 
-For an upper bound even give the complete history of **both** path successes through $s=t-\ell$. Compare with knowing every bit through $s$. Put $m=\lfloor 1/(4r)\rfloor$. Consider the event that all four bits were dead at $s-m$ and exactly one of the next $4m$ bit updates redrew, to a live value. Its probability is
+For an upper bound at this decision alone, give the complete history of **both** path successes through $s=t-\ell$. Compare with knowing every bit through $s$. Put $m=\lfloor 1/(4r)\rfloor$. Consider the event that all four bits were dead at $s-m$ and exactly one of the next $4m$ bit updates redrew, to a live value. Its probability is
 $$
  \frac1{16}\,4mr(1-r)^{4m-1}\frac12\ \longrightarrow\ \frac1{32e}.
 $$
@@ -97,4 +97,5 @@ Run [age_receipt.py](../../scripts/experiments/age_receipt.py) with Python 3. It
 - Uses [Which comparisons survive paid signalling, receipts and short runs?](../oracles/age-robust.md)
 - Uses [One cycle controls all finite horizons](../sea/age-cycles.md)
 - Enables [Growing the route pool changes the delay threshold and the cost of using it](age-scale.md)
+- Enables [One queue policy beats both held optima below a mean redraw interval](age-joint.md)
 - [Research index](../../INDEX.md)

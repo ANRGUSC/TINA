@@ -147,7 +147,7 @@ $286/93<17/5$.
 - Uses [The full cost and delivery boundary for a held matching on any bipartite graph](matching-held.md)
 - Uses [One spare on a graph](spare-circuits.md)
 - Enables [Independent replay of the shared and mixed observations](../oracles/multi-audit.md)
-- Enables [A three-link conflict breaks the circuit converse](../friction/age-circuit.md)
+- Enables [The circuit test suffices for every deletion-closed family](../friction/age-circuit.md)
 - Enables [When can one choice serve every completion?](../oracles/age-census.md)
 - Enables [Which parts of the age and feedback results follow from prior work?](../oracles/age-literature.md)
 - Enables [When dated reports determine capacity](age-structure.md)

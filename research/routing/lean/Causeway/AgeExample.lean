@@ -56,7 +56,7 @@ theorem dependent :
     (quiet neither + quiet left) * (quiet neither + quiet right) < 12 * quiet neither := by
   decide
 
-/-- Two live fair reports survive together with probability 1/2.
+/-- Copy two live reports with probability 1/2, otherwise redraw fair bits.
 Use mass 16, eight copies and two of each fresh outcome. -/
 theorem series_joint :
     (8 + 2) * 16 > (8 + 2 + 2) * (8 + 2 + 2) := by decide

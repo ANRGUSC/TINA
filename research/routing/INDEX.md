@@ -74,6 +74,7 @@
 - [A hidden redraw changes the first corner of the one-spare boundary](nodes/oracles/spare.md)
 - [Three sharp limits on optimal service with a finite buffer](nodes/proofs/ack.md)
 - [Exact admission against arbitrary legal transfer choices](nodes/proofs/admission.md)
+- [One queue policy beats both held optima below a mean redraw interval](nodes/proofs/age-joint.md)
 - [The queue price near the entrance ceiling](nodes/proofs/age-log.md)
 - [How much can queues reveal on many parallel routes?](nodes/proofs/age-many.md)
 - [What a live mask saves over queues](nodes/proofs/age-mask.md)
@@ -221,7 +222,7 @@
 
 - [Are latest queue tests sufficient at every transmission price?](nodes/direct/rate-memory.md)
 - [The cost of the first redraw repeats unchanged](nodes/direct/redraw-price.md)
-- [A three-link conflict breaks the circuit converse](nodes/friction/age-circuit.md)
+- [The circuit test suffices for every deletion-closed family](nodes/friction/age-circuit.md)
 - [The complete-history optimum is convex in the deterministic survival factors](nodes/friction/age-history.md)
 - [A live mask saves at most a constant divided by the delivery floor](nodes/friction/age-mask.md)
 - [Independent fresh links always give a product of path posteriors](nodes/friction/age-product.md)

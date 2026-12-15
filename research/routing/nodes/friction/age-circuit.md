@@ -1,6 +1,6 @@
 ---
 id: "friction-age-circuit"
-title: "A three-link conflict breaks the circuit converse"
+title: "The circuit test suffices for every deletion-closed family"
 state: "S3"
 track: "oracle"
 status: "refuted"
@@ -8,13 +8,13 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-multi-mixed"]
-enables: ["oracle-age-census", "causeway-age"]
-refuted_by: []
+enables: ["causeway-age"]
+refuted_by: ["oracle-age-census"]
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/age_census.py", "command": "python scripts/experiments/age_census.py", "last_exit_code": 0}]}
 extension_hooks: []
 ---
 
-# A three-link conflict breaks the circuit converse
+# The circuit test suffices for every deletion-closed family
 
 Link $a$ conflicts with each of $b_1,b_2$. The two leaves can transmit together. The maximal actions are $\{a\}$ and $\{b_1,b_2\}$. Both circuits contain the centre and one leaf. With the centre current and the leaves stale, no circuit contains two stale links. Yet the controller needs to distinguish two completions when $a$ works. With both leaves dead only the centre wins. With both live only the leaves win. This refutes the extension of the [matroid converse](../proofs/multi-mixed.md) to all deletion-closed families.
 
@@ -55,6 +55,6 @@ The [exact calculation](../../scripts/experiments/age_census.py) checks 49 indep
 ## Connected nodes
 
 - Uses [Which delays actually cost throughput?](../proofs/multi-mixed.md)
-- Enables [When can one choice serve every completion?](../oracles/age-census.md)
 - Enables [When do two stale reports cost a delivery?](../../causeways/age.md)
+- Refuted by [When can one choice serve every completion?](../oracles/age-census.md)
 - [Research index](../../INDEX.md)

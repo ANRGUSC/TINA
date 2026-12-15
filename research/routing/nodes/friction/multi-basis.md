@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph"]
-enables: ["anchor-return"]
+enables: ["anchor-return", "proof-return-frontier"]
 refuted_by: ["oracle-multi-return"]
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/multi_oracle.py", "command": "python scripts/experiments/multi_oracle.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -71,5 +71,6 @@ in limiting support from requiring just that one startup test.
 
 - Uses [An exact certificate for hidden changes on a matching graph](../proofs/multi-graph.md)
 - Enables [Can a sender keep the same schedule after silence?](../../anchors/return.md)
+- Enables [When a fifth relay first lowers the price on an asymmetric graph](../proofs/return-frontier.md)
 - Refuted by [Does a silent redraw reveal too much to the optimizer?](../oracles/multi-return.md)
 - [Research index](../../INDEX.md)

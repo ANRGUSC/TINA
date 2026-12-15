@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-graph", "proof-matching-queue"]
-enables: ["proof-multi-four", "proof-multi-complete", "causeway-multi", "friction-return-low"]
+enables: ["proof-multi-four", "proof-multi-complete", "causeway-multi", "friction-return-low", "proof-return-frontier"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/multi_four.py", "command": "python scripts/experiments/multi_four.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -205,4 +205,5 @@ The argument for arbitrary rank is a written proof. The [four-relay checker](../
 - Enables [An exact price calculator for any complete matching graph](multi-complete.md)
 - Enables [Can a retry on one route save attempts on a different route?](../../causeways/multi.md)
 - Enables [Every tight solution can be monotone in the live marks](../friction/return-low.md)
+- Enables [When a fifth relay first lowers the price on an asymmetric graph](return-frontier.md)
 - [Research index](../../INDEX.md)

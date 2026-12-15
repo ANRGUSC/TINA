@@ -101,6 +101,7 @@
 - [Two exact delay thresholds with arbitrary correlated outages](nodes/proofs/many-relays.md)
 - [The full cost and delivery boundary for a held matching on any bipartite graph](nodes/proofs/matching-held.md)
 - [Exactly which source rates cost three attempts on a graph?](nodes/proofs/matching-queue.md)
+- [The value of a third automatic retry on a shared clock](nodes/proofs/multi-twin.md)
 - [Waiting alone cannot lower losses in a single queue](nodes/proofs/one-queue.md)
 - [Three sharp crossings on the same three-relay graph](nodes/proofs/persistence.md)
 - [Certifying a policy comparison on a whole interval](nodes/proofs/polynomial.md)

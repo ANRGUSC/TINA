@@ -113,6 +113,7 @@ import Causeway.EpochExamples
 import Causeway.Epochs
 import Causeway.GraphCases
 import Causeway.HiddenTen
+import Causeway.MultiTwin
 import Causeway.ObservationCases
 import Causeway.Persistence
 import Causeway.Rare

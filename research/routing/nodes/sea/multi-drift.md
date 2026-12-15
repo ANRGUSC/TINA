@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-multi", "proof-matching-queue", "sea-spare-drift"]
-enables: []
+enables: ["proof-multi-twin"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MultiDrift.lean", "theorems": ["Routing.MultiDrift.Plan.simultaneous", "Routing.MultiDrift.Mean.fair", "Routing.MultiDrift.combine", "Routing.MultiDrift.Certificate.ceiling", "Routing.MultiDrift.Certificate.probes", "Routing.MultiDrift.Certificate.discovery", "Routing.MultiDrift.Certificate.reset", "Routing.MultiDrift.Certificate.redraw", "Routing.MultiDrift.Certificate.flag", "Routing.MultiDrift.Certificate.drift", "Routing.MultiDrift.Certificate.range", "Routing.MultiDrift.Certificate.horizon", "Routing.MultiDrift.Certificate.finite"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H71"]
@@ -142,4 +142,5 @@ real-valued limit are mathematical arguments above.
 - Uses [What can one group learn from another group's retries?](../../anchors/multi.md)
 - Uses [Exactly which source rates cost three attempts on a graph?](../proofs/matching-queue.md)
 - Uses [A finite price certificate for hidden redraws](spare-drift.md)
+- Enables [The value of a third automatic retry on a shared clock](../proofs/multi-twin.md)
 - [Research index](../../INDEX.md)

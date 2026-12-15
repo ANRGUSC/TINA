@@ -111,6 +111,8 @@ import Sea.Telemetry
 import Sea.Three
 import Sea.Tight
 import Sea.Timing
+import Sea.TreeDetect
+import Sea.TreeSilence
 import Sea.Waiting
 import Hybrid.Accounting
 import Hybrid.Estimator

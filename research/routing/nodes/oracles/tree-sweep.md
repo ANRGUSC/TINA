@@ -8,7 +8,7 @@ branch_budget_remaining: null
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["anchor-tree", "oracle-tree-literature"]
-enables: ["proof-tree-cross"]
+enables: ["proof-tree-cross", "proof-tree-silence"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_sweep.py", "command": "python scripts/experiments/tree_sweep.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -115,4 +115,5 @@ From the routing directory run `python scripts/experiments/tree_sweep.py`. Add `
 - Uses [Five checks on a collection tree](../../anchors/tree.md)
 - Uses [What CTP, BCP and quickest detection already establish](tree-literature.md)
 - Enables [Delivery and radio price switch at different coherence times](../proofs/tree-cross.md)
+- Enables [When the queue sender stops learning, and how to keep it transmitting](../proofs/tree-silence.md)
 - [Research index](../../INDEX.md)

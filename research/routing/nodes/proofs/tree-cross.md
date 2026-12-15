@@ -8,7 +8,7 @@ branch_budget_remaining: 2
 created: "2026-12-16"
 updated: "2026-12-16"
 depends_on: ["proof-tree-lag", "anchor-tree", "oracle-tree-literature", "oracle-tree-sweep"]
-enables: []
+enables: ["proof-tree-silence"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_cross.py", "command": "python scripts/experiments/tree_cross.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -82,4 +82,5 @@ The burst was selected to expose both reversals. The same expectations per block
 - Uses [Five checks on a collection tree](../../anchors/tree.md)
 - Uses [What CTP, BCP and quickest detection already establish](../oracles/tree-literature.md)
 - Uses [When the queue stops sampling its own route](../oracles/tree-sweep.md)
+- Enables [When the queue sender stops learning, and how to keep it transmitting](tree-silence.md)
 - [Research index](../../INDEX.md)

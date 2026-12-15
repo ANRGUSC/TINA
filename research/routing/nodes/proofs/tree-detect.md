@@ -10,8 +10,8 @@ updated: "2026-12-16"
 depends_on: ["anchor-tree", "oracle-tree-literature"]
 enables: ["friction-tree-detect"]
 refuted_by: []
-artifacts: {"lean": [], "python": [{"path": "scripts/experiments/tree_detect.py", "command": "python scripts/experiments/tree_detect.py", "last_exit_code": 0}]}
-extension_hooks: []
+artifacts: {"lean": [{"path": "lean/Sea/TreeDetect.lean", "theorems": ["Sea.TreeDetect.firstHit_eq", "Sea.TreeDetect.reflected_work", "Sea.TreeDetect.matched_alarm", "Sea.TreeDetect.matched_next", "Sea.TreeDetect.estimator_matches", "Sea.TreeDetect.countMiss_eq", "Sea.TreeDetect.queue_matches_failures", "Sea.TreeDetect.backlog_example", "Sea.TreeDetect.hitting_equations", "Sea.TreeDetect.hitting_unique", "Sea.TreeDetect.credit_identity", "Sea.TreeDetect.bellman", "Sea.TreeDetect.delay_bound", "Sea.TreeDetect.join_bound", "Sea.TreeDetect.tree_bound", "Sea.TreeDetect.bounded_of_no_excess", "Sea.TreeDetect.four_pow_mod_three", "Sea.TreeDetect.finite_lower", "Sea.TreeDetect.matched_run", "Sea.TreeDetect.backlog_growth", "Sea.TreeDetect.ratio_unbounded"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/tree_detect.py", "command": "python scripts/experiments/tree_detect.py", "last_exit_code": 0}]}
+extension_hooks: ["H87"]
 ---
 
 # How many failures before the first switch?
@@ -130,6 +130,8 @@ At $\alpha=1/10$, each restricted column also permits an initial mixture, with t
 The displayed representatives all have fixed $W=1$. At $\rho=1/8$ even the minimax level two detector spends 1.285551 failures at its own $A=0.187105$ against the finite optimum 1.271294. Changing the criterion matters. These comparisons establish no universal gap bound for window tuning.
 
 **Checks and scope.** [The executable](../../scripts/experiments/tree_detect.py) independently scores all 676 mandatory-start pure stopping trees for $H=4,\rho=1/8$ against the recursion. It checks hitting equations and Bellman inequalities through level 12, and all 512 nine-bit prefixes with a padded tenth turn against the [packet simulator](../../scripts/experiments/tree_sim.py) for three settings and caps 1 and 30, plus the [physical counter](../friction/tree-detect.md). Four longer traces check the pinned rule crossing at attempt ten on both a failure and an ACK after nine failures. Exact fractions are in the JSON. General stopping arguments above are written proofs. The results concern local ACKs at fixed loss probabilities, with no claim for arbitrary clocks, idle service, or an end-to-end delivery optimum. See [prior work](../oracles/tree-literature.md) for Page, Lorden, Moustakides and Shiryaev.
+
+**Lean boundary.** [TreeDetect](../../lean/Sea/TreeDetect.lean) checks the level-two estimator on every finite ACK word, the reflected work and physical counter recursions, the level-two hitting equations and Bellman inequality, and a finite deterministic stopping-tree lower bound. It proves unbounded ratio for the closed formulas. The infinite-horizon randomized stopping theorem, probabilistic derivations and finite Bayes optimization are outside that formalization.
 
 ## Connected nodes
 

@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-ledger", "proof-queue-rate"]
-enables: ["proof-aged-graph", "proof-matching-held", "causeway-rate", "proof-joint-graph", "oracle-rate-audit", "anchor-spare", "proof-spare-circuits", "sea-spare-drift", "proof-spare-count", "proof-spare-demo", "proof-spare-corr", "sea-multi-drift", "proof-multi-twin"]
+enables: ["proof-aged-graph", "proof-matching-held", "causeway-rate", "proof-joint-graph", "oracle-rate-audit", "anchor-spare", "proof-spare-circuits", "sea-spare-drift", "proof-spare-count", "proof-spare-demo", "proof-spare-corr", "sea-multi-drift", "proof-multi-twin", "proof-multi-cross", "proof-multi-four", "proof-multi-limit", "proof-multi-uniform"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MatchTests.lean", "theorems": ["Routing.MatchTests.sum_eq", "Routing.MatchTests.tested", "Routing.MatchTests.identity", "Routing.MatchTests.omission_cost", "Routing.MatchTests.telescope", "Routing.MatchTests.copies", "Routing.MatchTests.additions", "Routing.MatchTests.stretch", "Routing.MatchTests.competition", "Routing.MatchTests.vector", "Routing.MatchTests.premium", "Routing.MatchTests.strict", "Routing.MatchTests.aggregate", "Routing.MatchTests.complete"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/matching_queue.py", "command": "python scripts/experiments/matching_queue.py", "last_exit_code": 0}]}
 extension_hooks: ["H62"]
@@ -320,4 +320,8 @@ limits are proved in prose.
 - Enables [When do fair but correlated exits cost less than three attempts?](spare-corr.md)
 - Enables [A finite upper bound from the first slot that reveals a redraw](../sea/multi-drift.md)
 - Enables [The value of a third automatic retry on a shared clock](multi-twin.md)
+- Enables [A joint advantage before one mean redraw interval on any matching graph](multi-cross.md)
+- Enables [When to try the fourth relay](multi-four.md)
+- Enables [A convergent finite optimization for arbitrary queue histories](multi-limit.md)
+- Enables [Two counts price every complete matching graph](multi-uniform.md)
 - [Research index](../../INDEX.md)

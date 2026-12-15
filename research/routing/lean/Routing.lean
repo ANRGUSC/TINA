@@ -48,6 +48,8 @@ import Sea.MatchFlow
 import Sea.MatchTests
 import Sea.Monotone
 import Sea.MultiAlarm
+import Sea.MultiBlock
+import Sea.MultiCross
 import Sea.MultiDrift
 import Sea.Odds
 import Sea.Order

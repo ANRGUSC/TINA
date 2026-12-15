@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["sea-multi-drift", "anchor-multi", "proof-spare-side", "proof-matching-queue"]
-enables: []
+enables: ["proof-multi-four"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Causeway/MultiTwin.lean", "theorems": ["Routing.MultiTwin.capacity", "Routing.MultiTwin.advance", "Routing.MultiTwin.length", "Routing.MultiTwin.initial", "Routing.MultiTwin.bounded", "Routing.MultiTwin.probe", "Routing.MultiTwin.mixed", "Routing.MultiTwin.allRows", "Routing.MultiTwin.tight", "Routing.MultiTwin.counts", "Routing.MultiTwin.copy_bound", "Routing.MultiTwin.exceptional", "Routing.MultiTwin.finite", "Routing.MultiTwin.strict"], "sorry_count": 0, "axioms_checked": true}], "python": [{"path": "scripts/experiments/multi_twin.py", "command": "python scripts/experiments/multi_twin.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -276,4 +276,5 @@ argument are supplied by the mathematical proof and packet replay.
 - Uses [What can one group learn from another group's retries?](../../anchors/multi.md)
 - Uses [What a fixed relay tells the competing sources](spare-side.md)
 - Uses [Exactly which source rates cost three attempts on a graph?](matching-queue.md)
+- Enables [When to try the fourth relay](multi-four.md)
 - [Research index](../../INDEX.md)

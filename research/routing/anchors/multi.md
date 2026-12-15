@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["causeway-spare", "proof-spare-circuits", "proof-spare-side"]
-enables: ["sea-multi-drift", "proof-multi-twin"]
+enables: ["sea-multi-drift", "proof-multi-twin", "proof-multi-limit"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "anchors/scripts/multi_anchors.py", "command": "python anchors/scripts/multi_anchors.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -182,4 +182,5 @@ The bounded terminal drain vanishes after division by $bE$.
 - Uses [What a fixed relay tells the competing sources](../nodes/proofs/spare-side.md)
 - Enables [A finite upper bound from the first slot that reveals a redraw](../nodes/sea/multi-drift.md)
 - Enables [The value of a third automatic retry on a shared clock](../nodes/proofs/multi-twin.md)
+- Enables [A convergent finite optimization for arbitrary queue histories](../nodes/proofs/multi-limit.md)
 - [Research index](../INDEX.md)

@@ -14,7 +14,10 @@ from validate_graph import lean_source, validate
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
-SCRIPTS = ["scripts/experiments/multi_twin.py",
+SCRIPTS = ["scripts/experiments/multi_cross.py",
+           "scripts/experiments/multi_four.py",
+           "scripts/experiments/multi_limit.py",
+           "scripts/experiments/multi_twin.py",
            "anchors/scripts/multi_anchors.py",
            "scripts/experiments/spare_joint.py",
            "scripts/experiments/spare_plot.py",

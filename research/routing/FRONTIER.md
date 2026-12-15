@@ -1,3 +1,21 @@
+# Cycle eight working queue
+
+Score unification, blocker removal and falsifiability from 1 to 5, then subtract redundancy on the same scale. Admit at 11. Retain the first two questions from the frontier and add a graph question that tests both. Ties favor the earlier entry. S1 starts with a structural argument. The budget counts revisions to the abstraction.
+
+| Rank | Question | Score | Track | Budget |
+|---:|---|---|---|---:|
+| 1 | How much do two groups competing for their own spare relays save by sharing queue observations? | 5+5+5−1 = 14 | S1 | 3 |
+| 2 | Can a finite linear program price hidden redraws on any matching graph and locate the report age for simultaneous gains in rate and cost? | 5+5+5−1 = 14 | S1 | 3 |
+| 3 | On a complete graph with two spare relays, when should the sender try the second spare? | 5+5+4−1 = 13 | S1 | 3 |
+
+Use free matching changes, optional idling, mandatory retries and independent exit bits of common success probability $s$ on a shared redraw. Take $r\to0$ and $Er\to\infty$ at fixed epoch length $b$. Write $y$ for deliveries per slot, $t$ for attempts per slot and $f=t-2y$ in expectation, including terminal recovery. Use $s=1/2$ in the two examples.
+
+1. **Two circuits on one clock.** Take two disjoint copies of $K_{2,3}$ with $b=10$. Bound the best $(63/50)y-f$ between $4191/8000$ and $131/250$. In each group try the spare after one failure and compare two tests in the other opener with their previous outcomes. Check what happens when both groups see unchanged queues. Can a third automatic retry improve the lower bound? Charge all local attempts and allow the other group to use the information. Recover the upper target with flags after opening and $67/128$ with separate independent redraw clocks.
+2. **Price the whole graph.** Replace each action by the set of vacant relays it covers. Test whether a finite set of frequencies can represent both routine service on copies and the decisions forced by an undetectable redraw. Require a converse for history-dependent policies and a queue-only realization of every claimed optimum. Recover the known one-spare boundary and test disconnected and overlapping circuits at a common supporting slope.
+
+   Let $M$ be the matching rank and $Y$ the expected live rank. At common scaled age $\alpha$ the held capacity is $H=sM+e^{-\alpha}(Y-sM)$. Compare the least queue price at $H$ with the held price bound. Test uniqueness of the crossing when $Y>sM$, determine which floors admit both held witnesses and handle $Y=sM$ separately.
+3. **Two spares in one group.** On $K_{2,4}$ test $b=3,9,10,17,18$. Compare the best three-label strategy through $11/8$ with four-label policies, then test the chord to full search at $13/8$. Certify the endpoint cost and check $5/4$ and $3/2$ separately. Price stopping after three distinct tests, including a possible return to a working fourth relay. Compare to the two circuits to distinguish competition for a source from information about the clock.
+
 # Next research questions
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json) · [Earlier queues](#archived-priorities)

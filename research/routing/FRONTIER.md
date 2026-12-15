@@ -2,6 +2,20 @@
 
 [Overview](README.md) · [Index](INDEX.md) · [Reusable results](HOOKS.md) · [Checkpoint](.rising-sea/state.json) · [Earlier queues](#archived-priorities)
 
+## Standing targets · read before ranking
+
+**[TARGETS.md](TARGETS.md) sets the direction for cycle ten onward.** Target 1 is an
+age–capacity theorem for general networks, starting from the
+[mixed-age circuit criterion](nodes/proofs/multi-mixed.md). Target 2 is
+near-sufficiency of queue feedback, with statistics known first and
+unknown second, starting from the [notification bound](nodes/proofs/return-flag.md).
+
+The cycle-ten ranking below was made before these targets were set and
+is **pending re-triage at the next `G0`**. An item enters the top three
+only if it names the target and ladder rung it advances. Questions that
+only sharpen exactness of the finite price program keep their tests and
+scores but yield their rank.
+
 ## Cycle ten · When do queue observations suffice for exact prices?
 
 An [undetected redraw](causeways/return.md) can erase what the sender

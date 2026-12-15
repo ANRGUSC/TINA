@@ -67,4 +67,4 @@ uv run python scripts/verify.py --clean
 
 The full certificate includes the policy, stationary frequencies and all supporting bounds. The state count can grow as $3^d$. The [audit](nodes/oracles/return-audit.md) distinguishes the Lean results, exact numerical certificates and written arguments. Lean checks the core comparison given paired schedules. The stronger rank construction and the limiting stochastic arguments are written proofs.
 
-[Verification receipt](.rising-sea/verification.json) · [Next questions](FRONTIER.md) · [Reusable lemmas](HOOKS.md) · [Research workflow](skills/rising-sea-research-engine/SKILL.md) · [Checkpoint](.rising-sea/state.json) · [Previous cycle](cycle-eight.md)
+[Verification receipt](.rising-sea/verification.json) · [Standing targets](TARGETS.md) · [Next questions](FRONTIER.md) · [Reusable lemmas](HOOKS.md) · [Research workflow](skills/rising-sea-research-engine/SKILL.md) · [Checkpoint](.rising-sea/state.json) · [Previous cycle](cycle-eight.md)

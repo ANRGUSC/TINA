@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-uniform", "proof-spare-frontier", "proof-matching-queue", "proof-multi-twin"]
-enables: ["proof-multi-cross", "oracle-multi-return"]
+enables: ["proof-multi-cross", "oracle-multi-return", "proof-multi-complete"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/multi_four.py", "command": "python scripts/experiments/multi_four.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -241,4 +241,5 @@ probe overruns and the terminal drain.
 - Uses [The value of a third automatic retry on a shared clock](multi-twin.md)
 - Enables [A joint advantage before one mean redraw interval on any matching graph](multi-cross.md)
 - Enables [Does a silent redraw reveal too much to the optimizer?](../oracles/multi-return.md)
+- Enables [An exact price calculator for any complete matching graph](multi-complete.md)
 - [Research index](../../INDEX.md)

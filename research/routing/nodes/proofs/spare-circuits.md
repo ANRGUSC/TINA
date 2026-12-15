@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["anchor-spare", "proof-matching-queue"]
-enables: ["proof-spare-count", "proof-spare-side", "proof-spare-biased", "proof-spare-plateau", "anchor-multi", "proof-multi-cross", "proof-multi-graph"]
+enables: ["proof-spare-count", "proof-spare-side", "proof-spare-biased", "proof-spare-plateau", "anchor-multi", "proof-multi-cross", "proof-multi-graph", "proof-multi-alarm"]
 refuted_by: []
 artifacts: {"lean": [], "python": [{"path": "scripts/experiments/circuits.py", "command": "python scripts/experiments/circuits.py", "last_exit_code": 0}]}
 extension_hooks: []
@@ -70,4 +70,5 @@ The [graph calculator](../../scripts/experiments/circuits.py) enumerates every g
 - Enables [What can one group learn from another group's retries?](../../anchors/multi.md)
 - Enables [A joint advantage before one mean redraw interval on any matching graph](multi-cross.md)
 - Enables [An exact certificate for hidden changes on a matching graph](multi-graph.md)
+- Enables [How much can a whole graph gain from being told that interference changed?](multi-alarm.md)
 - [Research index](../../INDEX.md)

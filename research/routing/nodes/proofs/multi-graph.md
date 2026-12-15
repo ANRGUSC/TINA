@@ -8,7 +8,7 @@ branch_budget_remaining: 3
 created: "2026-12-15"
 updated: "2026-12-15"
 depends_on: ["proof-multi-limit", "sea-multi-drift", "proof-spare-circuits"]
-enables: ["proof-multi-uniform", "friction-multi-basis", "oracle-multi-return"]
+enables: ["proof-multi-uniform", "friction-multi-basis", "oracle-multi-return", "proof-multi-alarm", "proof-multi-complete"]
 refuted_by: []
 artifacts: {"lean": [{"path": "lean/Sea/MultiDrift.lean", "theorems": ["Routing.MultiDrift.Plan.simultaneous", "Routing.MultiDrift.Mean.fair", "Routing.MultiDrift.combine", "Routing.MultiDrift.Certificate.ceiling", "Routing.MultiDrift.Certificate.probes", "Routing.MultiDrift.Certificate.discovery", "Routing.MultiDrift.Certificate.reset", "Routing.MultiDrift.Certificate.redraw", "Routing.MultiDrift.Certificate.flag", "Routing.MultiDrift.Certificate.drift", "Routing.MultiDrift.Certificate.range", "Routing.MultiDrift.Certificate.horizon", "Routing.MultiDrift.Certificate.finite"], "sorry_count": 0, "axioms_checked": true}], "python": []}
 extension_hooks: ["H71"]
@@ -96,4 +96,6 @@ If a hold certificate fails the test, its bound still applies. The failure alone
 - Enables [Two counts price every complete matching graph](multi-uniform.md)
 - Enables [A matchable first probe can have a strict cost](../friction/multi-basis.md)
 - Enables [Does a silent redraw reveal too much to the optimizer?](../oracles/multi-return.md)
+- Enables [How much can a whole graph gain from being told that interference changed?](multi-alarm.md)
+- Enables [An exact price calculator for any complete matching graph](multi-complete.md)
 - [Research index](../../INDEX.md)
